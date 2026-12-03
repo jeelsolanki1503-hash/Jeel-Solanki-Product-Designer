@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Groww case study · Jeel Solanki</title>
+    <meta name="description" content="Case study: redesigning Groww’s IPO flow so first-time investors see the risk before they apply." />
+    <meta name="author" content="Jeel Solanki" />
+    <meta name="theme-color" content="#f4e6c2" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Groww case study · Jeel Solanki" />
+    <meta property="og:description" content="Redesigned Groww’s IPO flow so first-time investors see the risk before they apply." />
+
+    <link rel="icon" href="assets/sunflower.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/sunflower.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/groww.css" />
+    <link rel="stylesheet" href="css/transition.css" />
+
+    <script type="module" src="js/case.js"></script>
+  </head>
+  <body class="is-case is-groww">
+    <!-- Page-switch curtain: covers the page on arrival, then lifts away -->
+    <div class="curtain is-covering" id="curtain" aria-hidden="true">
+      <div class="curtain__panel">
+        <p class="curtain__label"><span class="curtain__dot"></span><span class="curtain__text">Groww case study</span></p>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell" id="app">
+      <div id="topbar-slot"></div>
+
+      <main class="bento cs" id="main" tabindex="-1">
+        <!-- ================= Hero ================= -->
+        <section class="cs-sec gw-hero" aria-labelledby="gw-title">
+          <div class="cs-in">
+            <a class="cs-back gw-back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span><span>All work</span></a>
+            <div class="gw-hero__text">
+              <h1 class="gw-h1" id="gw-title">Redesigned Groww’s IPO flow so first-time investors see the risk before they apply</h1>
+              <p class="gw-hero__intro">New investors apply for IPOs because everyone else is. The facts that could stop a bad bet sit in a 400 page document (DHRP) nobody reads. We redesigned Groww’s IPO screens to put those facts right where the decision happens.</p>
+            </div>
+            <figure class="gw-hero__img">
+              <img src="assets/work/groww-mockup.webp" width="1920" height="1080" alt="Two redesigned Groww IPO screens with floating cards: the IPO listing, Understand IPO, Analyze peer comparison and where the IPO money goes" />
+            </figure>
+            <ul class="gw-stats gw-stats--hero" role="list">
+              <li><p class="gw-stats__num">67%</p><p>of FY26 IPOs lost money for the people who bought in</p><p class="gw-src">Source: Business Standard, Mar 2026 (FY26 IPO review)</p></li>
+              <li><p class="gw-stats__num">61.5%</p><p>of investors we surveyed first heard about their IPO on YouTube or Instagram</p><p class="gw-src">Source: our survey of IPO investors</p></li>
+              <li><p class="gw-stats__num">38.5%</p><p>of the same investors understand what GMP means, a number many check first</p><p class="gw-src">Source: our survey of IPO investors</p></li>
+            </ul>
+            <div class="gw-team">
+              <p class="gw-team__label">Team</p>
+              <p class="gw-team__names">Jeel Solanki | Ria Rastogi | Devilekshmi D | Dipti Choudhary | Rukmini Tata | Rutuja Taware</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= How it started ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="gw-origin">
+          <div class="cs-in">
+            <div class="gw-origin">
+              <p class="cs-eyebrow" id="gw-origin">How it started</p>
+              <p class="gw-story">One of us had <em>never invested on their own</em>. Every IPO they applied for, they applied because <em>a brother told them to</em>. He sent a message, they hit Apply. <em>No idea what they were buying</em>, why it was priced that way, or what could go wrong.</p>
+              <p class="gw-story">Then one day they stopped and asked: <em>why am I doing this?</em></p>
+              <p class="gw-story">That question became this project. As we learned how IPOs work, we realised it was <em>not just one of us</em>. Plenty of people apply on <em>someone else’s confidence</em>, and the app at the end of that chain gives them <em>very little to tell real confidence from noise</em>.</p>
+              <blockquote class="gw-pull">If I do not understand why I am applying, how is my money safe?</blockquote>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Why it matters ================= -->
+        <section class="cs-sec" aria-labelledby="gw-why">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Why it matters</p>
+              <h2 class="cs-h2" id="gw-why">Hype is costing new investors real money</h2>
+              <p class="cs-lead">Groww is India’s most downloaded investment app, with about <strong class="gw-hl">12 crore users</strong>. For many, it is the <strong class="gw-hl">last screen</strong> they see before they apply.</p>
+            </div>
+            <ul class="gw-stats gw-stats--warn" role="list">
+              <li><p class="gw-stats__num">-1.3%</p><p>average listing day return across FY26 IPOs</p><p class="gw-src">Source: PL Capital, 2026 IPO performance report</p></li>
+              <li><p class="gw-stats__num">5</p><p>IPOs wiped out over a quarter of investor wealth on day one</p><p class="gw-src">Source: Business Today, Mar 26 (CMIE Prowess data)</p></li>
+              <li><p class="gw-stats__num">65.6%</p><p>year on year drop in retail subscriptions as trust fell</p><p class="gw-src">Source: PL Capital, Apr 26 retail subscription report</p></li>
+            </ul>
+            <ul class="gw-cases" role="list">
+              <li><p class="gw-cases__name">Lenskart</p><p><strong>Subscribed 28x</strong>, but <strong>priced far above what it earns</strong>. <strong>Brokers warned</strong> about the price before the IPO closed. It still <strong>listed below its issue price</strong>.</p></li>
+              <li><p class="gw-cases__name">Zepto</p><p>Mutual funds valued it at about <strong>half of what investors paid</strong> just 9 months earlier. Retail investors <strong>never saw that gap</strong>.</p></li>
+              <li><p class="gw-cases__name">Boat</p><p><strong>Delayed its IPO twice</strong> after auditors found <strong>problems in its records</strong>. <strong>None of this showed up</strong> on the apply screen.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= Five questions ================= -->
+        <section class="cs-sec gw-sec--mint" aria-labelledby="gw-questions">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">What we wanted to know</p>
+              <h2 class="cs-h2" id="gw-questions">Five questions guided everything</h2>
+              <p class="cs-lead">Before designing anything, we decided what we needed to learn.</p>
+            </div>
+            <ol class="gw-qs" role="list">
+              <li><span class="gw-qs__n">1</span><div class="gw-qs__card"><p class="gw-qs__tag">Checks</p><p>What do people check before they apply?</p></div></li>
+              <li><span class="gw-qs__n">2</span><div class="gw-qs__card"><p class="gw-qs__tag">Doubts</p><p>Why do they feel unsure or confused?</p></div></li>
+              <li><span class="gw-qs__n">3</span><div class="gw-qs__card"><p class="gw-qs__tag">Influence</p><p>How much do friends, videos and social media sway them?</p></div></li>
+              <li><span class="gw-qs__n">4</span><div class="gw-qs__card"><p class="gw-qs__tag">Gaps</p><p>What important information are they missing?</p></div></li>
+              <li><span class="gw-qs__n">5</span><div class="gw-qs__card"><p class="gw-qs__tag">Aftermath</p><p>What do they do when an IPO goes badly?</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================= Research ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="gw-research">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Research</p>
+              <h2 class="cs-h2" id="gw-research">What we read, and what other apps do</h2>
+              <p class="cs-lead">We started by reading what investors say online and checking how other platforms show IPO information.</p>
+            </div>
+            <div class="gw-online">
+              <div>
+                <h3 class="gw-h3">What investors say online</h3>
+                <ul class="gw-dots" role="list">
+                  <li>People lean on <strong class="gw-hl">GMP and subscription</strong> numbers because they are the loudest and simplest things on the page.</li>
+                  <li>SEBI’s 2025 investor survey found that <strong class="gw-hl">62%</strong> of investors rely on friends, family or social media for decisions.</li>
+                  <li>After a bad IPO, Reddit threads sound alike. One investor asked: <strong class="gw-hl">“Apply kyu kiya?”</strong> (Why did I even apply?)</li>
+                </ul>
+              </div>
+              <figure class="gw-shot"><img src="assets/groww/reddit.jpg" width="1152" height="948" loading="lazy" alt="Two Reddit threads: why people are running behind IPO and high GMP, and does the timing matter for oversubscribed IPOs" /></figure>
+            </div>
+            <div class="gw-comps">
+              <h3 class="gw-h3">How other apps show an IPO</h3>
+              <figure class="gw-comp">
+                <figcaption><strong>Zerodha</strong><span>Splits an IPO into readable parts, but investors still have to go looking.</span></figcaption>
+                <img src="assets/groww/zerodha.jpg" width="1800" height="1196" loading="lazy" alt="Zerodha IPO flow in four steps: IPO list, IPO details, financials, use of money and risks, each annotated" />
+              </figure>
+              <figure class="gw-comp">
+                <figcaption><strong>Upstox</strong><span>The standout. An Analyze tab with a checklist, performance and a peer comparison chart.</span></figcaption>
+                <img src="assets/groww/upstox.jpg" width="1800" height="1300" loading="lazy" alt="Upstox IPO flow in four steps: IPO list, analysis checklist, compare with peers, about and benchmarks, each annotated" />
+              </figure>
+              <p class="gw-callout">Upstox treated <strong class="gw-hl">informed decisions as a feature</strong>. That told us it was possible, and showed us what Groww was still missing.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Learning from people ================= -->
+        <section class="cs-sec" aria-labelledby="gw-people">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Learning from people</p>
+              <h2 class="cs-h2" id="gw-people">We learned the words, then asked the people who use them</h2>
+              <p class="cs-lead">None of us had applied for an IPO before. So we learned the terms ourselves, then talked to real investors.</p>
+            </div>
+            <div class="gw-two">
+              <div class="gw-card">
+                <h3 class="gw-card__t">Five words that tripped us up</h3>
+                <dl class="gw-terms">
+                  <div><dt>GMP</dt><dd>An unofficial price people trade at before listing. Not regulated, not guaranteed.</dd></div>
+                  <div><dt>Subscription rate</dt><dd>How many times the IPO was applied for. It shows demand, not quality.</dd></div>
+                  <div><dt>Anchor investors</dt><dd>Big funds that buy in a day early. A useful trust signal.</dd></div>
+                  <div><dt>DRHP</dt><dd>The official 400 to 500 page document with the real risks and finances.</dd></div>
+                  <div><dt>Valuation (P/E)</dt><dd>How much you pay compared with what the company earns.</dd></div>
+                </dl>
+              </div>
+              <div class="gw-stack">
+                <div class="gw-card">
+                  <h3 class="gw-card__t">Who we spoke to</h3>
+                  <p>Investors who had applied for IPOs, from first timers to people with years of experience. We asked each to walk us through what actually happened, not what should have.</p>
+                </div>
+                <ul class="gw-quotes" role="list">
+                  <li><blockquote>“If you don’t have data, you don’t have anything backing your decisions.”</blockquote><p>Investor and student</p></li>
+                  <li><blockquote>“It was 20x subscribed, so I thought, if this many people are applying, it must be right.”</blockquote><p>Investor, 26, Delhi (translated from Hindi)</p></li>
+                  <li><blockquote>“The app just showed one number, in red. No explanation.”</blockquote><p>Investor, 26, Delhi (translated from Hindi)</p></li>
+                </ul>
+              </div>
+            </div>
+            <figure class="gw-photo"><img src="assets/groww/interviews.jpg" width="2000" height="671" loading="lazy" alt="Video calls with investors during our interviews" /></figure>
+            <ul class="gw-stats gw-stats--mint" role="list">
+              <li><p class="gw-stats__num">61.5%</p><p>first heard about their IPO on YouTube or Instagram</p><p class="gw-src">Source: our survey of IPO investors</p></li>
+              <li><p class="gw-stats__num">38.5%</p><p>understand what GMP means</p><p class="gw-src">Source: our survey of IPO investors</p></li>
+              <li><p class="gw-stats__num">38.5%</p><p>wanted a clear comparison with other listings</p><p class="gw-src">Source: our survey of IPO investors</p></li>
+              <li><p class="gw-stats__num">400+</p><p>pages in the document that holds the real risks</p><p class="gw-src">Source: DRHP filings on SEBI</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= Reviewing Groww ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="gw-review">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Reviewing Groww</p>
+              <h2 class="cs-h2" id="gw-review">What the app shows, and what it leaves out</h2>
+              <p class="cs-lead">We went through the IPO flow screen by screen and noted why each thing is there, and what is missing.</p>
+            </div>
+            <div class="gw-reviews">
+              <figure class="gw-shot"><img src="assets/groww/review-1.jpg" width="1800" height="1130" loading="lazy" alt="01 IPO listing: what helps, false confidence, what is missing and potential harm" /></figure>
+              <figure class="gw-shot"><img src="assets/groww/review-2.jpg" width="1800" height="1058" loading="lazy" alt="02 IPO overview: what helps, false confidence, what is missing and potential harm" /></figure>
+              <figure class="gw-shot"><img src="assets/groww/review-3.jpg" width="1800" height="1117" loading="lazy" alt="03 Application and subscription: what helps, false confidence, what is missing and potential harm" /></figure>
+              <figure class="gw-shot"><img src="assets/groww/review-4.jpg" width="1800" height="1209" loading="lazy" alt="04 Schedule and about: what helps, false confidence, what is missing and potential harm" /></figure>
+              <figure class="gw-shot"><img src="assets/groww/review-5.jpg" width="1800" height="661" loading="lazy" alt="05 Financials: what helps, false confidence, what is missing and potential harm" /></figure>
+            </div>
+            <div class="gw-two gw-two--even">
+              <div class="gw-card gw-card--good">
+                <h3 class="gw-card__t">What works</h3>
+                <ul class="gw-dots" role="list">
+                  <li>GMP and subscription give a quick read</li>
+                  <li>The timeline is clear and easy to track</li>
+                  <li>Charts are easy to scan</li>
+                  <li>Pros and cons use real facts</li>
+                </ul>
+              </div>
+              <div class="gw-card gw-card--warn">
+                <h3 class="gw-card__t">What gives false comfort</h3>
+                <ul class="gw-dots" role="list">
+                  <li>“18.47x subscribed” reads like proof of quality</li>
+                  <li>The company overview feels like the checks are done, but governance and debt are missing</li>
+                  <li>Charts show one period, with no trend</li>
+                  <li>Pros and cons looks like a full recommendation</li>
+                </ul>
+              </div>
+            </div>
+            <p class="gw-band">The basics are easy to find. The things that <strong>predict risk</strong> are missing or buried.</p>
+          </div>
+        </section>
+
+        <!-- ================= Who we designed for ================= -->
+        <section class="cs-sec" aria-labelledby="gw-users">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Who we designed for</p>
+              <h2 class="cs-h2" id="gw-users">Two investors, two kinds of doubt</h2>
+              <p class="cs-lead">One follows the hype. The other does the homework but cannot tell what matters.</p>
+            </div>
+            <div class="gw-two gw-two--even">
+              <article class="gw-persona">
+                <div class="gw-persona__who"><img src="assets/groww/ravi.jpg" width="160" height="160" alt="" /><div><h3>Ravi Sharma</h3><p>26, Delhi, Project Manager. About 8 months of investing. Applied to 2 IPOs, one listed below issue price.</p></div></div>
+                <blockquote class="gw-persona__quote">“I don’t need to become a financial expert. I just want to know what actually matters before I apply.”</blockquote>
+                <p class="gw-persona__h gw-persona__h--m">Motivations</p>
+                <ul class="gw-dots" role="list"><li>Avoid unnecessary losses</li><li>Save time</li><li>Feel sure nothing important was missed</li></ul>
+                <p class="gw-persona__h gw-persona__h--p">Pain points</p>
+                <ul class="gw-dots gw-dots--p" role="list"><li>Social media creates FOMO and urgency</li><li>Information is scattered across many sources</li><li>Documents are too long to read</li><li>No explanation of why an IPO fell</li></ul>
+                <p class="gw-persona__h gw-persona__h--n">Needs</p>
+                <ul class="gw-dots gw-dots--n" role="list"><li>Simple explanations of IPO information</li><li>A quick way to spot risks before applying</li><li>Facts kept apart from signals and opinions</li></ul>
+              </article>
+              <article class="gw-persona gw-persona--b">
+                <div class="gw-persona__who"><img src="assets/groww/neha.jpg" width="160" height="160" alt="" /><div><h3>Neha Verma</h3><p>29, Mumbai, Marketing Manager. 2 to 3 years of investing. Applied to 4 to 5 IPOs.</p></div></div>
+                <blockquote class="gw-persona__quote">“I don’t mind doing the research, but I want to know what information actually matters before I make my decision.”</blockquote>
+                <p class="gw-persona__h gw-persona__h--m">Motivations</p>
+                <ul class="gw-dots" role="list"><li>Save time</li><li>Decide with logic, not emotion</li><li>Grow more financially knowledgeable</li></ul>
+                <p class="gw-persona__h gw-persona__h--p">Pain points</p>
+                <ul class="gw-dots gw-dots--p" role="list"><li>Too much information, little guidance on what matters</li><li>Long documents are hard to interpret</li><li>Sources disagree with each other</li><li>GMP leaves a strong impression without the full story</li></ul>
+                <p class="gw-persona__h gw-persona__h--n">Needs</p>
+                <ul class="gw-dots gw-dots--n" role="list"><li>A structured way to judge an IPO</li><li>Facts, market signals and opinions kept separate</li><li>Risk indicators that explain why something is risky</li></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Experts and insights ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="gw-experts">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Checking our understanding</p>
+              <h2 class="cs-h2" id="gw-experts">We checked what we learned with experts</h2>
+              <p class="cs-lead">To make sure we read the terms and risks correctly, we spoke to a chartered accountant and two people from banking.</p>
+            </div>
+            <ul class="gw-experts" role="list">
+              <li><img src="assets/groww/harshil.jpg" width="160" height="160" alt="" /><p class="gw-experts__n">Harshil Parikh</p><p class="gw-experts__r">Chartered Accountant</p><p>Helped us understand how an IPO works</p></li>
+              <li><img src="assets/groww/vishwakarma.jpg" width="160" height="160" alt="" /><p class="gw-experts__n">Vishwakarma</p><p class="gw-experts__r">Banking</p><p>Helped us understand what people grasp, and what they should look for before applying</p></li>
+              <li><img src="assets/groww/kanak.jpg" width="160" height="160" alt="" /><p class="gw-experts__n">Kanak Desai</p><p class="gw-experts__r">Banking</p><p>Helped us understand what people grasp, and what they should look for before applying</p></li>
+            </ul>
+            <div>
+              <h3 class="gw-h3">What it all pointed to</h3>
+              <ol class="gw-insights" role="list">
+                <li><span>1</span><div><p class="gw-insights__t">Interest starts off the app.</p><p>Hype comes first. Checking comes later, if at all.</p></div></li>
+                <li><span>2</span><div><p class="gw-insights__t">The signals people trust feel solid, but mislead.</p><p>A high subscription number reads as proof of quality.</p></div></li>
+                <li><span>3</span><div><p class="gw-insights__t">The facts people wish for already exist.</p><p>They sit in the DRHP, not at the moment of decision. 38.5% wanted a clear comparison with other listings.</p></div></li>
+                <li><span>4</span><div><p class="gw-insights__t">After a loss, people want to know why.</p><p>Today they get a number in red.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Problem statement (dark) ================= -->
+        <section class="cs-sec gw-dark" aria-labelledby="gw-problem">
+          <div class="cs-in">
+            <div class="gw-problem">
+              <p class="cs-eyebrow" id="gw-problem">The problem statement</p>
+              <p class="gw-problem__text">Retail investors are often influenced by social media and external opinions when investing in IPOs. They struggle to make informed decisions because important information is scattered, complex, and difficult to evaluate, which can lead to investments based on hype rather than proper understanding.</p>
+              <p class="gw-problem__goal">Our goal: give investors <strong>real decision support</strong> on Groww, without adding friction to the apply flow.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= From problem to ideas ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="gw-ideas">
+          <div class="cs-in">
+            <div class="gw-ideas">
+              <div class="gw-ideas__text">
+                <div class="cs-head">
+                  <p class="cs-eyebrow">From problem to ideas</p>
+                  <h2 class="cs-h2" id="gw-ideas">Three questions shaped our first sketches</h2>
+                  <p class="cs-lead">We turned the problem into questions, then sketched quick answers to each.</p>
+                </div>
+                <ol class="gw-hmw" role="list">
+                  <li><p class="gw-hmw__tag">Question 1</p><p>How might we show the risks and governance details without making people read 400 pages?</p></li>
+                  <li><p class="gw-hmw__tag">Question 2</p><p>How might we keep subscription and GMP useful, without letting them decide alone?</p></li>
+                  <li><p class="gw-hmw__tag">Question 3</p><p>How might we help someone pause for a few seconds without killing their momentum?</p></li>
+                </ol>
+              </div>
+              <figure class="gw-sketches"><img src="assets/groww/sketches.jpg" width="1100" height="1514" loading="lazy" alt="Paper sketches and wireframes of the IPO listing, details, financials, analyze and Understand IPO screens" /></figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Before and after ================= -->
+        <section class="cs-sec" aria-labelledby="gw-final">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The new screens</p>
+              <h2 class="cs-h2" id="gw-final">Before and after</h2>
+              <p class="cs-lead">We kept what worked and moved the buried facts to the front.</p>
+            </div>
+            <div class="gw-ba">
+              <div class="gw-ba__text"><h3 class="gw-h3">Listing page</h3><p>Sector, price range and minimum investment now sit next to the subscription rate, so that number is no longer the only thing in view.</p></div>
+              <figure class="gw-ba__img"><img src="assets/groww/ba-listing.jpg" width="1600" height="1372" loading="lazy" alt="Listing page before and after: the redesigned cards show sector, price band, minimum investment and subscription demand together" /></figure>
+            </div>
+            <div class="gw-ba">
+              <div class="gw-ba__text"><h3 class="gw-h3">Detail page</h3><p>A navigation bar at the top lets people jump to financials and analysis. The timeline sits beside the IPO details, and the RHP document now comes with context.</p></div>
+              <figure class="gw-ba__img"><img src="assets/groww/ba-detail.jpg" width="1600" height="1350" loading="lazy" alt="Detail page before and after: section tabs, timeline beside IPO details, and a new Understand IPO card" /></figure>
+            </div>
+            <div class="gw-ba gw-ba--wide">
+              <div class="gw-ba__text"><h3 class="gw-h3">Understand IPO and Analyze</h3><p>A new Understand IPO section pulls the key facts out of the RHP: risks, governance and where the money will go. Financials now show EBITDA and PAT. Analyze compares the company with its peers.</p></div>
+              <div class="gw-ba__pair">
+                <figure class="gw-ba__img"><img src="assets/groww/understand.jpg" width="1484" height="1289" loading="lazy" alt="Understand IPO screens: balance sheet, risk and financial governance, and use of IPO money" /></figure>
+                <figure class="gw-ba__img"><img src="assets/groww/ba-fin.jpg" width="1484" height="1298" loading="lazy" alt="Financials and Analyze before and after: EBITDA and PAT added, and a peer comparison against companies in the same sector" /></figure>
+              </div>
+            </div>
+            <figure class="gw-proto">
+              <video src="assets/groww/proto.mp4" poster="assets/groww/proto.jpg" width="616" height="1166" muted loop playsinline controls preload="metadata" aria-label="Prototype walkthrough of the redesigned IPO flow, from the listing to Understand IPO, Financials and Analyze"></video>
+              <figcaption>Prototype walkthrough of the redesigned IPO flow</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= Testing ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="gw-testing">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Testing</p>
+              <h2 class="cs-h2" id="gw-testing">We put it in front of real investors</h2>
+              <p class="cs-lead">We asked people to use the new screens and decide whether they would apply, then watched where they paused and what they read.</p>
+            </div>
+            <ul class="gw-times" role="list">
+              <li><p class="gw-times__num">4 to 5 min</p><p>Fastest time to decide, after checking the new information</p></li>
+              <li><p class="gw-times__num">7 to 8 min</p><p>Longest time to decide, because they wanted to be better informed with everything we added</p></li>
+            </ul>
+            <figure class="gw-photo"><img src="assets/groww/testing.jpg" width="2000" height="850" loading="lazy" alt="Two participants using the redesigned screens on their phones" /></figure>
+            <div>
+              <h3 class="gw-h3">What we tested</h3>
+              <div class="cs-scroll gw-tablewrap" tabindex="0" role="region" aria-label="What we tested. Scroll sideways on small screens.">
+                <table class="gw-table">
+                  <thead><tr><th scope="col">What we tested</th><th scope="col">What we looked for</th><th scope="col">What participants said</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Finding key information</th><td>Can people find financials, risks, where the money goes, peers, dates and the RHP without help?</td><td>“Financials… okay, upar tab mein hai. Haan, mil gaya. Risk wala kahan hoga? …Understand IPO mein? Okay.”</td></tr>
+                    <tr><th scope="row">The Understand IPO section</th><td>Can they explain what it is for and name one risk or insight in their own words?</td><td>“Ye pura RHP ka short version hai na? Achha, 40% paisa loan chukane mein ja raha hai… ye toh pata hi nahi tha.”</td></tr>
+                    <tr><th scope="row">Financial terms like PAT and EBITDA</th><td>Do they get the general meaning, or tell us when they need help?</td><td>“PAT matlab profit after tax, ye pata hai. EBITDA… umm, sunna hai, but exactly kya hai, nahi pata.”</td></tr>
+                    <tr><th scope="row">Peer comparison</th><td>Can they explain what it compares and form a first view of the IPO?</td><td>“Ye red mein kyun hai? Oh, sector average se kam hai. Achha, but growth wala green hai… toh mixed hai.”</td></tr>
+                    <tr><th scope="row">Reliance on subscription rate</th><td>Do they treat a high subscription as one input, not a guarantee?</td><td>“Normally toh main 20x dekh ke apply kar deta. But debt itna zyada hai… thoda ruk ke dekhunga.”</td></tr>
+                    <tr><th scope="row">The apply decision</th><td>Do they apply, look deeper, save it or skip it, and can they say why?</td><td>“Abhi apply nahi karunga. Save kar leta hoon, kal thoda aur padh ke decide karunga.”</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Metrics ================= -->
+        <section class="cs-sec" aria-labelledby="gw-metrics">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Measuring success</p>
+              <h2 class="cs-h2" id="gw-metrics">How we will know it works</h2>
+              <p class="cs-lead">Six numbers we would track after launch.</p>
+            </div>
+            <div class="cs-scroll gw-tablewrap" tabindex="0" role="region" aria-label="Metrics. Scroll sideways on small screens.">
+              <table class="gw-table gw-table--metrics">
+                <thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Goal</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Time to key information</th><td>Median time from IPO detail page entry to viewing Financials, Analyze, risk and governance, or IPO proceeds content</td><td><span class="gw-goal gw-goal--down">Decrease</span></td></tr>
+                  <tr><th scope="row">RHP and DRHP contextual access rate</th><td>Users who open the RHP or DRHP after viewing its explanation or summary, out of all IPO detail page viewers</td><td><span class="gw-goal gw-goal--up">Increase</span></td></tr>
+                  <tr><th scope="row">Peer comparison engagement</th><td>Users who open, interact with, or compare peers, out of all IPO detail page viewers</td><td><span class="gw-goal gw-goal--up">Increase</span></td></tr>
+                  <tr><th scope="row">Financial detail engagement</th><td>Users who interact with Revenue, PAT, EBITDA, debt, ROE, or financial health views, out of all IPO detail page viewers</td><td><span class="gw-goal gw-goal--up">Increase</span></td></tr>
+                  <tr><th scope="row">Apply conversion after research</th><td>Users who apply after viewing decision support content, out of all users who view that content</td><td><span class="gw-goal gw-goal--up">Increase</span></td></tr>
+                  <tr><th scope="row">Early application exit rate</th><td>Users who enter the application flow but abandon before submission, out of all application flow entrants</td><td><span class="gw-goal gw-goal--down">Decrease</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= What we took away (dark) ================= -->
+        <section class="cs-sec gw-dark" aria-labelledby="gw-away">
+          <div class="cs-in">
+            <div class="gw-problem">
+              <p class="cs-eyebrow" id="gw-away">What we took away</p>
+              <p class="gw-problem__text gw-problem__text--sm">Most of what people need to decide well already exists. It just sits too far from the Apply button.</p>
+              <p class="gw-problem__goal">This project started with a question we could not answer about our own behaviour. Along the way we learned the words, read the documents, talked to investors and experts, and kept going back to check what we thought we knew. We came out of it caring less about adding new things to a screen, and more about putting the right thing in front of someone at the right moment.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= End of the page: way back ================= -->
+        <footer class="cell cs-foot">
+          <div class="foot">
+            <a class="brand" href="index.html" data-transition="Jeel Solanki"><img class="sunflower" src="assets/sunflower.png" alt="" width="28" height="28" /><span>Jeel Solanki</span></a>
+            <div class="foot__links">
+              <a class="cs-foot__back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span> All work</a>
+              <span class="foot__year">© 2026</span>
+              <a class="cs-foot__top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

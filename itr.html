@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ITR case study · Jeel Solanki</title>
+    <meta name="description" content="Case study: cutting tax filing from 9+ logins to one checklist for taxpayers and their CAs. Research to two live, vibe-coded apps." />
+    <meta name="author" content="Jeel Solanki" />
+    <meta name="theme-color" content="#f4e6c2" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ITR case study · Jeel Solanki" />
+    <meta property="og:description" content="Cut tax filing from 9+ logins to one checklist for taxpayers and their CAs." />
+
+    <link rel="icon" href="assets/sunflower.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/sunflower.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/transition.css" />
+
+    <script type="module" src="js/case.js"></script>
+  </head>
+  <body class="is-case">
+    <!-- Page-switch curtain: covers the page on arrival, then lifts away -->
+    <div class="curtain is-covering" id="curtain" aria-hidden="true">
+      <div class="curtain__panel">
+        <p class="curtain__label"><span class="curtain__dot"></span><span class="curtain__text">ITR case study</span></p>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell" id="app">
+      <div id="topbar-slot"></div>
+
+      <main class="bento cs" id="main" tabindex="-1">
+        <!-- ================= Hero ================= -->
+        <section class="cs-sec cs-hero" aria-labelledby="cs-title">
+          <img class="cs-glow cs-glow--1" src="assets/itr/hero-glow-1.svg" alt="" />
+          <img class="cs-glow cs-glow--2" src="assets/itr/hero-glow-2.svg" alt="" />
+          <img class="cs-glow cs-glow--3" src="assets/itr/hero-glow-3.svg" alt="" />
+          <div class="cs-in">
+            <a class="cs-back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span><span>All work</span></a>
+            <div class="cs-hero__title">
+              <h1 class="cs-h1" id="cs-title">Cut tax filing from <em>9+ logins</em> to <em>one checklist</em> for taxpayers and their CAs</h1>
+              <p class="cs-hero__intro">Every tax season, people hunt for the same documents across many logins, and their CAs retype it all by hand. I designed a system where a <strong>checklist is built by the CA</strong>, it <strong>auto-fetches relevant documents from banks</strong> with consent, an <strong>upload check</strong> reads every file, and a <strong>one-tap flag</strong> shows when something is wrong.</p>
+              <div class="cs-ctas">
+                <a class="cs-cta" href="https://jeelsolanki1503-hash.github.io/ITR-taxpayers/" target="_blank" rel="noopener">Try the taxpayer app&nbsp;&nbsp;→</a>
+                <a class="cs-cta" href="https://jeelsolanki1503-hash.github.io/ITR-CA/" target="_blank" rel="noopener">Try the CA app&nbsp;&nbsp;→</a>
+              </div>
+              <dl class="cs-meta">
+                <div><dt>Role &amp; scope</dt><dd>End-to-end product designer: research, UX, UI and prototyping, through to two responsive live, vibe-coded apps</dd></div>
+                <div><dt>Team</dt><dd>Solo, with CAs and taxpayers as research partners</dd></div>
+                <div><dt>Users</dt><dd>Salaried taxpayers and practising CAs</dd></div>
+                <div><dt>Platforms</dt><dd>Mobile-first for taxpayers, desktop-first for CAs</dd></div>
+              </dl>
+            </div>
+
+            <!-- The taxpayer app's three key screens, from the live prototype -->
+            <figure class="cs-hero__phones">
+              <img src="assets/itr/hero-phones.webp" width="2400" height="1744" alt="Three screens of the taxpayer app: Home with 42 days left and what needs attention, the document checklist at 2 of 5 uploaded, and Form 16 flagged by the CA with what needs fixing" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= The short version ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="cs-short">
+          <div class="cs-in">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The short version</p>
+              <h2 class="cs-h2" id="cs-short">A yearly ritual of chasing papers, turned into one checklist</h2>
+            </div>
+            <div class="cs-cols cs-cols--3">
+              <div class="cs-tint cs-tint--coral">
+                <p class="cs-small-label">The problem</p>
+                <p class="cs-body">Taxpayers chase documents across <strong>9+ logins</strong>. CAs <strong>retype</strong> whatever arrives. Gaps surface <strong>only after the CA flags them</strong>.</p>
+              </div>
+              <div class="cs-tint cs-tint--saffron">
+                <p class="cs-small-label">What I did</p>
+                <p class="cs-body">I <strong>looked</strong> at what was <strong>available online</strong>, <strong>talked to CAs</strong>, created <strong>concepts</strong>, <strong>went back</strong> to them while <strong>designing</strong>, <strong>tested</strong> it with <strong>users</strong>, made changes and <strong>vibe-coded</strong> it.</p>
+              </div>
+              <div class="cs-tint cs-tint--teal">
+                <p class="cs-small-label">What I found</p>
+                <p class="cs-body"><strong>One checklist</strong> both sides share. Taxpayers lead on <strong>mobile</strong>, CAs on <strong>desktop</strong>, both built for each. Asking, sending and fixing happen <strong>in one place, not WhatsApp, gmail and drive</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 01 The spark ================= -->
+        <section class="cs-sec" aria-labelledby="cs-spark">
+          <div class="cs-in">
+            <div class="cs-spark">
+              <div class="cs-spark__main">
+                <div class="cs-head">
+                  <p class="cs-eyebrow">The spark</p>
+                  <h2 class="cs-h2" id="cs-spark">It started at my own desk, every July</h2>
+                </div>
+                <div class="cs-story__text">
+                  <p class="cs-body">Every July I had <strong>four or five tabs</strong> open: bank, broker, HR portal. My friends and I had <strong>never filed on our own</strong>. We sent whatever we found to my brother, who passed it to <strong>his CA</strong>.</p>
+                  <p class="cs-body">Days later, a message came back: something <strong>missing</strong>, <strong>wrong</strong>, or <strong>to resend</strong>. Every single year.</p>
+                  <p class="cs-quote-line cs-quote-line--body">Was it just my family? <span class="cs-amber">I went looking.</span></p>
+                </div>
+                <div>
+                  <ol class="cs-steps" aria-label="How a return travelled">
+                    <li class="cs-step"><span class="cs-num">1</span><div><p class="cs-step__title">Me and my friends</p><p class="cs-step__sub">Gather what we can find</p></div></li>
+                    <li class="cs-step"><span class="cs-num">2</span><div><p class="cs-step__title">My brother</p><p class="cs-step__sub">Passes it on</p></div></li>
+                    <li class="cs-step"><span class="cs-num">3</span><div><p class="cs-step__title">His CA</p><p class="cs-step__sub">Files the return</p></div></li>
+                    <li class="cs-step cs-step--alert"><span class="cs-num">4</span><div><p class="cs-step__title">A message comes back</p><p class="cs-step__sub">Missing, wrong, or resend</p></div></li>
+                  </ol>
+                  <p class="cs-repeat"><img src="assets/itr/icon-loop.svg" alt="" />Repeat next year</p>
+                </div>
+              </div>
+
+              <div class="cs-deck" data-deck role="region" aria-roledescription="carousel" aria-label="From my own chats and inbox">
+                <div class="cs-deck__stage" tabindex="0">
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="1 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">Every year starts with the same question: who is filing?</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-1.jpg" width="585" height="486" alt="Chat: do you file ITR every year? Not this time? Getting someone else to do it?" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="2 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">Missed calls, just to get one document</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-2.jpg" width="585" height="1266" alt="Chat: missed and unanswered calls, then why do you need the other company's document, because it is yearly" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="3 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">Not on the government website, so I asked around</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-3.jpg" width="585" height="1266" alt="Chat: how will you show total income, Form 16 sent, the other one is not on the government website, I'll ask him" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="4 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">Password protected statements that would not upload</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-4.jpg" width="585" height="1130" alt="Chat: month wise statements are password protected, cannot upload, mail everything instead" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="5 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">Bank statements as 15, 24 and 60 page PDFs</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-5.jpg" width="585" height="1110" alt="Chat: three large PDFs of bank statements and documents" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="6 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">The CA's list, forwarded on WhatsApp</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-6.jpg" width="500" height="436" alt="Forwarded list: PAN, Aadhaar, salary slips, Form 16, company ID, bank statement, photo" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="7 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">Then the same files again, over email</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-7.jpg" width="793" height="525" alt="Email with bank statement spreadsheets attached" />
+                      </div>
+                    </figure>
+                  </div>
+                  <div class="cs-deck__card" role="group" aria-roledescription="slide" aria-label="8 of 8">
+                    <figure class="cs-ev__card">
+                      <figcaption class="cs-ev__cap">And more, in another email</figcaption>
+                      <div class="cs-ev__view" tabindex="-1">
+                        <img src="assets/itr/ev-8.jpg" width="793" height="460" alt="Email with two PDF forms attached" />
+                      </div>
+                    </figure>
+                  </div>
+                </div>
+                <p class="cs-small-label cs-deck__label">From my own chats and inbox</p>
+                <div class="cs-deck__ctrl">
+                  <button type="button" class="cs-deck__btn" data-dir="-1" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+                  <p class="cs-deck__count" aria-live="polite"><span class="cs-deck__now">1</span> / 8</p>
+                  <button type="button" class="cs-deck__btn" data-dir="1" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 The research plan ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="cs-plan">
+          <div class="cs-in cs-in--50">
+            <div class="cs-block-30">
+              <div class="cs-head">
+                <p class="cs-eyebrow">The research plan</p>
+                <h2 class="cs-h2" id="cs-plan">Five questions before any design</h2>
+              </div>
+              <div class="cs-plan">
+                <div class="cs-plan__side">
+                  <div class="cs-goal">
+                  <p class="cs-small-label">Business goal</p>
+                  <p>Cut collection from <strong>half a day</strong> for the taxpayer and <strong>2 to 3 days</strong> for the CA, to <strong>one sitting each</strong>.</p>
+                  <hr />
+                  <p class="cs-small-label">Research goal</p>
+                  <p>Find where the taxpayer to CA handoff breaks, and why.</p>
+                </div>
+                  <div class="cs-plan__how">
+                    <p class="cs-small-label cs-muted">How I planned to find out</p>
+                    <div class="cs-methods">
+                <div class="cs-method cs-tint--coral"><p class="cs-method__title">Surveys</p><p class="cs-method__note">Is it common or just me?</p></div>
+                <div class="cs-method cs-tint--saffron"><p class="cs-method__title">Interviews</p><p class="cs-method__note">4 taxpayers and 3 CAs, in their own words.</p></div>
+                <div class="cs-method cs-tint--teal"><p class="cs-method__title">Sorting the notes</p><p class="cs-method__note">Find the pain both sides share.</p></div>
+              </div>
+                  </div>
+                </div>
+                <ol class="cs-questions" role="list">
+                  <li><span class="cs-num cs-num--36">1</span><p>Where does the taxpayer <strong>get stuck</strong>: finding, formatting, or knowing what’s needed?</p></li>
+                  <li><span class="cs-num cs-num--36">2</span><p>Which documents cause the most <strong>back-and-forth</strong>?</p></li>
+                  <li><span class="cs-num cs-num--36">3</span><p>What does the CA do <strong>by hand</strong> that should be <strong>automatic</strong>: sorting, chasing, retyping?</p></li>
+                  <li><span class="cs-num cs-num--36">4</span><p>What <strong>trust or security worries</strong> come up when sharing PAN, bank and salary documents <strong>digitally</strong>?</p></li>
+                  <li><span class="cs-num cs-num--36">5</span><p>Would they use a tool, or <strong>slide back to WhatsApp</strong>?</p></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 Desk research ================= -->
+        <section class="cs-sec" aria-labelledby="cs-desk">
+          <div class="cs-in cs-in--desk">
+            <div class="cs-head">
+              <p class="cs-eyebrow">What’s already out there</p>
+              <h2 class="cs-h2" id="cs-desk">Not just my family. Five patterns, all sourced.</h2>
+              <p class="cs-lead">Nine sources across products, user reviews and experts.</p>
+            </div>
+
+            <div class="cs-table cs-table--cards" role="list" aria-label="Five patterns">
+              <p class="cs-table__head">Five patterns</p>
+              <div class="cs-row" role="listitem">
+                <span class="cs-row__num">01</span>
+                <div class="cs-row__body"><p class="cs-row__title">People don’t know what to send</p><p class="cs-row__note">What’s needed, whether they have it all, and in which format.</p><p class="cs-row__src">FiledRight blog · ICAI AI use case</p></div>
+              </div>
+              <div class="cs-row" role="listitem">
+                <span class="cs-row__num">02</span>
+                <div class="cs-row__body"><p class="cs-row__title">WhatsApp is the default, and it’s messy</p><p class="cs-row__note">Blurry photos, no versions, no search. Everyone hates it. Everyone still uses it.</p><p class="cs-row__src">FiledRight blog · ICAI AI use case</p></div>
+              </div>
+              <div class="cs-row" role="listitem">
+                <span class="cs-row__num">03</span>
+                <div class="cs-row__body"><p class="cs-row__title">Every document lives somewhere else</p><p class="cs-row__note">AIS sits on a portal, interest certificates at a branch, capital gains with a broker.</p><p class="cs-row__src">FiledRight blog</p></div>
+              </div>
+              <div class="cs-row" role="listitem">
+                <span class="cs-row__num">04</span>
+                <div class="cs-row__body"><p class="cs-row__title">Tax apps do the maths, not the collecting</p><p class="cs-row__note">Auto-fetch covers a few platforms. The rest is manual upload, or a human CA.</p><p class="cs-row__src">ClearTax (Business Standard) · Tax2win · FiledRight</p></div>
+              </div>
+              <div class="cs-row" role="listitem">
+                <span class="cs-row__num">05</span>
+                <div class="cs-row__body"><p class="cs-row__title">People share only with consent</p><p class="cs-row__note">They want regulated, consent-based access, like Account Aggregators.</p><p class="cs-row__src">ClearTax Trustpilot · Sahamati</p></div>
+              </div>
+            </div>
+
+            <div class="cs-compete">
+              <p class="cs-table__head">How others handle collection</p>
+              <div class="cs-scroll" tabindex="0" role="region" aria-label="Competitor comparison. Scroll sideways on small screens.">
+                <table class="cs-ctable">
+                  <thead>
+                    <tr><th scope="col">Product</th><th scope="col">Who collects the documents</th><th scope="col">Fetches documents</th><th scope="col">Taxpayer and CA in one place</th><th scope="col">Where it falls short</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">WhatsApp and email</th><td>The taxpayer forwards whatever they find</td><td><span class="cs-mark cs-mark--no">No</span></td><td><span class="cs-mark cs-mark--part">Yes, unstructured</span></td><td>Blurry photos, no versions, no search</td></tr>
+                    <tr><th scope="row">ClearTax</th><td>A ClearTax expert, over calls and uploads</td><td><span class="cs-mark cs-mark--part">Prefills from the tax portal</span></td><td><span class="cs-mark cs-mark--no">Only their own experts</span></td><td>Collecting is still done by hand</td></tr>
+                    <tr><th scope="row">Tax2win, TaxBuddy</th><td>The taxpayer uploads</td><td><span class="cs-mark cs-mark--part">Only Groww, Zerodha and similar</span></td><td><span class="cs-mark cs-mark--no">No</span></td><td>Anything else is manual upload</td></tr>
+                    <tr><th scope="row">FiledRight</th><td>The taxpayer uploads, AI reads it</td><td><span class="cs-mark cs-mark--no">No</span></td><td><span class="cs-mark cs-mark--yes">Yes</span></td><td>You still find every file yourself</td></tr>
+                    <tr><th scope="row">Account Aggregator</th><td>Not a product: a consent rail banks share through</td><td><span class="cs-mark cs-mark--part">Bank and investment data</span></td><td><span class="cs-mark cs-mark--no">No</span></td><td>Some banks not onboarded, no joint accounts</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="cs-ckey"><span class="cs-mark cs-mark--yes">Does it</span><span class="cs-mark cs-mark--part">Partly</span><span class="cs-mark cs-mark--no">Doesn&rsquo;t</span><span class="cs-fine">My read of each product from its public pages and reviews.</span></div>
+            </div>
+
+            <div class="cs-evidence">
+              <p class="cs-table__head">Evidence from my research board</p>
+              <div class="cs-pf" data-proof>
+                <ol class="cs-pf__list" role="tablist" aria-label="Sources">
+                  <li role="presentation"><button type="button" role="tab" id="pf-tab-aaflow" aria-controls="pf-aaflow" aria-selected="true" tabindex="0" class="cs-pf__tab"><span class="cs-pf__src">Account Aggregator, how it works</span><span class="cs-pf__quote">Banks share data with apps only after the customer gives consent.</span><span class="cs-pf__so">A regulated rail for fetching bank data already exists.</span></button></li>
+                  <li role="presentation"><button type="button" role="tab" id="pf-tab-linkedin" aria-controls="pf-linkedin" aria-selected="false" tabindex="-1" class="cs-pf__tab"><span class="cs-pf__src">CAs on LinkedIn</span><span class="cs-pf__quote">&ldquo;Before filing, ensure you have the following&hellip;&rdquo;</span><span class="cs-pf__so">CAs post long checklists because clients don&rsquo;t know what to send.</span></button></li>
+                  <li role="presentation"><button type="button" role="tab" id="pf-tab-reddit" aria-controls="pf-reddit" aria-selected="false" tabindex="-1" class="cs-pf__tab"><span class="cs-pf__src">Reddit, r/IncomeTaxReturnIndia</span><span class="cs-pf__quote">&ldquo;&hellip;my employer has delayed generation of Form-16&hellip;&rdquo;</span><span class="cs-pf__so">Documents depend on others, and arrive late or wrong.</span></button></li>
+                  <li role="presentation"><button type="button" role="tab" id="pf-tab-filedright" aria-controls="pf-filedright" aria-selected="false" tabindex="-1" class="cs-pf__tab"><span class="cs-pf__src">FiledRight, the closest competitor</span><span class="cs-pf__quote">A checklist per return type, ticked off as you upload.</span><span class="cs-pf__so">Close, but you still find and upload every file.</span></button></li>
+                  <li role="presentation"><button type="button" role="tab" id="pf-tab-icai" aria-controls="pf-icai" aria-selected="false" tabindex="-1" class="cs-pf__tab"><span class="cs-pf__src">How CAs collect today</span><span class="cs-pf__quote">Google Forms, Sheets, Drive and Apps Script, stitched together.</span><span class="cs-pf__so">CAs build their own collection systems.</span></button></li>
+                  <li role="presentation"><button type="button" role="tab" id="pf-tab-news" aria-controls="pf-news" aria-selected="false" tabindex="-1" class="cs-pf__tab"><span class="cs-pf__src">Business Today, tax expert on air</span><span class="cs-pf__quote">&ldquo;&hellip;challenges while downloading the AIS and 26AS, you may end up filing it without&hellip;&rdquo;</span><span class="cs-pf__so">Even experts say people file without the right documents.</span></button></li>
+                </ol>
+                <div class="cs-pf__stage">
+                  <figure class="cs-pf__pane" role="tabpanel" id="pf-aaflow" aria-labelledby="pf-tab-aaflow"><img src="assets/itr/src-aaflow.png" width="941" height="432" alt="Account Aggregator flow: the customer gives consent, the aggregator requests data from banks and sends it encrypted to the app that asked" /></figure>
+                  <figure class="cs-pf__pane" role="tabpanel" id="pf-linkedin" aria-labelledby="pf-tab-linkedin" hidden><img src="assets/itr/src-linkedin.png" width="832" height="400" alt="A CA firm&rsquo;s LinkedIn post listing every document needed for ITR-4, with an infographic checklist" /></figure>
+                  <figure class="cs-pf__pane" role="tabpanel" id="pf-reddit" aria-labelledby="pf-tab-reddit" hidden><img src="assets/itr/src-reddit.png" width="795" height="321" alt="A Reddit post about a notice from the tax department after filing without Form 16" /></figure>
+                  <figure class="cs-pf__pane" role="tabpanel" id="pf-filedright" aria-labelledby="pf-tab-filedright" hidden><img src="assets/itr/src-filedright.png" width="743" height="421" alt="FiledRight checklist for ITR-2: Form 16 and 26AS done, bank statements and capital gains pending" /></figure>
+                  <figure class="cs-pf__pane" role="tabpanel" id="pf-icai" aria-labelledby="pf-tab-icai" hidden><img src="assets/itr/src-icai.png" width="900" height="499" alt="A step by step setup a CA uses to collect documents with Google Forms, Sheets, Drive and Apps Script" /></figure>
+                  <figure class="cs-pf__pane" role="tabpanel" id="pf-news" aria-labelledby="pf-tab-news" hidden><img src="assets/itr/src-news.jpg" width="1487" height="866" alt="Business Today live segment, Last chance to file ITR today, with a tax expert on trouble downloading AIS and 26AS" /></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 05 Surveys ================= -->
+        <section class="cs-sec cs-sec--sand" aria-labelledby="cs-surveys">
+          <div class="cs-in cs-in--survey">
+            <div class="cs-svtop">
+              <div class="cs-head">
+              <p class="cs-eyebrow">Checking it wasn’t just me</p>
+              <h2 class="cs-h2" id="cs-surveys">Taxpayers and CAs told the same story</h2>
+            </div>
+            </div>
+            <div class="cs-asked__intro cs-asked__intro--row">
+                <p class="cs-body">Short forms for <strong>taxpayers</strong> and <strong>CAs</strong>, to see if my story was <strong>common or a one-off</strong>.</p>
+                <p class="cs-body">It was common. That was enough to go deeper, <strong>one conversation at a time</strong>.</p>
+              </div>
+            <div class="cs-svs cs-svs--cols">
+              <div class="cs-svg cs-svg--tp">
+                <p class="cs-svg__head"><span class="cs-svg__dot"></span>Taxpayers <span class="cs-svg__n">33 responses · Google Forms</span></p>
+                <ul class="cs-svg__grid" role="list">
+                  <li class="cs-sv">
+                    <p class="cs-sv__q">Did your CA come back because a document was missing or incomplete?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="Yes 52%, No 44%, Maybe 4%" style="background:conic-gradient(#0b8f83 0% 52.2%, #d6cab5 52.2% 95.7%, #e6ddcd 95.7% 100%)"></div>
+                      <div><p class="cs-sv__stat">52%</p><p class="cs-sv__line">were asked again for something</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#0b8f83"></i><span>Yes</span><b>52%</b></li><li><i style="background:#d6cab5"></i><span>No</span><b>44%</b></li><li><i style="background:#e6ddcd"></i><span>Maybe</span><b>4%</b></li></ul>
+                  </li>                  <li class="cs-sv">
+                    <p class="cs-sv__q">How many places did you gather documents from last season?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="3 to 5 39%, 6 or more 9%, 1 to 2 52%" style="background:conic-gradient(#0b8f83 0% 39.1%, #4fb5aa 39.1% 47.8%, #d6cab5 47.8% 100%)"></div>
+                      <div><p class="cs-sv__stat">48%</p><p class="cs-sv__line">gathered from three places or more</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#0b8f83"></i><span>3 to 5</span><b>39%</b></li><li class="is-key"><i style="background:#4fb5aa"></i><span>6 or more</span><b>9%</b></li><li><i style="background:#d6cab5"></i><span>1 to 2</span><b>52%</b></li></ul>
+                  </li>                  <li class="cs-sv">
+                    <p class="cs-sv__q">How many rounds did it take to send everything?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="2 to 3 rounds 48%, 4 to 5 rounds 4%, One go 48%" style="background:conic-gradient(#0b8f83 0% 47.8%, #4fb5aa 47.8% 52.1%, #d6cab5 52.1% 99.9%)"></div>
+                      <div><p class="cs-sv__stat">52%</p><p class="cs-sv__line">needed two rounds or more</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#0b8f83"></i><span>2 to 3 rounds</span><b>48%</b></li><li class="is-key"><i style="background:#4fb5aa"></i><span>4 to 5 rounds</span><b>4%</b></li><li><i style="background:#d6cab5"></i><span>One go</span><b>48%</b></li></ul>
+                  </li>                  <li class="cs-sv">
+                    <p class="cs-sv__q">Would you link your bank accounts, with consent, so documents are fetched for you?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="Somewhat 35%, Only some accounts 35%, Very comfortable 9%, Not at all 22%" style="background:conic-gradient(#0b8f83 0% 34.8%, #4fb5aa 34.8% 69.6%, #9ad6ce 69.6% 78.3%, #d6cab5 78.3% 100%)"></div>
+                      <div><p class="cs-sv__stat">78%</p><p class="cs-sv__line">would link at least some accounts</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#0b8f83"></i><span>Somewhat</span><b>35%</b></li><li class="is-key"><i style="background:#4fb5aa"></i><span>Only some accounts</span><b>35%</b></li><li class="is-key"><i style="background:#9ad6ce"></i><span>Very comfortable</span><b>9%</b></li><li><i style="background:#d6cab5"></i><span>Not at all</span><b>22%</b></li></ul>
+                  </li>                </ul>
+              </div>
+              <div class="cs-svg cs-svg--ca">
+                <p class="cs-svg__head"><span class="cs-svg__dot"></span>CAs <span class="cs-svg__n">19 responses · Google Forms</span></p>
+                <ul class="cs-svg__grid" role="list">
+                  <li class="cs-sv">
+                    <p class="cs-sv__q">How much of filing season goes to chasing documents?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="25 to 50% 54%, 50 to 75% 18%, Under 25% 27%" style="background:conic-gradient(#3d4fd8 0% 54.5%, #7a87e8 54.5% 72.7%, #d6cab5 72.7% 100%)"></div>
+                      <div><p class="cs-sv__stat">73%</p><p class="cs-sv__line">spend a quarter of the season or more</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#3d4fd8"></i><span>25 to 50%</span><b>54%</b></li><li class="is-key"><i style="background:#7a87e8"></i><span>50 to 75%</span><b>18%</b></li><li><i style="background:#d6cab5"></i><span>Under 25%</span><b>27%</b></li></ul>
+                  </li>                  <li class="cs-sv">
+                    <p class="cs-sv__q">How often do you go back to a client to ask again?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="Sometimes 54%, Often 36%, Almost every client 9%" style="background:conic-gradient(#3d4fd8 0% 54.5%, #7a87e8 54.5% 90.9%, #b6bdf3 90.9% 100%)"></div>
+                      <div><p class="cs-sv__stat">100%</p><p class="cs-sv__line">have to go back and ask again</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#3d4fd8"></i><span>Sometimes</span><b>54%</b></li><li class="is-key"><i style="background:#7a87e8"></i><span>Often</span><b>36%</b></li><li class="is-key"><i style="background:#b6bdf3"></i><span>Almost every client</span><b>9%</b></li></ul>
+                  </li>                  <li class="cs-sv">
+                    <p class="cs-sv__q">What is the most common document issue?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="Missing documents 64%, Wrong or unclear format 18%, Delayed Form 16 9%, Mismatched AIS / 26AS 9%" style="background:conic-gradient(#3d4fd8 0% 63.6%, #d6cab5 63.6% 81.8%, #e6ddcd 81.8% 90.9%, #f0eadf 90.9% 100%)"></div>
+                      <div><p class="cs-sv__stat">64%</p><p class="cs-sv__line">say documents simply go missing</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#3d4fd8"></i><span>Missing documents</span><b>64%</b></li><li><i style="background:#d6cab5"></i><span>Wrong or unclear format</span><b>18%</b></li><li><i style="background:#e6ddcd"></i><span>Delayed Form 16</span><b>9%</b></li><li><i style="background:#f0eadf"></i><span>Mismatched AIS / 26AS</span><b>9%</b></li></ul>
+                  </li>                  <li class="cs-sv">
+                    <p class="cs-sv__q">Do you use any tool to collect client documents?</p>
+                    <div class="cs-sv__top">
+                      <div class="cs-sv__pie" role="img" aria-label="Email only 73%, WhatsApp only 27%" style="background:conic-gradient(#3d4fd8 0% 72.7%, #7a87e8 72.7% 100%)"></div>
+                      <div><p class="cs-sv__stat">100%</p><p class="cs-sv__line">rely on email or WhatsApp alone</p></div>
+                    </div>
+                    <ul class="cs-sv__legend" role="list"><li class="is-key"><i style="background:#3d4fd8"></i><span>Email only</span><b>73%</b></li><li class="is-key"><i style="background:#7a87e8"></i><span>WhatsApp only</span><b>27%</b></li></ul>
+                  </li>                </ul>
+              </div>
+            </div>
+          </div>
+</section>
+
+        <!-- ================= 06 Interviews (dark) ================= -->
+        <section class="cs-sec cs-dark" aria-labelledby="cs-talks">
+          <div class="cs-in">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The conversations I had</p>
+              <h2 class="cs-h2" id="cs-talks">Then I listened, one at a time</h2>
+              <p class="cs-dark__lead">Surveys showed what. Conversations showed why.</p>
+            </div>
+            <div class="cs-photos">
+              <figure class="cs-photo cs-photo--ca"><img src="assets/itr/interview-ca.jpg" alt="Video interview with a chartered accountant" loading="lazy" /><figcaption>Chartered Accountant</figcaption></figure>
+              <figure class="cs-photo"><img src="assets/itr/interview-taxpayer.jpg" alt="Video interview with a taxpayer" loading="lazy" /><figcaption>Taxpayer</figcaption></figure>
+            </div>
+            <ul class="cs-istats" role="list">
+              <li><p class="cs-istats__num">4 + 3</p><p>taxpayers and CAs interviewed</p></li>
+              <li><p class="cs-istats__num">2 + 1</p><p>in the first round, then back to CAs while designing</p></li>
+              <li><p class="cs-istats__num">50+</p><p>clients in one CA practice</p></li>
+              <li><p class="cs-istats__num">40%</p><p>of clients unsure what to send, a CA’s estimate</p></li>
+              <li><p class="cs-istats__num">2nd ask</p><p>after that, the CA visits in person</p></li>
+              <li><p class="cs-istats__num">2 days</p><p>for a taxpayer to gather and send</p></li>
+            </ul>
+            <div class="cs-said">
+              <p class="cs-small-label cs-said__label">What they said</p>
+              <ul class="cs-cols cs-cols--4 cs-quotes" role="list">
+                <li><span aria-hidden="true">“</span><blockquote>No system or tools, emails and physical collection.</blockquote><p>A CA, on collecting documents</p></li>
+                <li><span aria-hidden="true">“</span><blockquote>Confidentiality, not disclosing my document to anyone else.</blockquote><p>A taxpayer, on sharing documents</p></li>
+                <li><span aria-hidden="true">“</span><blockquote>Clients are very slow, they say it’ll happen in a day or two.</blockquote><p>A CA, on chasing clients</p></li>
+                <li><span aria-hidden="true">“</span><blockquote>On my own? Never.</blockquote><p>A taxpayer, on filing alone</p></li>
+              </ul>
+            </div>
+            <div>
+              <a class="cs-cta" href="https://www.figma.com/design/i3txZ7QydEFK9Ve7Baf7So/ITR?node-id=14-484&amp;t=L7bpE4IL07FZWUrX-4" target="_blank" rel="noopener">Check the complete interview guide&nbsp;&nbsp;&rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 07 Synthesis ================= -->
+        <section class="cs-sec" aria-labelledby="cs-synth">
+          <div class="cs-in">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Synthesis and bucketing</p>
+              <h2 class="cs-h2" id="cs-synth">79 notes, 9 themes, 3 root causes</h2>
+              <p class="cs-lead cs-lead--md">I clustered every note from both sides. Three causes sat under all of it.</p>
+            </div>
+            <div class="cs-cols cs-cols--3 cs-causes">
+              <div class="cs-cause cs-cause--coral">
+                <p class="cs-cause__num">01</p>
+                <h3 class="cs-cause__title">Nobody knows the full list</h3>
+                <p class="cs-cause__quote">“Some never learnt to file. Zero knowledge of what docs are needed.”</p>
+                <ul class="cs-tags" role="list"><li>No upfront checklist</li><li>Clients get lost</li><li>Wrong documents found late</li></ul>
+              </div>
+              <div class="cs-cause cs-cause--gold">
+                <p class="cs-cause__num">02</p>
+                <h3 class="cs-cause__title">Documents are scattered and slow</h3>
+                <p class="cs-cause__quote">“Form 16 takes time, because HR gives it.”</p>
+                <ul class="cs-tags" role="list"><li>Behind many logins</li><li>Waiting on HR and banks</li><li>Not everyone is digital</li></ul>
+              </div>
+              <div class="cs-cause cs-cause--teal">
+                <p class="cs-cause__num">03</p>
+                <h3 class="cs-cause__title">Nothing connects the two sides</h3>
+                <p class="cs-cause__quote">“No tools that help, other than just organising.”</p>
+                <ul class="cs-tags" role="list"><li>Chasing eats CA time</li><li>Home-made systems</li><li>Trust and portals</li></ul>
+              </div>
+            </div>
+            <div class="cs-split">
+              <div class="cs-surprises">
+                <p class="cs-table__head cs-amber">What surprised me</p>
+                <dl>
+                  <div><dt>Calm, not anxious.</dt><dd>Repeat filers struggle with unlocking and merging files, not with tax.</dd></div>
+                  <div><dt>“A day or two” means a week.</dt><dd>Clients reassure, then don’t act.</dd></div>
+                  <div><dt>Some clients aren’t digital.</dt><dd>Elderly clients expect the CA to collect in person.</dd></div>
+                  <div><dt>Nobody starts early.</dt><dd>Gathering begins only when the CA asks.</dd></div>
+                </dl>
+              </div>
+              <div class="cs-prize">
+                <p class="cs-table__head">The size of the prize</p>
+                <div><p class="cs-prize__num">25 to 40%</p><p>less time spent chasing documents</p></div>
+                <div><p class="cs-prize__num">~10 days</p><p>earlier filing, done by 20 June</p></div>
+                <p class="cs-prize__fine">CAs’ own estimates, not measured results.</p>
+              </div>
+            </div>
+            <div>
+              <a class="cs-btn-dark" href="https://www.figma.com/board/F4RjFb3W7IXrV06QgiwYp9/ICS-01?node-id=173-952" target="_blank" rel="noopener">View the full analysis and synthesis&nbsp;&nbsp;→</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 08 Personas ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="cs-users">
+          <div class="cs-in cs-in--48">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The two users</p>
+              <h2 class="cs-h2" id="cs-users">Two people on the same transaction</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w780">Started as proto-personas from desk research. <strong>Rewritten from what people said and did</strong> in the interviews.</p>
+            </div>
+            <div class="cs-cols cs-cols--2 cs-personas">
+              <article class="cs-persona cs-persona--teal">
+                <p class="cs-chip">Persona 01 · The taxpayer</p>
+                <div class="cs-persona__who">
+                  <img src="assets/itr/avatar-ritika.png" alt="" width="64" height="64" />
+                  <div><h3>Ritika Shah</h3><p>31 · Mumbai · Marketing Manager at a mid-size firm</p></div>
+                </div>
+                <ul class="cs-pills" role="list"><li>Full-time employed</li><li>65K a month + mutual fund SIPs + one FD + occasional freelance design gigs</li></ul>
+                <div class="cs-persona__block">
+                  <p class="cs-small-label">Context</p>
+                  <p><strong>Files through a CA</strong>. Once she has filed a few times it becomes <strong>routine</strong>: she knows what is needed and sends it when asked. The real confusion only shows up when <strong>something new appears</strong>, like a new investment or income type.</p>
+                </div>
+                <div class="cs-persona__block">
+                  <p class="cs-small-label">Goals</p>
+                  <ul class="cs-dots" role="list">
+                    <li>Keep filing <strong>as smooth as most years</strong></li>
+                    <li>No more <strong>unlocking and merging bank PDFs</strong> by hand</li>
+                    <li><strong>Quick clarity</strong> when something new comes up</li>
+                  </ul>
+                </div>
+                <div class="cs-persona__block">
+                  <p class="cs-small-label cs-amber">Pain points</p>
+                  <ul class="cs-dots" role="list">
+                    <li>Password-locked bank statement PDFs must be <strong>unlocked by hand</strong> before they can be combined and sent</li>
+                    <li>Has sent the <strong>wrong document</strong> before (a stock statement mix-up), caught only when her CA called to clarify</li>
+                    <li>Gets stuck when a <strong>new income type</strong> comes up, like foreign investments, and she is unsure what applies to her</li>
+                  </ul>
+                </div>
+                <blockquote class="cs-persona__quote">“I just want someone to tell me exactly what to send, rest all is directly forwarded as received, so no hassle.”</blockquote>
+              </article>
+              <article class="cs-persona cs-persona--indigo">
+                <p class="cs-chip">Persona 02 · The CA</p>
+                <div class="cs-persona__who">
+                  <img src="assets/itr/avatar-deepak.png" alt="" width="64" height="64" />
+                  <div><h3>Deepak Mehta</h3><p>42 · Pune · Chartered Accountant</p></div>
+                </div>
+                <ul class="cs-pills" role="list"><li>Self-employed, independent practice</li><li>One junior assistant</li><li>Uses Winman and Tally</li></ul>
+                <div class="cs-persona__block">
+                  <p class="cs-small-label">Context</p>
+                  <p><strong>No dedicated system</strong> exists for collecting client documents. It runs on <strong>emails, calls and physical collection</strong>. For repeat clients he relies on knowing their <strong>financial history</strong> instead of a standard checklist.</p>
+                </div>
+                <div class="cs-persona__block">
+                  <p class="cs-small-label">Goals</p>
+                  <ul class="cs-dots" role="list">
+                    <li><strong>Less time on admin</strong> and data entry</li>
+                    <li>More time on <strong>tax review and planning</strong></li>
+                    <li>Documents that arrive in <strong>one clean format</strong></li>
+                  </ul>
+                </div>
+                <div class="cs-persona__block">
+                  <p class="cs-small-label cs-amber">Pain points</p>
+                  <ul class="cs-dots" role="list">
+                    <li><strong>No standard format</strong>: documents arrive as WhatsApp PDFs, emailed JPGs, or numbers dictated over calls</li>
+                    <li>Has caught a client sending the <strong>wrong document</strong> (a stock statement mix-up) only during manual review</li>
+                    <li>By his estimate, around <strong>a third of clients</strong> do not understand what documents are being asked of them</li>
+                  </ul>
+                </div>
+                <blockquote class="cs-persona__quote">“I don’t need clients to understand tax. I need them to send me one clean file instead of nine messy ones.”</blockquote>
+              </article>
+            </div>
+            <div>
+              <a class="cs-btn-dark" href="https://www.figma.com/design/i3txZ7QydEFK9Ve7Baf7So/ITR?node-id=12-502&amp;t=HCOlzXrKBFoAJuu2-4" target="_blank" rel="noopener">See what they say, think, do and feel&nbsp;&nbsp;→</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 10 The real problem (dark) ================= -->
+        <section class="cs-sec cs-dark cs-dark--navy" aria-labelledby="cs-real">
+          <div class="cs-in cs-in--48">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The real problem</p>
+              <h2 class="cs-h2 cs-h2--wide" id="cs-real">It&rsquo;s <em>not effort</em>. Taxpayers don&rsquo;t know what to send, or what&rsquo;s still missing.</h2>
+            </div>
+            <div class="cs-statement">
+              <p class="cs-small-label cs-amber">Problem statement</p>
+              <p class="cs-statement__text">Salaried taxpayers who file through a CA <span class="cs-amber">don&rsquo;t know which documents they need</span>, and each one sits behind a different login. They find out something is missing <span class="cs-amber">only when the CA asks again</span>, so one task stretches into three or four rounds.</p>
+            </div>
+            <div class="cs-loops">
+              <p class="cs-small-label">So Ritika needs to</p>
+              <ol class="cs-cols cs-cols--3 cs-cols--tight cs-musts" role="list">
+                <li><span>01</span><p>Know what to send, before she starts</p></li>
+                <li><span>02</span><p>See what&rsquo;s sent and what&rsquo;s pending</p></li>
+                <li><span>03</span><p>Send it all once, without the back-and-forth</p></li>
+              </ol>
+            </div>
+            <p class="cs-dark__closing">Every later decision had to pass this one sentence.</p>
+          </div>
+        </section>
+
+        <!-- ================= 11 Journey and storyboard (interactive) ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="cs-journey">
+          <div class="cs-in cs-in--32">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Their journeys and stories</p>
+              <h2 class="cs-h2" id="cs-journey">One filing season, from both seats</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w780">Hover a moment to see how it felt. Curves are my read of the interviews, not scores.</p>
+            </div>
+            <div class="jr" data-journey>
+              <div class="jr-tabs" role="tablist" aria-label="Choose a persona">
+                <button class="jr-tab" role="tab" type="button" id="jr-tab-ritika" aria-controls="jr-panel" aria-selected="true" data-persona="ritika">Ritika &middot; taxpayer</button>
+                <button class="jr-tab" role="tab" type="button" id="jr-tab-deepak" aria-controls="jr-panel" aria-selected="false" tabindex="-1" data-persona="deepak">Deepak &middot; CA</button>
+              </div>
+              <div class="cs-scroll jr-scroll">
+                <div class="jr-stage" id="jr-panel" role="tabpanel" aria-labelledby="jr-tab-ritika"></div>
+              </div>
+              <p class="jr-hint">Swipe sideways to see the whole season. Tap a dot for that moment.</p>
+            </div>
+            <div class="cs-cols cs-cols--2 cs-cols--tight jr-breaks">
+              <div class="jr-break jr-break--teal">
+                <p class="cs-table__head">Ritika &middot; where it breaks</p>
+                <p class="jr-break__title">The ask is vague: &ldquo;send your documents&rdquo;.</p>
+                <p class="jr-break__fix">&rarr; A checklist built for her, the day the season starts.</p>
+              </div>
+              <div class="jr-break jr-break--indigo">
+                <p class="cs-table__head">Deepak &middot; where it breaks</p>
+                <p class="jr-break__title">Status lives in his head.</p>
+                <p class="jr-break__fix">&rarr; A board: Submitted, Pending, Flagged, Overdue.</p>
+              </div>
+            </div>
+            <div>
+              <a class="cs-btn-dark" href="https://www.figma.com/design/i3txZ7QydEFK9Ve7Baf7So/ITR?node-id=2-2&amp;t=SSmiZhE22COZuX5S-4" target="_blank" rel="noopener">View the complete journey maps&nbsp;&nbsp;&rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 Ideation: HMW ================= -->
+        <section class="cs-sec cs-sec--sand" aria-labelledby="cs-hmw">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">How ideation took place</p>
+              <h2 class="cs-h2 cs-h2--full" id="cs-hmw">From a frustrated moment to a feature</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w800">Every break on the journey became a &ldquo;how might we&rdquo;, and every question became something I built.</p>
+            </div>
+            <div class="cs-hmw">
+              <div class="cs-hmw__side cs-hmw__side--teal">
+                <p class="cs-hmw__head"><span>Ritika &middot; taxpayer</span><span>What I built</span></p>
+                <ul role="list">
+                  <li><img src="assets/itr/hmw-r1.png" alt="" width="40" height="40" /><p>&hellip;make the ask clear before anyone starts?</p><span class="cs-feature">Checklist the CA builds</span></li>
+                  <li><img src="assets/itr/hmw-r2.png" alt="" width="40" height="40" /><p>&hellip;show what&rsquo;s sent and what&rsquo;s still pending?</p><span class="cs-feature">Status tracker</span></li>
+                  <li><img src="assets/itr/hmw-r3.png" alt="" width="40" height="40" /><p>&hellip;let any file in, with nothing to unlock?</p><span class="cs-feature">Any-format upload</span></li>
+                  <li><img src="assets/itr/hmw-r4.png" alt="" width="40" height="40" /><p>&hellip;make bank linking feel safe?</p><span class="cs-feature">Consent-based fetch</span></li>
+                  <li><img src="assets/itr/hmw-r5.png" alt="" width="40" height="40" /><p>&hellip;guide people through new income?</p><span class="cs-feature">Plain-language guidance</span></li>
+                </ul>
+              </div>
+              <div class="cs-hmw__side cs-hmw__side--indigo">
+                <p class="cs-hmw__head"><span>Deepak &middot; CA</span><span>What I built</span></p>
+                <ul role="list">
+                  <li><img src="assets/itr/hmw-d1.png" alt="" width="40" height="40" /><p>&hellip;get every file in one format?</p><span class="cs-feature">Structured export</span></li>
+                  <li><img src="assets/itr/hmw-d2.png" alt="" width="40" height="40" /><p>&hellip;end retyping for CAs?</p><span class="cs-feature">Upload check</span></li>
+                  <li><img src="assets/itr/hmw-d3.png" alt="" width="40" height="40" /><p>&hellip;catch a wrong file before the CA does?</p><span class="cs-feature">Auto-flag on upload</span></li>
+                  <li><img src="assets/itr/hmw-d4.png" alt="" width="40" height="40" /><p>&hellip;serve clients who aren&rsquo;t digital?</p><span class="cs-feature">Assisted mode</span></li>
+                  <li><img src="assets/itr/hmw-d5.png" alt="" width="40" height="40" /><p>&hellip;turn &ldquo;a day or two&rdquo; into action?</p><span class="cs-feature">Escalating reminders</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 13 From ideas to scope ================= -->
+        <section class="cs-sec" aria-labelledby="cs-scope">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">From ideas to scope</p>
+              <h2 class="cs-h2 cs-h2--full" id="cs-scope">27 ideas, 24 user stories, one clear scope</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w860">Each idea became a user story. If I couldn&rsquo;t back it with research, it didn&rsquo;t ship.</p>
+            </div>
+            <div class="cs-scope">
+              <p class="cs-scope__legend"><span><img src="assets/itr/mark-check.svg" alt="" />Taken ahead</span><span class="is-muted"><img src="assets/itr/mark-x.svg" alt="" />Let go</span></p>
+              <div class="cs-cols cs-cols--2 cs-cols--tight">
+                <div class="cs-scope__side cs-scope__side--teal">
+                  <p class="cs-scope__head"><span>Taxpayer</span><span>10 of 13 taken ahead</span></p>
+                  <ul class="cs-ideas" role="list">
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Early nudge before the season</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Progress board</li>
+                    <li class="is-out"><img src="assets/itr/mark-x.svg" alt="" /><span class="sr-only">Let go: </span>Scan paper documents</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Any format: PDF, JPG and more</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Bank and investment fetch, no passwords</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Guidance for new income</li>
+                    <li class="is-out"><img src="assets/itr/mark-x.svg" alt="" /><span class="sr-only">Let go: </span>Tax estimate before filing</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Instant alert if a file is wrong</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Resubmit against a clear note</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />&ldquo;All received&rdquo; confirmation</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />See who can access your files</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-teal.svg" alt="" />Last year&rsquo;s documents</li>
+                    <li class="is-out"><img src="assets/itr/mark-x.svg" alt="" /><span class="sr-only">Let go: </span>Shared access for family members</li>
+                  </ul>
+                </div>
+                <div class="cs-scope__side cs-scope__side--indigo">
+                  <p class="cs-scope__head"><span>CA</span><span>11 of 14 taken ahead</span></p>
+                  <ul class="cs-ideas" role="list">
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Personal checklist per client</li>
+                    <li class="is-out"><img src="assets/itr/mark-x.svg" alt="" /><span class="sr-only">Let go: </span>Auto-flag wrong documents</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Support for non-digital clients</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Plain-language flags for new income</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />One format from every client</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />What&rsquo;s left, at a glance</li>
+                    <li class="is-out"><img src="assets/itr/mark-x.svg" alt="" /><span class="sr-only">Let go: </span>Client e-signatures</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Automatic reminders</li>
+                    <li class="is-out"><img src="assets/itr/mark-x.svg" alt="" /><span class="sr-only">Let go: </span>Bill clients for extra chasing</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Past seasons per client</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Live status per client</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Winman-ready export</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />&ldquo;All received&rdquo; closure</li>
+                    <li class="is-in"><img src="assets/itr/mark-check-indigo.svg" alt="" />Nudges with a set deadline</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="cs-cols cs-cols--2 cs-cols--tight">
+              <div class="cs-story-card cs-story-card--teal">
+                <p class="cs-table__head">As a taxpayer</p>
+                <p class="cs-story-card__want">I want a clear checklist upfront,</p>
+                <p class="cs-story-card__so">so I don&rsquo;t find out what&rsquo;s missing after my CA flags it.</p>
+                <span class="cs-from">From: no upfront checklist</span>
+              </div>
+              <div class="cs-story-card cs-story-card--indigo">
+                <p class="cs-table__head">As a CA</p>
+                <p class="cs-story-card__want">I want to help clients who aren&rsquo;t digital,</p>
+                <p class="cs-story-card__so">so I don&rsquo;t have to visit every one of them.</p>
+                <span class="cs-from">From: the segment I had missed</span>
+              </div>
+            </div>
+            <div>
+              <a class="cs-btn-dark" href="https://www.figma.com/design/i3txZ7QydEFK9Ve7Baf7So/ITR?node-id=2-262&amp;t=SSmiZhE22COZuX5S-4" target="_blank" rel="noopener">View all 24 user stories&nbsp;&nbsp;&rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 14 Information architecture ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="cs-ia">
+          <div class="cs-in cs-in--48">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Structure</p>
+              <h2 class="cs-h2 cs-h2--full" id="cs-ia">Mapping what lives where</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w860">Each one exists because of a finding.</p>
+            </div>
+            <div class="cs-ia-wrap">
+              <div class="cs-scroll" tabindex="0" role="region" aria-label="Taxpayer app structure. Scroll sideways on small screens.">
+                <div class="cs-ia cs-ia--teal">
+                  <p class="cs-ia__top"><span>Taxpayer app</span><span>6 sections</span></p>
+                  <p class="cs-ia__root">Taxpayer homepage</p>
+                  <ol class="cs-ia__cols" role="list">
+                    <li><p class="cs-ia__h"><span>01</span>Onboarding</p><ul role="list"><li>Sign up or log in</li><li>Filer type</li><li>Link a CA</li><li>Privacy note, upfront</li></ul></li>
+                    <li><p class="cs-ia__h"><span>02</span>Home</p><ul role="list"><li>Status board</li><li>Deadline countdown</li><li>Notifications</li><li>History</li></ul></li>
+                    <li><p class="cs-ia__h"><span>03</span>Checklist</p><ul role="list"><li>Auto-built by income type</li><li>New income or expense?</li><li>Plain-language guidance</li><li>Status per item</li></ul></li>
+                    <li><p class="cs-ia__h"><span>04</span>Collect documents</p><ul role="list"><li>Auto-fetch, with consent</li><li>Manual upload</li><li>Upload check</li></ul></li>
+                    <li><p class="cs-ia__h"><span>05</span>Submit and track</p><ul role="list"><li>Send to CA in one tap</li><li>Status per document</li><li>Resend a flagged file</li><li>Messages with CA</li><li>&ldquo;All received. Nothing pending.&rdquo;</li></ul></li>
+                    <li><p class="cs-ia__h"><span>06</span>Settings</p><ul role="list"><li>Profile and PAN</li><li>Linked accounts and consent</li><li>Data storage and access</li><li>Notifications</li></ul></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="cs-scroll" tabindex="0" role="region" aria-label="CA dashboard structure. Scroll sideways on small screens.">
+                <div class="cs-ia cs-ia--indigo">
+                  <p class="cs-ia__top"><span>CA dashboard</span><span>7 sections</span></p>
+                  <p class="cs-ia__root">CA dashboard</p>
+                  <ol class="cs-ia__cols" role="list">
+                    <li><p class="cs-ia__h"><span>01</span>Onboarding</p><ul role="list"><li>Sign up or log in</li><li>Practice setup</li></ul></li>
+                    <li><p class="cs-ia__h"><span>02</span>Dashboard</p><ul role="list"><li>Live status board</li><li>Season timeline</li></ul></li>
+                    <li><p class="cs-ia__h"><span>03</span>Clients</p><ul role="list"><li>Client list</li><li>Client profile</li></ul></li>
+                    <li><p class="cs-ia__h"><span>04</span>Requests</p><ul role="list"><li>New income or expense?</li><li>Suggested checklist</li><li>Escalating reminders</li></ul></li>
+                    <li><p class="cs-ia__h"><span>05</span>Review and flag</p><ul role="list"><li>Review documents</li><li>Flag wrong or missing</li><li>Mark complete</li><li>Client closed</li></ul></li>
+                    <li><p class="cs-ia__h"><span>06</span>Assisted mode</p><ul role="list"><li>Enter data for a client</li><li>Physical collection log</li><li>For elderly or low-tech clients</li></ul></li>
+                    <li><p class="cs-ia__h"><span>07</span>Export &amp; settings</p><ul role="list"><li>Export structured data</li><li>Team and assistant access</li><li>Practice details</li></ul></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div class="cs-loops">
+              <p class="cs-small-label cs-amber">Three calls I&rsquo;d defend</p>
+              <ol class="cs-cols cs-cols--3 cs-cols--tight cs-calls" role="list">
+                <li><span>01</span><p class="cs-calls__t">Two ways to collect</p><p>Fetch what banks can send. Upload the rest. OCR stops the retyping.</p></li>
+                <li><span>02</span><p class="cs-calls__t">Assisted Mode is a section, not an edge case</p><p>A third of clients need in-person help. Self-serve alone would fail them.</p></li>
+                <li><span>03</span><p class="cs-calls__t">Messages live inside Submit and Track</p><p>Chat sits beside status, because the two are tightly linked.</p></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+<!-- ================= 15 User flows ================= -->
+        <section class="cs-sec cs-sec--sand" aria-labelledby="cs-flows">
+          <div class="cs-in cs-in--32">
+            <div class="cs-head">
+              <p class="cs-eyebrow">User flows</p>
+              <h2 class="cs-h2" id="cs-flows">One season, four handoffs</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w860">Ritika&rsquo;s side can&rsquo;t work without her CA&rsquo;s, so the flow shows both. Delays happened between people, not inside screens, so it is mapped around the moments work changes hands.</p>
+            </div>
+            <div class="cs-scroll" tabindex="0" role="region" aria-label="Swimlane user flow. Scroll sideways on small screens.">
+              <img class="cs-flow" src="assets/itr/flow-swimlane.svg" width="1110" height="442" loading="lazy" alt="Swimlane flow in four stages: set up, collect, review, close. CA lane: set up practice, send checklist, track and remind, review files, then a decision, complete and correct? Yes leads to close and export. Taxpayer lane: open checklist (handed over from the CA), a decision, can it be fetched? Yes leads to auto-fetch, no leads to upload it; both lead to submit to CA, which hands files to the CA. If the CA flags it, the taxpayer fixes the flagged item and submits again. When the CA closes, the taxpayer sees it filed." />
+            </div>
+            <div>
+              <a class="cs-btn-dark" href="https://www.figma.com/design/i3txZ7QydEFK9Ve7Baf7So/ITR?node-id=13-696&amp;t=HCOlzXrKBFoAJuu2-4" target="_blank" rel="noopener">View the full user flows&nbsp;&nbsp;&rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Wireframes and testing ================= -->
+        <section class="cs-sec" aria-labelledby="cs-testing">
+          <div class="cs-in cs-in--48">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Wireframes and testing</p>
+              <h2 class="cs-h2" id="cs-testing">Tested in grey, fixed before colour</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w860">The mid-fi wireframes went back to CAs and taxpayers. Wherever they got stuck, the screen changed.</p>
+            </div>
+            <div class="cs-test">
+              <div class="cs-loopstrip">
+                <p class="cs-loopstrip__loop"><span>Wireframe</span><b aria-hidden="true">→</b><span>Test with users</span><b aria-hidden="true">→</b><span class="is-hl">Change</span><i>↺&nbsp;&nbsp;repeat</i></p>
+                <div class="cs-loopstrip__stats">
+                  <p><strong>15</strong><span><em>changes made</em>11 from CAs, 4 from taxpayers</span></p>
+                  <p><strong>1</strong><span><em>big shift</em>CAs on desktop, taxpayers on phones</span></p>
+                </div>
+              </div>
+
+              <div class="cs-sessions">
+                <p class="cs-eyebrow">In the sessions</p>
+                <div class="cs-cols cs-cols--2 cs-cols--tight">
+                  <figure class="cs-session">
+                    <div class="cs-session__photo cs-session__photo--ca"><img src="assets/itr/test-session-ca.jpg" alt="Remote testing session with a chartered accountant on desktop" loading="lazy" /></div>
+                    <figcaption><strong>Chartered Accountant</strong> · tested on desktop</figcaption>
+                  </figure>
+                  <figure class="cs-session">
+                    <div class="cs-session__photo cs-session__photo--tp"><div><img src="assets/itr/test-session-tp.jpg" alt="Remote testing session with a taxpayer on a phone" loading="lazy" /><img class="cs-session__face" src="assets/itr/test-session-tp-face.jpg" alt="" loading="lazy" /></div></div>
+                    <figcaption><strong>Taxpayer</strong> · tested on a phone</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="cs-changes" data-ba>
+                <div class="cs-ba__bar">
+                  <div>
+                    <p class="cs-eyebrow">What changed, and where</p>
+                    <p class="cs-changes__note">The most visible changes, before and after testing. Red marks what was there before, green what replaced it.</p>
+                  </div>
+                </div>
+                <div class="cs-ba__wrap">
+                <div class="cs-deck__ctrl cs-ba__ctrl cs-ba__ctrl--in">
+                    <button type="button" class="cs-deck__btn" data-dir="-1" aria-label="Previous change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+                    <p class="cs-deck__count" aria-live="polite"><span class="cs-deck__now">1</span> / 4</p>
+                    <button type="button" class="cs-deck__btn" data-dir="1" aria-label="Next change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+                  </div>
+                <div class="cs-ba__viewport">
+                  <div class="cs-ba__track">
+                  <article class="cs-ba cs-ba--tp cs-ba--phone cs-ba--pair" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                    <div class="cs-ba__text">
+                      <p class="cs-ba__line"><span class="cs-ba__who">Taxpayers kept asking:</span> &ldquo;What do I do now?&rdquo;</p>
+                      <p class="cs-ba__line"><span class="cs-ba__who">What changed:</span> A five-step tracker, and one banner that says the next step.</p>
+                    </div>
+                    <div class="cs-ba__pair"><figure class="cs-ba__shot"><figcaption>Before</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-3-before.jpg" width="402" height="874" loading="lazy" alt="Before testing: Taxpayer app - Home" /><span class="cs-ba__hl cs-ba__hl--before" style="left:3%;top:7.5%;width:94%;height:45%"></span></span></div></figure><figure class="cs-ba__shot cs-ba__shot--after"><figcaption>After</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-3-after.jpg" width="402" height="874" loading="lazy" alt="After testing: Taxpayer app - Home, the change outlined" /><span class="cs-ba__hl" style="left:0%;top:6.1%;width:100%;height:58.3%"></span></span></div></figure></div>
+                  </article>
+                  <article class="cs-ba cs-ba--tp cs-ba--phone cs-ba--pair" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                    <div class="cs-ba__text">
+                      <p class="cs-ba__line"><span class="cs-ba__who">Taxpayers got stuck on:</span> fixing a flagged file</p>
+                      <p class="cs-ba__line"><span class="cs-ba__who">What changed:</span> The CA&rsquo;s note, the flagged file, and where to find the right one, together.</p>
+                    </div>
+                    <div class="cs-ba__pair"><figure class="cs-ba__shot"><figcaption>Before</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-4-before.jpg" width="402" height="874" loading="lazy" alt="Before testing: Taxpayer app - Flagged document" /><span class="cs-ba__hl cs-ba__hl--before" style="left:5%;top:57.5%;width:90%;height:14.5%"></span></span></div></figure><figure class="cs-ba__shot cs-ba__shot--after"><figcaption>After</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-4-after.jpg" width="402" height="874" loading="lazy" alt="After testing: Taxpayer app - Flagged document, the change outlined" /><span class="cs-ba__hl" style="left:0%;top:30.7%;width:97.4%;height:15.3%"></span></span></div></figure></div>
+                  </article>
+                  <article class="cs-ba cs-ba--ca cs-ba--desk cs-ba--pair" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                    <div class="cs-ba__text">
+                      <p class="cs-ba__line"><span class="cs-ba__who">CA said:</span> &ldquo;Show status as four squares&rdquo;</p>
+                      <p class="cs-ba__line"><span class="cs-ba__who">What changed:</span> Four status tiles up top. Each one opens that list of clients.</p>
+                    </div>
+                    <div class="cs-ba__pair"><figure class="cs-ba__shot"><figcaption>Before</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-1-before.jpg" width="1440" height="1024" loading="lazy" alt="Before testing: CA dashboard - Home" /><span class="cs-ba__hl cs-ba__hl--before" style="left:20%;top:64%;width:49%;height:33%"></span></span></div></figure><figure class="cs-ba__shot cs-ba__shot--after"><figcaption>After</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-1-after.jpg" width="1440" height="1256" loading="lazy" alt="After testing: CA dashboard - Home, the change outlined" /><span class="cs-ba__hl" style="left:22.9%;top:16.5%;width:74%;height:14.8%"></span></span></div></figure></div>
+                  </article>
+                  <article class="cs-ba cs-ba--ca cs-ba--desk cs-ba--pair" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                    <div class="cs-ba__text">
+                      <p class="cs-ba__line"><span class="cs-ba__who">CA said:</span> &ldquo;Put View next to Flag&rdquo;</p>
+                      <p class="cs-ba__line"><span class="cs-ba__who">What changed:</span> A page per client, with View and Flag on every document row.</p>
+                    </div>
+                    <div class="cs-ba__pair"><figure class="cs-ba__shot"><figcaption>Before</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-2-before.jpg" width="1440" height="1024" loading="lazy" alt="Before testing: CA dashboard - Client page" /><span class="cs-ba__hl cs-ba__hl--before" style="left:72.5%;top:16%;width:9%;height:29%"></span></span></div></figure><figure class="cs-ba__shot cs-ba__shot--after"><figcaption>After</figcaption><div class="cs-ba__frame"><span class="cs-ba__canvas"><img src="assets/itr/ba-2-after.jpg" width="1440" height="1024" loading="lazy" alt="After testing: CA dashboard - Client page, the change outlined" /><span class="cs-ba__hl" style="left:53%;top:35.9%;width:19.3%;height:38.4%"></span></span></div></figure></div>
+                  </article>                  
+                  </div>
+                </div>
+                </div>
+              </div>
+            <div class="cs-more">
+                <p class="cs-eyebrow">And ten more</p>
+                <ul class="cs-more__list" role="list">
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>&ldquo;Why we ask&rdquo; note on Solo or Team</li>
+                  <li><img src="assets/itr/dot-saffron.svg" alt="" /><span class="sr-only">From taxpayers: </span>Reminder channel instead of a tech-comfort question</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>Winman chip in the header</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>Add clients as the first button</li>
+                  <li><img src="assets/itr/dot-saffron.svg" alt="" /><span class="sr-only">From taxpayers: </span>Submit stays off until all is in, with the reason</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>Empty Clients page with one button</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>Tracking grouped by who acts next</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>Add your own documents to a checklist</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>&ldquo;Comfortable with digital&rdquo; removed</li>
+                  <li><img src="assets/itr/dot-indigo.svg" alt="" /><span class="sr-only">From CAs: </span>Resources removed for clients</li>
+                </ul>
+                <p class="cs-more__legend"><span><img src="assets/itr/dot-indigo.svg" alt="" />From CAs</span><span><img src="assets/itr/dot-saffron.svg" alt="" />From taxpayers</span></p>
+              </div>
+            </div>
+            <div>
+              <a class="cs-btn-dark" href="https://www.figma.com/design/i3txZ7QydEFK9Ve7Baf7So/ITR?node-id=2-31628&amp;t=SSmiZhE22COZuX5S-4" target="_blank" rel="noopener">View the complete mid-fi wireframes&nbsp;&nbsp;→</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Final screens and live prototypes ================= -->
+        <section class="cs-sec" aria-labelledby="cs-hifi">
+          <div class="cs-in cs-in--48">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The final screens</p>
+              <h2 class="cs-h2" id="cs-hifi">Where my taste meets the system</h2>
+              <p class="cs-lead cs-lead--md cs-lead--w800">Soft gradients, frosted glass and light numbers, by eye. Every screen still passes the system’s contrast rules.</p>
+            </div>
+            <div class="cs-hifi">
+              <p class="cs-eyebrow">Taxpayer · mobile first</p>
+              <ul class="cs-hifi__phones" role="list">
+                <li><button class="cs-zoom" type="button" data-zoom="assets/itr/hf-home.jpg" aria-label="See larger: taxpayer home"><img src="assets/itr/hf-home.jpg" alt="Taxpayer home with a five-step tracker and a next-step banner" loading="lazy" /></button><p>Five-step tracker and one next-step banner.</p></li>
+                <li><button class="cs-zoom" type="button" data-zoom="assets/itr/hf-check.jpg" aria-label="See larger: taxpayer checklist"><img src="assets/itr/hf-check.jpg" alt="Taxpayer checklist with upload buttons per document" loading="lazy" /></button><p>Submit stays off until all six are in, and says why.</p></li>
+                <li><button class="cs-zoom" type="button" data-zoom="assets/itr/hf-upload.jpg" aria-label="See larger: upload check"><img src="assets/itr/hf-upload.jpg" alt="Upload sheet showing a file being checked on the way in" loading="lazy" /></button><p>Upload or take a photo. Each file is checked on the way in.</p></li>
+                <li><button class="cs-zoom" type="button" data-zoom="assets/itr/hf-resend.jpg" aria-label="See larger: flagged document"><img src="assets/itr/hf-resend.jpg" alt="Flagged document with the CA’s note and a resend button" loading="lazy" /></button><p>The CA’s note, the flagged file and one button to resend.</p></li>
+              </ul>
+            </div>
+            <div class="cs-hifi">
+              <p class="cs-eyebrow">CA · desktop first</p>
+              <ul class="cs-cols cs-cols--2 cs-cols--tight cs-hifi__desks" role="list">
+                <li><button class="cs-zoom" type="button" data-zoom="assets/itr/hf-dash.jpg" aria-label="See larger: CA dashboard"><img src="assets/itr/hf-dash.jpg" alt="CA dashboard with four status tiles" loading="lazy" /></button><p>Four status tiles. Each opens its client list.</p></li>
+                <li><button class="cs-zoom" type="button" data-zoom="assets/itr/hf-flag.jpg" aria-label="See larger: review and flag"><img src="assets/itr/hf-flag.jpg" alt="Client page with View and Flag on every document row" loading="lazy" /></button><p>View and Flag on every row. One click to approve or flag.</p></li>
+              </ul>
+            </div>
+                      <div class="cs-head cs-head--sub">
+              <p class="cs-eyebrow">Live prototypes</p>
+              <h3 class="cs-h3" id="cs-live">Not a click-through. Two apps you can use.</h3>
+              <p class="cs-lead cs-lead--md cs-lead--w860">Vibe coded with Claude Code, on desktop and mobile.<strong class="cs-lead__muted-bold"> I set the rules and tested every state.</strong></p>
+            </div>
+            <div class="cs-live">
+              <div class="cs-cols cs-cols--2 cs-cols--tight">
+                <article class="cs-app cs-app--indigo">
+                  <div class="cs-app__screen"><img class="cs-app__desk" src="assets/itr/live-ca.jpg" alt="The CA app dashboard" loading="lazy" /></div>
+                  <div class="cs-app__body">
+                    <p class="cs-app__tag">CA · desktop first</p>
+                    <h3 class="cs-app__name">Deepak’s practice</h3>
+                    <p class="cs-app__steps"><span>Invite</span><b aria-hidden="true">→</b><span>Checklist</span><b aria-hidden="true">→</b><span>Review</span><b aria-hidden="true">→</b><span>Flag</span><b aria-hidden="true">→</b><span class="is-end">Complete</span></p>
+                    <p class="cs-app__note">Log in as Deepak with 23 clients, or start fresh.</p>
+                    <a class="cs-btn-dark cs-btn-dark--plain" href="https://jeelsolanki1503-hash.github.io/ITR-CA/" target="_blank" rel="noopener">Open the CA app&nbsp;&nbsp;→</a>
+                  </div>
+                </article>
+                <article class="cs-app cs-app--teal">
+                  <div class="cs-app__screen"><img class="cs-app__phone" src="assets/itr/live-tp.jpg" alt="The taxpayer app home screen" loading="lazy" /></div>
+                  <div class="cs-app__body">
+                    <p class="cs-app__tag">Taxpayer · mobile first</p>
+                    <h3 class="cs-app__name">Ritika’s season</h3>
+                    <p class="cs-app__steps"><span>Checklist</span><b aria-hidden="true">→</b><span>Upload</span><b aria-hidden="true">→</b><span>Fix a flag</span><b aria-hidden="true">→</b><span class="is-end">Done</span></p>
+                    <p class="cs-app__note">Log in as Ritika, a returning filer, or sign up as Anita.</p>
+                    <a class="cs-btn-dark cs-btn-dark--plain" href="https://jeelsolanki1503-hash.github.io/ITR-taxpayers/" target="_blank" rel="noopener">Open the taxpayer app&nbsp;&nbsp;→</a>
+                  </div>
+                </article>
+              </div>
+              <div class="cs-realsim">
+                <div>
+                  <p class="cs-small-label">Real</p>
+                  <ul role="list"><li><span aria-hidden="true">●</span>Typing and file picking, with checks for type, size and blur</li><li><span aria-hidden="true">●</span>Every state: errors, empty screens, flags and fixes</li></ul>
+                </div>
+                <div>
+                  <p class="cs-small-label">Simulated</p>
+                  <ul role="list"><li><span aria-hidden="true">○</span>The other side: checklists arrive, clients upload on their own</li><li><span aria-hidden="true">○</span>Notifications, SMS and WhatsApp, run on timers</li><li><span aria-hidden="true">○</span>DigiLocker and bank fetch</li></ul>
+                </div>
+              </div>
+              <p class="cs-checks"><span class="cs-checks__label">Checked for</span><span><b aria-hidden="true">✓</b>Every path, end to end</span><span><b aria-hidden="true">✓</b>No dead ends</span><span><b aria-hidden="true">✓</b>Edge states: wrong password, failed upload, no CA linked</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Metrics ================= -->
+        <section class="cs-sec cs-sec--cream" aria-labelledby="cs-metrics">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Measuring it</p>
+              <h2 class="cs-h2" id="cs-metrics">How I’d know it’s working</h2>
+              <p class="cs-lead cs-lead--md">Targets to track after launch, not results yet. Every baseline comes from the research.</p>
+            </div>
+            <div class="cs-north">
+              <div class="cs-north__text">
+                <p class="cs-north__tag">North star</p>
+                <p class="cs-north__title">Files done in one round</p>
+                <p class="cs-north__desc">Every document in, and accepted by the CA, with no correction round.</p>
+              </div>
+              <div class="cs-north__compare">
+                <div><img src="assets/itr/ns-dots-today.svg" alt="" width="96" height="18" /><p class="cs-north__val">3 to 4 rounds</p><p class="cs-north__sub">Today, per client</p></div>
+                <span class="cs-north__arrow" aria-hidden="true">→</span>
+                <div><img src="assets/itr/ns-dot-goal.svg" alt="" width="18" height="18" /><p class="cs-north__val">1 round</p><p class="cs-north__sub">The goal</p></div>
+              </div>
+            </div>
+            <div class="cs-scroll" tabindex="0" role="region" aria-label="Metrics table. Scroll sideways on small screens.">
+              <table class="cs-metrics">
+                <thead>
+                  <tr><th scope="col"><span class="sr-only">Who</span></th><th scope="col">Main metric</th><th scope="col">Early signal</th><th scope="col">Guardrail</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="is-teal">Taxpayer</th>
+                    <td><img src="assets/itr/arrow-down.svg" alt="Should go down:" />Checklist to all documents in</td>
+                    <td><img src="assets/itr/arrow-up.svg" alt="Should go up:" />Documents fetched, not uploaded</td>
+                    <td><img src="assets/itr/arrow-down.svg" alt="Should go down:" />Documents flagged as wrong</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="is-indigo">CA</th>
+                    <td><img src="assets/itr/arrow-down.svg" alt="Should go down:" />Time spent retyping per client</td>
+                    <td><img src="assets/itr/arrow-up.svg" alt="Should go up:" />Clients done before first reminder</td>
+                    <td><img src="assets/itr/arrow-down.svg" alt="Should go down:" />Follow-up calls per client</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="is-amber">Trust</th>
+                    <td><img src="assets/itr/arrow-up.svg" alt="Should go up:" />Bank-link consent completed</td>
+                    <td><img src="assets/itr/arrow-up.svg" alt="Should go up:" />Clients who check who has access</td>
+                    <td><img src="assets/itr/arrow-down.svg" alt="Should go down:" />Clients falling back to WhatsApp</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cs-legend cs-legend--metrics" aria-hidden="true"><span><img src="assets/itr/arrow-up.svg" alt="" />Should go up</span><span><img src="assets/itr/arrow-down.svg" alt="" />Should go down</span></p>
+          </div>
+        </section>
+
+        <!-- ================= Where it stands ================= -->
+        <section class="cs-sec" aria-labelledby="cs-stands">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Where it stands</p>
+              <h2 class="cs-h2" id="cs-stands">What’s proven, and what comes next</h2>
+            </div>
+            <div class="cs-cols cs-cols--3 cs-cols--tight cs-stands">
+              <div class="cs-stand"><p class="cs-stand__tag"><img src="assets/itr/dot-proven.svg" alt="" />Proven</p><p>The root cause, through research and interviews</p><p>15 changes, straight from users</p><p>Every screen traces back to a finding</p></div>
+              <div class="cs-stand"><p class="cs-stand__tag"><img src="assets/itr/dot-test.svg" alt="" />Next to test</p><p>A wider round with CAs and taxpayers</p><p>Task times against the metrics above</p><p>A full accessibility audit</p></div>
+              <div class="cs-stand cs-stand--dark"><p class="cs-stand__tag"><img src="assets/itr/dot-build.svg" alt="" />Next to build</p><p>A real backend and bank links, auto-fetch first</p><p>Pricing: does the CA pay, or the taxpayer?</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Taking forward (dark) ================= -->
+        <section class="cs-sec cs-dark" aria-labelledby="cs-forward">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">What I’m taking forward</p>
+              <h2 class="cs-h2" id="cs-forward">Five things I’d do again</h2>
+            </div>
+            <ul class="cs-lessons" role="list">
+              <li><span aria-hidden="true"></span><p class="cs-lessons__t">Loops beat lines.</p><p>Going back to the CA after wireframes sharpened every layout.</p></li>
+              <li><span aria-hidden="true"></span><p class="cs-lessons__t">Ask before picking the device.</p><p>I assumed one. My users had two.</p></li>
+              <li><span aria-hidden="true"></span><p class="cs-lessons__t">Measure before styling.</p><p>Counting the problems first made every rule easy to defend.</p></li>
+              <li><span aria-hidden="true"></span><p class="cs-lessons__t">Label every number.</p><p>An honest estimate survives a hard follow-up.</p></li>
+              <li><span aria-hidden="true"></span><p class="cs-lessons__t">AI builds, I decide.</p><p>Claude Code shipped two live apps fast. The calls were mine.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= End of the page: way back ================= -->
+        <footer class="cell cs-foot">
+          <div class="foot">
+            <a class="brand" href="index.html" data-transition="Jeel Solanki"><img class="sunflower" src="assets/sunflower.png" alt="" width="28" height="28" /><span>Jeel Solanki</span></a>
+            <div class="foot__links">
+              <a class="cs-foot__back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span> All work</a>
+              <span class="foot__year">© 2026</span>
+              <a class="cs-foot__top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

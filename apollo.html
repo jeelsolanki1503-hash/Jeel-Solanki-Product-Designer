@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Apollo 24|7 case study · Jeel Solanki</title>
+    <meta name="description" content="Case study: a redesign of the Apollo 24|7 pharmacy ordering journey, backed by a UX audit and 4 usability tests." />
+    <meta name="author" content="Jeel Solanki" />
+    <meta name="theme-color" content="#0b4a45" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Apollo 24|7 case study · Jeel Solanki" />
+    <meta property="og:description" content="Redesigned pharma product ordering on Apollo 24|7 after finding multiple issues." />
+
+    <link rel="icon" href="assets/sunflower.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/sunflower.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/apollo.css" />
+    <link rel="stylesheet" href="css/transition.css" />
+
+    <script type="module" src="js/case.js"></script>
+    <script type="module" src="js/apollo.js"></script>
+  </head>
+  <body class="is-case is-apollo">
+    <!-- Page-switch curtain: covers the page on arrival, then lifts away -->
+    <div class="curtain is-covering" id="curtain" aria-hidden="true">
+      <div class="curtain__panel">
+        <p class="curtain__label"><span class="curtain__dot"></span><span class="curtain__text">Apollo case study</span></p>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell" id="app">
+      <div id="topbar-slot"></div>
+
+      <main class="bento cs" id="main" tabindex="-1">
+        <!-- ================= Cover ================= -->
+        <section class="cs-sec ap-hero" aria-labelledby="ap-title">
+          <div class="cs-in">
+            <a class="cs-back ap-back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span><span>All work</span></a>
+            <div class="ap-hero__grid">
+              <div class="ap-hero__text">
+                <h1 class="ap-h1" id="ap-title">Redesigned pharma product ordering on Apollo 24|7 after finding multiple issues</h1>
+                <p class="ap-hero__intro">A redesign of the pharmacy ordering journey, backed by a UX audit and 4 usability tests</p>
+              </div>
+              <div class="ap-hero__stage" role="img" aria-label="Apollo 24|7 homepage before and after the redesign, shown on two phones">
+                <img class="ap-hero__ph ap-hero__ph--b" src="assets/apollo/hero-before.png" width="548" height="1009" alt="" />
+                <img class="ap-hero__ph ap-hero__ph--a" src="assets/apollo/hero-after.png" width="548" height="1009" alt="" />
+                <span class="ap-chip ap-chip--before" aria-hidden="true">Before</span>
+                <span class="ap-chip ap-chip--after" aria-hidden="true">After</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Introduction ================= -->
+        <section class="cs-sec" aria-labelledby="ap-intro">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Introduction</p>
+              <h2 class="cs-h2" id="ap-intro">Making Apollo 24|7 easier to order from: browsing the product, to understand what the platform has to offer, honest information and less clutter</h2>
+            </div>
+            <div class="ap-intro">
+              <div class="ap-intro__copy">
+                <p>Apollo 24|7 is one of India’s biggest health apps. People use it to order medicines, book lab tests, talk to doctors and a lot more.</p>
+                <p>I studied one complete journey: open the app, browse the homepage, search for a sunscreen, add it to cart, add an address and reach payment. Then I watched real people try it, found where they got stuck, and redesigned those screens.</p>
+                <dl class="ap-meta">
+                  <div><dt>My role</dt><dd>UX research, UX audit, UI redesign</dd></div>
+                  <div><dt>Tools</dt><dd>Figma, Google Docs</dd></div>
+                  <div><dt>Screens redesigned</dt><dd>11</dd></div>
+                </dl>
+              </div>
+              <div class="ap-env">
+                <h3 class="ap-env__t">Testing Environment</h3>
+                <dl>
+                  <div><dt>Device</dt><dd><span class="ap-pill ap-pill--blue">Mobile</span></dd></div>
+                  <div><dt>Operating System</dt><dd><span class="ap-pill ap-pill--green">iOS and Android</span></dd></div>
+                  <div><dt>Testing method used</dt><dd><span class="ap-pill ap-pill--purple">UX Audit + Usability Testing</span></dd></div>
+                  <div><dt>People tested</dt><dd><span class="ap-pill ap-pill--orange">4 people, Remote, Think aloud</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Problem in one line ================= -->
+        <section class="cs-sec ap-dark" aria-labelledby="ap-oneline">
+          <div class="cs-in">
+            <p class="cs-eyebrow ap-eyebrow--light" id="ap-oneline">The problem in one line</p>
+            <p class="ap-oneline">Too much clutter, wrong details, a repeated membership pop-up, split carts and payments, and confusing address and payment steps made a simple order hard to finish.</p>
+          </div>
+        </section>
+
+        <!-- ================= Process and insights ================= -->
+        <section class="cs-sec" aria-labelledby="ap-process">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Process and insights</p>
+              <h2 class="cs-h2" id="ap-process">How I found what was broken</h2>
+            </div>
+            <ul class="ap-links" role="list">
+              <li><a href="https://www.figma.com/design/o5wn504lTxj79obCAIMVit/UX-Audit_Apollo-247?node-id=0-1&amp;t=I3wMP0v3kd6QL0zP-1" target="_blank" rel="noopener">Link for the detailed UX Audit <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://docs.google.com/document/d/1yrMjlGyBef-1yIrzu882vpcNV1gnavtO9i314KM418Y/edit?tab=t.yyd0ckk9zmca" target="_blank" rel="noopener">Link for the usability testing report <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.figma.com/design/TbwXDWoI3oVpRC0AyNmmMu/UX-AUDIT?node-id=95-2396" target="_blank" rel="noopener">Link for the insights to design direction: problem solution mapping <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <ol class="ap-steps" role="list">
+              <li><span class="ap-steps__n">01</span><p class="ap-steps__t">Audit</p><p>Checked 8 app screens against 10 well-known usability rules (Nielsen’s heuristics).</p></li>
+              <li><span class="ap-steps__n">02</span><p class="ap-steps__t">Test</p><p>Watched 4 people use the app on their own phones while they spoke their thoughts aloud.</p></li>
+              <li><span class="ap-steps__n">03</span><p class="ap-steps__t">Map</p><p>Turned 43 problems into a clear “what we saw, why it matters, what to change” table.</p></li>
+              <li><span class="ap-steps__n">04</span><p class="ap-steps__t">Redesign</p><p>Redesigned 11 screens in Apollo’s own design system, checking each against apps like Amazon, 1mg and Blinkit.</p></li>
+            </ol>
+            <div class="ap-summary">
+              <div class="ap-summary__copy">
+                <p>A <strong>heuristic evaluation</strong> (an expert review using 10 usability rules) was done on 8 screens of the Apollo 24|7 app. The <strong>goal</strong> was to <strong>order one sunscreen from the home page to payment</strong>, and spot anything that makes this harder than it should be.</p>
+                <p>To check the review against real behaviour, <strong>4 people</strong> used the app on their own phones while <strong>talking through what they saw and felt</strong>. Each one browsed, searched, added a product and went through checkout, stopping before paying.</p>
+              </div>
+              <ul class="ap-notes" role="list">
+                <li><strong>Too much information:</strong> all 4 people called the home page cluttered. Medicines sat below ads, about 11 scrolls down.</li>
+                <li><strong>Wrong information:</strong> product page also listed two different expiry dates.</li>
+                <li><strong>Hard to find:</strong> no one tapped “Order with prescription”, and no one could explain “Circle”, “Apollo Assured” or “HC”.</li>
+                <li><strong>Membership pushed again and again:</strong> the Circle pop-up appeared at add to cart, in the cart and after saving an address, with the costliest plan already ticked.</li>
+                <li><strong>Separate carts and payments:</strong> adding a lab test made a second cart and a second payment.</li>
+                <li><strong>Confusing address steps:</strong> the map pin landed in the wrong area, an error showed before anyone typed, and logged-in users had to type their name and phone again.</li>
+                <li><strong>Unclear payment:</strong> the total changed from ₹341.08 to ₹325.08 with no explanation, there was no clear “Pay” button, and payment options were repeated or missing.</li>
+              </ul>
+            </div>
+            <ul class="ap-stats" role="list">
+              <li><span class="ap-stats__n">4</span><span>people tested in live, think-aloud sessions</span></li>
+              <li><span class="ap-stats__n">4 of 4</span><span>called the app cluttered or “very complicated”</span></li>
+              <li><span class="ap-stats__n">3 of 3</span><span>recorded users saw the wrong delivery city</span></li>
+              <li><span class="ap-stats__n">2 of 4</span><span>found it hard to get back to the home screen</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= Problems flagged ================= -->
+        <section class="cs-sec ap-sec--cream" aria-labelledby="ap-flagged">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">What problems were flagged</p>
+              <h2 class="cs-h2" id="ap-flagged">Where the order falls apart</h2>
+              <p class="cs-lead">Each numbered card explains one problem in plain words. The red box on the screen shows where it happens.</p>
+            </div>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Homepage</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-home.jpg" width="550" height="1064" data-boxes="52,79,245,152,1;328,86,540,145,2;244,282,368,364,3;405,411,548,576,3" loading="lazy" alt="Current Apollo 24|7 homepage with the delivery city, header icons, insurance tab and insurance card boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Wrong delivery city</p><p>The app showed Mumbai for people who live elsewhere. They found out only at checkout.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Icons with no labels</p><p>“Explore Circle” and “HC” are brand words with no explanation.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Insurance in three places</p><p>Three entries with three icons, and two of them open different pages.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>All 3 recorded users saw a city they don’t live in, like Mumbai for a user in Nanded.</li>
+                    <li>No one in testing could explain what Circle or HC mean.</li>
+                    <li>People didn’t know which one to tap and could land on the wrong page.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Pharmacy</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-pharmacy.jpg" width="550" height="1090" data-boxes="337,88,467,149,1;0,267,549,440,2;282,474,521,690,3" loading="lazy" alt="Current Apollo pharmacy page with the unlabelled icons, brand banner and substitutes card boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Icons with no labels</p><p>The % and HC icons have no labels.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Ads before medicines</p><p>A brand banner fills the top. There is no “Pharmacy” title, and snacks come before medicines.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Pharmacist jargon</p><p>“Same Salt, Same Efficacy” means a cheaper medicine with the same ingredient, but it doesn’t say so.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>No one in testing could say what “HC” means.</li>
+                    <li>People weren’t sure they were on the pharmacy page, and no one tapped “Order with prescription”.</li>
+                    <li>A money-saving offer goes unused because the words are unclear.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Search results</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-search.jpg" width="550" height="1208" data-boxes="277,404,326,430,1;7,513,545,547,2;178,979,375,1040,3" loading="lazy" alt="Current Apollo search results with the ad label, delivery formats and floating button boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Ads are hard to spot</p><p>Paid results only have a tiny grey “AD”, and there is no result count.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Three ways to write delivery</p><p>“3 HR”, “16 OCT” and “3 HRS 30 MINS”, each with a different icon.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Button covers products</p><p>A floating “View all results” button sits on top of names and Add buttons.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>People can’t tell which results are paid.</li>
+                    <li>Mixed formats make results slower to compare.</li>
+                    <li>All 4 people relied on search, so this page matters most.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Product detail page</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-pdp.jpg" width="550" height="984" data-boxes="13,176,539,368,1;22,557,168,678,2;386,557,533,678,3" loading="lazy" alt="Current Apollo product page with the offers, return caption and expiry date boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Promos before product info</p><p>Offers and a Circle ad sit above delivery and product details.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Return rule hidden</p><p>“Non returnable” is a tiny caption far from the Add to cart button.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Two different expiry dates</p><p>This says 25-02-2029, while another part of the page says Jun-27.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>How to use and ingredients were hidden inside banner images.</li>
+                    <li>People may buy without knowing they can’t return it.</li>
+                    <li>Harshil noticed the two dates and started to doubt the product.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Add to cart pop-up</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-popup.jpg" width="550" height="1208" data-boxes="479,193,537,250,1;369,463,531,730,2;115,808,434,876,3" loading="lazy" alt="Current Circle membership pop-up with the floating close button, pre-ticked plan and Add To Cart button boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Hard to close</p><p>The close (X) floats outside the card, and there is no “No thanks”.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Costliest plan pre-ticked</p><p>The 12-month membership is already selected for you.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Misleading button</p><p>“Add To Cart” actually adds a paid membership.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>The pop-up opened every time Harshil tapped Proceed.</li>
+                    <li>India’s dark-pattern rules (CCPA, 2023) call a pre-ticked paid add-on “basket sneaking”.</li>
+                    <li>People could buy a membership by mistake.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Cart page</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-cart.jpg" width="550" height="954" data-boxes="0,63,549,145,1;16,277,533,519,2;131,737,222,770,3" loading="lazy" alt="Current Apollo cart with the missing title, Circle ad and unclear labels boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">No “Cart” title</p><p>Only a back arrow and search; nothing says this is your cart.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Upsell before your item</p><p>A big Circle ad sits above the product you are buying.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Unclear words</p><p>“Tube of 1” and “Yay! claim this OFFER” don’t tell you much.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>People weren’t sure where they were.</li>
+                    <li>The item being bought is the least visible thing on the page.</li>
+                    <li>Adding a lab test created a second cart and a second payment.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Delivery and address</h3>
+              <div class="ap-prob__grid ap-link ap-link--align" data-tone="red">
+                <div class="ap-phones ap-phones--stack">
+                  <figure class="ap-phone"><img src="assets/apollo/before-address-1.jpg" width="550" height="1208" data-boxes="14,930,535,1043,1" loading="lazy" alt="Current map screen with the address starting in the wrong city boxed in red" /></figure>
+                  <figure class="ap-phone"><img src="assets/apollo/before-address-2.jpg" width="550" height="1208" data-boxes="242,587,310,648,2;14,1069,535,1137,3" loading="lazy" alt="Current address sheet with the floating close button and the ordering for someone else option boxed in red" /></figure>
+                </div>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Pin in the wrong city</p><p>The pin and address start in Delhi for a user in Mumbai.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Close button outside the sheet</p><p>The X floats above the sheet, away from the content it closes.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Easy to tap the wrong option</p><p>“Ordering for someone else?” has no explanation, and people opened it by mistake.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>Adding an address took several tries for Harshil and Rutuja.</li>
+                    <li>Logged-in users had to type their name and phone again.</li>
+                    <li>Delivery time changed from 45 mins to 4 hrs after saving, with no message.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-prob">
+              <h3 class="ap-screen">Payment page</h3>
+              <div class="ap-prob__grid ap-link" data-tone="red">
+                <figure class="ap-phone"><img src="assets/apollo/before-payment.jpg" width="550" height="1156" data-boxes="63,97,149,135,1;37,541,282,626,2;10,854,542,1053,3" loading="lazy" alt="Current Apollo payment page with the total, Add New Card button and NPS Swasthya option boxed in red" /></figure>
+                <div class="ap-prob__side">
+                  <ol class="ap-issues ap-link__cards" role="list">
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Price changed with no reason</p><p>₹341.08 in the cart becomes ₹325.08 here, with no bill to check.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">The odd one out</p><p>“Add New Card” is orange, while every other action is teal.</p></li>
+                    <li><span class="ap-tag ap-tag--red">Notice</span><p class="ap-issues__t">Unexplained option</p><p>“NPS Swasthya” isn’t explained, so most people skip it.</p></li>
+                  </ol>
+                  <ol class="ap-pnotes" role="list">
+                    <li>People can’t check what they are paying for.</li>
+                    <li>There is no clear “Pay” button, so people aren’t sure how to finish.</li>
+                    <li>Amazon Pay appears 3 times, while PhonePe and Paytm are missing.</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= Rules followed ================= -->
+        <section class="cs-sec" aria-labelledby="ap-rules">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Rules followed</p>
+              <h2 class="cs-h2" id="ap-rules">What every screen had to do</h2>
+              <p class="cs-lead">What each redesigned screen needed to do, in simple words.</p>
+            </div>
+            <ul class="ap-rules" role="list">
+              <li><h3 class="ap-rules__t">Homepage</h3><ul class="ap-dots" role="list"><li>Show the right delivery city and time first.</li><li>Put medicines and services first; cut ads and unclear icons.</li></ul></li>
+              <li><h3 class="ap-rules__t">Pharmacy</h3><ul class="ap-dots" role="list"><li>Give the page a clear title and put medicines first.</li><li>Make prescription upload and reorder the two main actions.</li></ul></li>
+              <li><h3 class="ap-rules__t">Search</h3><ul class="ap-dots" role="list"><li>Show a result count and label ads honestly.</li><li>Show the same details on every product card.</li></ul></li>
+              <li><h3 class="ap-rules__t">Product page</h3><ul class="ap-dots" role="list"><li>Put delivery, returns and one expiry date next to the price.</li><li>Keep product info short, clear and easy to compare.</li></ul></li>
+              <li><h3 class="ap-rules__t">Add to cart</h3><ul class="ap-dots" role="list"><li>Confirm the item was added, with no surprise membership.</li><li>Show fees upfront.</li></ul></li>
+              <li><h3 class="ap-rules__t">Cart</h3><ul class="ap-dots" role="list"><li>Show the item first and list every fee.</li><li>Use one cart and one payment for everything.</li></ul></li>
+              <li><h3 class="ap-rules__t">Delivery and address</h3><ul class="ap-dots" role="list"><li>Start from the real location and fill in known details.</li><li>Show the delivery time before saving.</li></ul></li>
+              <li><h3 class="ap-rules__t">Payment</h3><ul class="ap-dots" role="list"><li>Show what you are paying for, with a clear Pay button.</li><li>Put the usual payment method first.</li></ul></li>
+              <li><h3 class="ap-rules__t">Whole app</h3><ul class="ap-dots" role="list"><li>Keep Home one tap away.</li><li>Add a language option for non-English speakers.</li></ul></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= The new designs ================= -->
+        <section class="cs-sec ap-sec--cream" aria-labelledby="ap-new">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">The new designs</p>
+              <h2 class="cs-h2" id="ap-new">Before and after, change by change</h2>
+              <p class="cs-lead">Left: the current app with the problems in red. Right: the redesign, with each change explained in green.</p>
+            </div>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Homepage (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-home.jpg" width="550" height="1064" data-boxes="52,79,245,152,1;328,86,540,145,2;244,282,368,364,3;405,411,548,576,3" loading="lazy" alt="Current Apollo 24|7 homepage with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Wrong delivery city</p><p>Shows Mumbai for people who live elsewhere.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Icons with no labels</p><p>“Explore Circle” and “HC” are never explained.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Insurance in three places</p><p>Three entries that open different pages.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-home.jpg" width="550" height="2918" data-boxes="0,84,548,143,1;0,316,548,649,2;0,657,548,895,3;0,1360,548,1609,4;0,1617,548,2245,5;0,2410,548,2548,6" loading="lazy" alt="Redesigned Apollo 24|7 homepage with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Right city, shown first</p><p>Uses your phone’s location and shows delivery time. Change it in one tap.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Medicines first</p><p>Upload a prescription or reorder, right at the top.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">One labelled list of services</p><p>Medicines, lab tests, doctors and insurance, each shown once.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Circle explained once</p><p>A simple card says what it costs and what you get. Joining is optional.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Save and compare</p><p>Tabs for best sellers, lowest price and brands. Every card has a heart to save it.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Help is easy to find</p><p>A Help &amp; support row with chat and phone.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Pharmacy (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-pharmacy.jpg" width="550" height="1090" data-boxes="337,88,467,149,1;0,267,549,440,2;282,474,521,690,3" loading="lazy" alt="Current Apollo pharmacy page with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Icons with no labels</p><p>The % and HC icons have no labels.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Ads before medicines</p><p>No title, and snacks come before medicines.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Pharmacist jargon</p><p>“Same Salt, Same Efficacy” is unclear.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-pharmacy.jpg" width="550" height="3504" data-boxes="0,2,548,260,1;0,269,548,602,2;0,610,548,1059,3;0,1067,548,1308,4;0,1589,548,2267,5;0,2276,548,2516,6" loading="lazy" alt="Redesigned Apollo pharmacy page with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Clear page title</p><p>“Pharmacy” at the top, with your area and delivery time.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Two main actions up top</p><p>Upload prescription and Reorder, with a short “How it works”.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Medicines before snacks</p><p>Vitamins, acidity, pain relief and fever come first.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Plain words for cheaper options</p><p>“Same medicine, lower price. Same active ingredient.”</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">One button style everywhere</p><p>Every Add button looks and works the same.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Offers in one place</p><p>Bank and card offers, applied automatically at payment.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Search results (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-search.jpg" width="550" height="1208" data-boxes="277,404,326,430,1;7,513,545,547,2;178,979,375,1040,3" loading="lazy" alt="Current Apollo search results with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Ads are hard to spot</p><p>A tiny grey “AD”, and no result count.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Three ways to write delivery</p><p>“3 HR”, “16 OCT”, “3 HRS 30 MINS”.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Button covers products</p><p>“View all results” floats over names.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-search.jpg" width="550" height="1610" data-boxes="0,168,548,217,1;0,242,548,393,2;0,401,548,1364,3" loading="lazy" alt="Redesigned Apollo search results with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Quick filters</p><p>Filter by delivery time, SPF or price in one tap.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Result count, honest ads</p><p>“24 results”, and paid items say “Sponsored”. One delivery format.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Same details on every card</p><p>Full names, pack size, delivery, price and price per unit, always in the same place.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Product detail page (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-pdp.jpg" width="550" height="984" data-boxes="13,176,539,368,1;22,557,168,678,2;386,557,533,678,3" loading="lazy" alt="Current Apollo product page with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Promos before product info</p><p>Offers and a Circle ad come first.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Return rule hidden</p><p>“Non returnable” is a tiny caption.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Two different expiry dates</p><p>25-02-2029 here, Jun-27 elsewhere.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-pdp.jpg" width="550" height="3352" data-boxes="318,513,519,559,1;14,867,300,916,2;14,1033,535,1251,3;0,1282,548,1947,4;0,1955,548,2342,5;0,2351,548,2679,6;0,3266,548,3349,7" loading="lazy" alt="Redesigned Apollo product page with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Similar products, one tap away</p><p>Opens a side-by-side comparison of similar items.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Pack sizes side by side</p><p>Each size shows its own price.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Returns and expiry next to the price</p><p>Delivery time, return rule and one expiry date, before you buy.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Short, clear product info</p><p>Details, how to use and ingredients in plain words, opened only when needed.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Honest ratings</p><p>Rating count from verified buyers only.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Ask a pharmacist</p><p>Real answers from Apollo pharmacists.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Save for later</p><p>Save the product or add it to cart from anywhere on the page.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Add to cart pop-up (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-popup.jpg" width="550" height="1208" data-boxes="479,193,537,250,1;369,463,531,730,2;115,808,434,876,3" loading="lazy" alt="Current Circle membership pop-up with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Hard to close</p><p>The X floats outside, and no “No thanks”.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Costliest plan pre-ticked</p><p>The 12-month plan is already selected.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Misleading button</p><p>“Add To Cart” adds a paid membership.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-popup.jpg" width="550" height="1213" data-boxes="0,600,548,712,1;14,833,535,928,2;14,949,535,1066,3" loading="lazy" alt="Redesigned added to cart sheet with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Clear confirmation</p><p>“Added to cart”, with the close button inside the sheet.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Fees shown upfront</p><p>₹341.08 includes ₹7.08 fees, said clearly.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Circle is optional</p><p>Never pre-ticked, with the benefits in plain words.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Cart page (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-cart.jpg" width="550" height="954" data-boxes="0,63,549,145,1;16,277,533,519,2;131,737,222,770,3" loading="lazy" alt="Current Apollo cart with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">No “Cart” title</p><p>Nothing says this is your cart.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Upsell before your item</p><p>A big Circle ad sits above the product.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Unclear words</p><p>“Tube of 1” and “Yay! claim this OFFER”.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-cart.jpg" width="550" height="2354" data-boxes="0,2,548,148,1;0,157,548,518,2;0,667,548,830,3;0,838,548,1408,4;0,1417,548,1657,5;0,2243,548,2351,6" loading="lazy" alt="Redesigned Apollo cart with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Clear title</p><p>“Cart · 1 item” and where it will be delivered.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Your item first</p><p>Save for later or remove, right below the item. One cart for medicines, tests and consults.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Optional, unticked Circle</p><p>Shown once, only if you want it.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Every fee listed</p><p>Handling and platform fees shown before you pay.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Offers next to the bill</p><p>Bank offers apply automatically at payment.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Total always visible</p><p>₹341.08 and the next step stay at the bottom.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Delivery and address (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <div class="ap-phones ap-phones--stack">
+                    <figure class="ap-phone"><img src="assets/apollo/before-address-1.jpg" width="550" height="1208" data-boxes="14,930,535,1043,1" loading="lazy" alt="Current map screen with problems boxed in red" /></figure>
+                    <figure class="ap-phone"><img src="assets/apollo/before-address-2.jpg" width="550" height="1208" data-boxes="242,587,310,648,2;14,1069,535,1137,3" loading="lazy" alt="Current address sheet with problems boxed in red" /></figure>
+                  </div>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Pin in the wrong city</p><p>Starts in Delhi for a user in Mumbai.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Close button outside the sheet</p><p>The X floats above the sheet.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Easy to tap the wrong option</p><p>“Ordering for someone else?” is unexplained.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <div class="ap-phones ap-phones--stack">
+                    <figure class="ap-phone"><img src="assets/apollo/after-address-1.jpg" width="550" height="1212" data-boxes="0,450,548,562,1;14,576,535,669,2" loading="lazy" alt="Redesigned address sheet with each change boxed in green" /></figure>
+                    <figure class="ap-phone"><img src="assets/apollo/after-address-2.jpg" width="550" height="2044" data-boxes="0,157,548,524,3;0,533,548,720,4;14,807,535,941,5;0,1404,548,1914,6" loading="lazy" alt="Redesigned address confirmation with each change boxed in green" /></figure>
+                  </div>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Close button inside the sheet</p><p>Each option has a short line that explains it.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Start from your real location</p><p>Most accurate, so the pin lands in the right place.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Pin you can trust</p><p>Starts at your location; move the map to adjust.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Delivery time before saving</p><p>You see when this pin gets delivery, before you save.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Example text, no early errors</p><p>Shows “e.g. Flat 402” and warns only after a field is left empty.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Name and phone filled in</p><p>Taken from your Apollo account, so no retyping.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <article class="ap-ba">
+              <div class="ap-ba__col ap-ba__col--before">
+                <h3 class="ap-ba__h">Payment page (before)</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="red">
+                  <figure class="ap-phone"><img src="assets/apollo/before-payment.jpg" width="550" height="1156" data-boxes="63,97,149,135,1;37,541,282,626,2;10,854,542,1053,3" loading="lazy" alt="Current Apollo payment page with problems boxed in red" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Price changed with no reason</p><p>₹341.08 becomes ₹325.08, no bill shown.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">The odd one out</p><p>“Add New Card” is orange; others are teal.</p></li>
+                    <li class="ap-card ap-card--red"><span class="ap-tag ap-tag--red">Notice</span><p class="ap-card__t">Unexplained option</p><p>“NPS Swasthya” isn’t explained.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="ap-ba__col ap-ba__col--after">
+                <h3 class="ap-ba__h">After</h3>
+                <div class="ap-ba__body ap-link ap-link--align" data-tone="green">
+                  <figure class="ap-phone"><img src="assets/apollo/after-payment.jpg" width="550" height="2460" data-boxes="0,157,548,502,1;0,511,548,705,2;0,713,548,908,3;0,1237,548,1770,4;0,1778,548,2042,5;0,2051,548,2330,6;0,2338,548,2457,7" loading="lazy" alt="Redesigned Apollo payment page with each change boxed in green" /></figure>
+                  <ol class="ap-cards ap-link__cards" role="list">
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Order summary, same total</p><p>Item, address, delivery time and ₹341.08, matching the cart.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Last used method picked</p><p>Your usual way to pay is ready.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Pay with any UPI ID</p><p>Works with PhonePe, Paytm and others.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Grouped payment methods</p><p>UPI, Cards and More ways to pay, each shown once.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Help if a payment fails</p><p>Explains refunds and links to support.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">NPS explained in one line</p><p>Says what NPS is before asking you to use it.</p></li>
+                    <li class="ap-card ap-card--green"><span class="ap-tag ap-tag--green">Idea</span><p class="ap-card__t">Clear Pay button</p><p>“Pay ₹341.08” at the bottom, always visible.</p></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= More redesigned screens ================= -->
+        <section class="cs-sec" aria-labelledby="ap-more">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">More redesigned screens</p>
+              <h2 class="cs-h2" id="ap-more">The in-between screens, cleaned up</h2>
+              <p class="cs-lead">The smaller steps between the big screens, cleaned up the same way.</p>
+            </div>
+            <ul class="ap-more" role="list">
+              <li><figure class="ap-phone"><img src="assets/apollo/more-recent.jpg" width="550" height="1266" loading="lazy" alt="Redesigned search screen showing recent searches" /></figure><p class="ap-more__t">Recent searches</p><p>Your last searches show up as soon as you tap search.</p></li>
+              <li><figure class="ap-phone"><img src="assets/apollo/more-compare.jpg" width="550" height="1213" loading="lazy" alt="Redesigned comparison of similar sunscreens" /></figure><p class="ap-more__t">Compare similar products</p><p>Price, price per unit, SPF and rating, side by side.</p></li>
+              <li><figure class="ap-phone"><img src="assets/apollo/more-apollo.jpg" width="550" height="1259" loading="lazy" alt="Redesigned section with card offers, lab tests, nearby pharmacies and Apollo services" /></figure><p class="ap-more__t">More from Apollo</p><p>Card offers, lab tests, nearby pharmacies and Apollo services.</p></li>
+              <li><figure class="ap-phone"><img src="assets/apollo/more-help.jpg" width="550" height="814" loading="lazy" alt="Redesigned Help and support row followed by Apollo stories" /></figure><p class="ap-more__t">Help is always close</p><p>A Help &amp; support row, then Apollo’s own stories at the end.</p></li>
+            </ul>
+            <div class="ap-cta">
+              <a class="ap-cta__btn" href="https://www.figma.com/design/o5wn504lTxj79obCAIMVit/Apollo-247?node-id=6-750&amp;t=fXuvDQpQssYecbuM-1" target="_blank" rel="noopener">See all complete before and after screens →</a>
+              <p>Every old and new screen, full length and side by side.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Success metrics ================= -->
+        <section class="cs-sec ap-sec--cream" aria-labelledby="ap-metrics">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Success metrics</p>
+              <h2 class="cs-h2" id="ap-metrics">How we’ll know it worked</h2>
+              <p class="cs-lead">Each number below comes from a problem we saw in testing or in the audit. If the redesign works, each number should go up or down as shown.</p>
+            </div>
+            <div class="ap-north">
+              <div>
+                <p class="ap-north__k">The one number that matters most (north star)</p>
+                <p class="ap-north__t"><strong>Order completion rate:</strong> How many people finish their order</p>
+                <p>Out of everyone who starts looking for a product, how many end up paying for it. If this goes up, the whole journey got easier, not just one screen.</p>
+                <p class="ap-north__eg">Example: 120 paid orders out of 1,000 people who started = 12%.</p>
+              </div>
+              <span class="ap-should ap-should--up ap-north__pill">↑ Increase</span>
+            </div>
+
+            <div class="ap-table" role="table" aria-label="Success metrics">
+              <div class="ap-table__head" role="row">
+                <span role="columnheader">What we check-Metrics</span>
+                <span role="columnheader">What to track</span>
+                <span role="columnheader">Why it matters (from research)</span>
+                <span role="columnheader">Should</span>
+              </div>
+              <div role="rowgroup">
+                <p class="ap-table__group" role="row"><span role="cell">Finding the product</span></p>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How fast people add something to cart</span>
+                  <span role="cell" data-l="What to track">Time from opening the app to the first tap on “Add”</span>
+                  <span role="cell" data-l="Why it matters">All 4 people said the app felt cluttered. Medicines were hidden under ads.</span>
+                  <span role="cell"><span class="ap-should ap-should--down">↓ Go down</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How many use “Upload prescription” or “Reorder”</span>
+                  <span role="cell" data-l="What to track">Out of everyone who opens the Pharmacy page, how many tap one of these</span>
+                  <span role="cell" data-l="Why it matters">No one tapped “Order with prescription” during testing.</span>
+                  <span role="cell"><span class="ap-should ap-should--up">↑ Go up</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How often search leads to a product</span>
+                  <span role="cell" data-l="What to track">Out of all searches, how many end with someone opening a product</span>
+                  <span role="cell" data-l="Why it matters">Everyone used search, but names were cut off and a button covered results.</span>
+                  <span role="cell"><span class="ap-should ap-should--up">↑ Go up</span></span>
+                </div>
+              </div>
+              <div role="rowgroup">
+                <p class="ap-table__group" role="row"><span role="cell">Deciding what to buy</span></p>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How many compare before buying</span>
+                  <span role="cell" data-l="What to track">Out of everyone on a product page, how many open “Similar products” or check another pack size</span>
+                  <span role="cell" data-l="Why it matters">Each product showed different details, so people couldn’t compare.</span>
+                  <span role="cell"><span class="ap-should ap-should--up">↑ Go up</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How many cancel Circle quickly</span>
+                  <span role="cell" data-l="What to track">Out of new Circle members, how many cancel or ask for a refund within 7 days</span>
+                  <span role="cell" data-l="Why it matters">The costliest plan was ticked for you, and “Add To Cart” added it.</span>
+                  <span role="cell"><span class="ap-should ap-should--down">↓ Go down</span></span>
+                </div>
+              </div>
+              <div role="rowgroup">
+                <p class="ap-table__group" role="row"><span role="cell">Checking out</span></p>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How many go from cart to payment</span>
+                  <span role="cell" data-l="What to track">Out of everyone who opens the cart, how many reach the payment page</span>
+                  <span role="cell" data-l="Why it matters">Extra fees were hidden, and ads crowded the item.</span>
+                  <span role="cell"><span class="ap-should ap-should--up">↑ Go up</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How often people fix a wrong address</span>
+                  <span role="cell" data-l="What to track">Out of everyone who reaches the cart, how many have to change their city or map pin</span>
+                  <span role="cell" data-l="Why it matters">All 3 recorded users saw the wrong city.</span>
+                  <span role="cell"><span class="ap-should ap-should--down">↓ Go down</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How often the address form shows an error</span>
+                  <span role="cell" data-l="What to track">Out of everyone adding an address, how many see an error message</span>
+                  <span role="cell" data-l="Why it matters">One person saw an error before typing anything.</span>
+                  <span role="cell"><span class="ap-should ap-should--down">↓ Go down</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How often payment works the first time</span>
+                  <span role="cell" data-l="What to track">Out of all payment tries, how many go through with the first option chosen</span>
+                  <span role="cell" data-l="Why it matters">The usual payment option wasn’t picked, and there was no “Pay with UPI ID”.</span>
+                  <span role="cell"><span class="ap-should ap-should--up">↑ Go up</span></span>
+                </div>
+                <div class="ap-table__row" role="row">
+                  <span role="cell" class="ap-table__m">How many pay just once for mixed orders</span>
+                  <span role="cell" data-l="What to track">Out of orders with both medicines and a lab test, how many are paid in one go</span>
+                  <span role="cell" data-l="Why it matters">Adding a lab test made a second cart and a second payment.</span>
+                  <span role="cell"><span class="ap-should ap-should--up">↑ Go up</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ap-two">
+              <div class="ap-guard">
+                <h3 class="ap-box__t">Numbers we don’t want to hurt</h3>
+                <ul class="ap-dots" role="list">
+                  <li>Circle sign-ups may drop a little now that the plan isn’t ticked for you. That’s okay if fewer people cancel or ask for refunds.</li>
+                  <li>How much people spend per order should stay about the same, even with fewer ads.</li>
+                  <li>Complaints about fees or returns should go down, not up.</li>
+                </ul>
+              </div>
+              <div class="ap-check">
+                <h3 class="ap-box__t">How we’d check it</h3>
+                <ol class="ap-check__list" role="list">
+                  <li>Note down today’s numbers for 4 weeks, so we have something to compare with.</li>
+                  <li>Show the new design to half of the users and the old one to the other half (an A/B test), starting with cart and payment.</li>
+                  <li>Test again with 5 new people, including the one task no one finished: managing saved payment methods.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Outcome and next steps ================= -->
+        <section class="cs-sec" aria-labelledby="ap-outcome">
+          <div class="cs-in cs-in--40">
+            <div class="cs-head">
+              <p class="cs-eyebrow">Outcome and next steps</p>
+              <h2 class="cs-h2" id="ap-outcome">What changed, in short</h2>
+            </div>
+            <ol class="ap-out" role="list">
+              <li><span class="ap-out__n">01</span><p class="ap-out__t">Honest prices</p><p>Fees shown upfront, one total from cart to payment, and no pre-ticked membership.</p></li>
+              <li><span class="ap-out__n">02</span><p class="ap-out__t">Right location</p><p>City, pin and delivery time come from your phone and show before you save.</p></li>
+              <li><span class="ap-out__n">03</span><p class="ap-out__t">Less clutter</p><p>Medicines first, plain words, and one card and button style across the app.</p></li>
+              <li><span class="ap-out__n">04</span><p class="ap-out__t">Easier checkout</p><p>One cart, details filled in, last-used payment ready and a clear Pay button.</p></li>
+            </ol>
+            <div class="ap-learn">
+              <h3 class="ap-learn__h">What I learned</h3>
+              <ul class="ap-learn__list" role="list">
+                <li><strong>An expert review and real users find different things.</strong> The audit (8 screens checked against 10 usability rules) caught details like two expiry dates. Only watching people showed the wrong city and paying twice.</li>
+                <li><strong>Watch what people do, not just what they say.</strong> Small moments told big stories: an error showing before anyone typed, and the same Circle pop-up closed again and again.</li>
+                <li><strong>A simple table keeps design honest.</strong> Writing 43 problems as “what we saw → why it matters → what to change” meant every design choice had a reason I could explain.</li>
+                <li><strong>Small words matter.</strong> “HC”, “Same Salt” and “Tube of 1” made sense to Apollo, not to shoppers. Plain words fixed a lot without new screens.</li>
+                <li><strong>Trust is part of the design.</strong> Pre-ticked plans and hidden fees may win one sale but lose the customer. India’s 2023 dark-pattern rules say the same.</li>
+                <li><strong>Borrow what people already know.</strong> Patterns from apps like Amazon, 1mg and Blinkit meant users had less to learn.</li>
+                <li><strong>Fit in, don’t start over.</strong> Staying inside Apollo’s own design system made the changes feel like the same app, just easier.</li>
+                <li><strong>Not everything gets tested in one round.</strong> No one tried managing saved payments, so that is the first thing to test next, along with a language option.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= End of the page: way back ================= -->
+        <footer class="cell cs-foot">
+          <div class="foot">
+            <a class="brand" href="index.html" data-transition="Jeel Solanki"><img class="sunflower" src="assets/sunflower.png" alt="" width="28" height="28" /><span>Jeel Solanki</span></a>
+            <div class="foot__links">
+              <a class="cs-foot__back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span> All work</a>
+              <span class="foot__year">© 2026</span>
+              <a class="cs-foot__top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
