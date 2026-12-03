@@ -1,0 +1,1822 @@
+/* ==========================================================================
+   Home screen sections. Composes components; only internal reflow here.
+   ========================================================================== */
+
+/* ---- Hero: one banner frame (text left, video card right, reach-out row) */
+.hero {
+  padding: var(--cell-pad);
+  padding-top: clamp(40px, 6vw, 88px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: stretch;
+}
+
+.hero__greet {
+  margin-bottom: 14px;
+  color: var(--strong-ink, var(--accent-text)); /* sunflower yellow in dark mode */
+}
+
+.hero__name {
+  font-size: var(--fs-hero);
+  letter-spacing: -0.01em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The painted sunflower beside the name: slow 48s turn, 6s on hover */
+.sun-btn {
+  display: inline-block;
+  width: clamp(48px, 6vw, 72px);
+  height: clamp(48px, 6vw, 72px);
+  margin-left: clamp(12px, 1.5vw, 20px);
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sun-btn .sunflower {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__copy {
+  margin-top: var(--s-6);
+}
+
+.hero__copy p {
+  max-width: 88ch;
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* "Reach out to me at <email>", with LinkedIn and Resume on the line below */
+.hero__reach {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.hero__reach-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+/* Email pill: copies on click, then briefly shows a check and "Email copied!" */
+.reach-pill--copy {
+  cursor: pointer;
+}
+
+.reach-pill__icon {
+  display: inline-grid;
+}
+
+.reach-pill--copy.is-copied {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Ticker sits at the foot of the banner, set off by a hairline */
+.hero__marquee {
+  margin-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--line);
+  padding-bottom: 0;
+}
+
+.hero__reach-label {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--ink-mute);
+}
+
+/* Video placeholder, as in the previous build: a rounded paper card with a
+   hairline, warm glow, amber play button and a quiet caption */
+.video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--bg-media);
+}
+
+.video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bg-media);
+}
+
+.video__poster {
+  position: absolute;
+  inset: 0;
+}
+
+.video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 50% at 70% 20%, var(--glow), transparent 70%);
+}
+
+.video.is-playing::after {
+  display: none;
+}
+
+.video__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.video__play {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  box-shadow: var(--shadow-amber);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.video__play svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+}
+
+.video__chip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 1;
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--ink-mute);
+}
+
+.video.is-playing .video__chip,
+.video.is-playing .video__overlay {
+  display: none;
+}
+
+.video__overlay:active .video__play {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video__overlay:hover .video__play {
+    transform: scale(1.06);
+  }
+}
+
+/* With the real poster: the photo fills the card in its original colour,
+   framed like the video's first frame, and a single play button sits in the
+   bottom-left corner. No caption. */
+.video--poster .video__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video--poster::after {
+  display: none;
+}
+
+.video--poster .video__overlay {
+  place-items: end start;
+  padding: 0 0 18px 18px;
+}
+
+.video--poster .video__play {
+  width: 52px;
+  height: 52px;
+  border: 2px solid rgba(255, 250, 240, 0.9);
+  box-shadow: 0 8px 20px -6px rgba(40, 24, 10, 0.45);
+}
+
+.video--poster .video__play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 3px;
+}
+
+/* While playing: no browser controls, just the same corner button (play /
+   pause) and a thin progress line along the bottom edge */
+.video video {
+  cursor: pointer;
+}
+
+.video video::-webkit-media-controls {
+  display: none !important;
+}
+
+.video__toggle {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.video__toggle .video__play {
+  width: 52px;
+  height: 52px;
+  border: 2px solid rgba(255, 250, 240, 0.9);
+  box-shadow: 0 8px 20px -6px rgba(40, 24, 10, 0.45);
+}
+
+.video__toggle .video__play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 0;
+}
+
+.video.is-paused .video__toggle .video__play svg {
+  margin-left: 3px;
+}
+
+.video__toggle:active .video__play {
+  transform: scale(0.94);
+}
+
+/* playing, with a mouse: the button steps back until the card is hovered */
+@media (hover: hover) and (pointer: fine) {
+  .video.is-playing:not(.is-paused) .video__toggle {
+    opacity: 0.6;
+  }
+
+  .video.is-playing:hover .video__toggle,
+  .video__toggle:focus-visible {
+    opacity: 1;
+  }
+}
+
+.video__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 3px;
+  background: rgba(255, 250, 240, 0.35);
+  pointer-events: none;
+}
+
+.video__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+
+.video__overlay:focus-visible,
+.video__toggle:focus-visible {
+  outline: none;
+}
+
+.video__toggle:focus-visible .video__play,
+.video__overlay:focus-visible .video__play {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .video {
+    width: clamp(240px, 26vw, 320px);
+    max-width: none;
+    height: 100%;
+    min-height: 360px;
+    aspect-ratio: auto;
+    justify-self: end;
+  }
+}
+/* ---- Work ---------------------------------------------------------------- */
+/* Other projects: the three rows share the box height equally, so the
+   list fills the card beside INAARA from heading to bottom edge */
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: clamp(24px, 2.8vw, 40px);
+}
+
+.more__head h3 {
+  font-size: var(--fs-2xl);
+}
+
+.more__grid {
+  flex: 1;
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+
+.more__grid li {
+  display: flex;
+}
+
+.more__grid .mini {
+  flex: 1;
+  align-content: center; /* row content sits mid-row; thumb + text stay top-aligned */
+}
+
+.more__grid li:last-child .mini {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Bigger thumbnails once the box sits beside INAARA */
+@media (min-width: 768px) {
+  .more__grid {
+    grid-auto-rows: 1fr;
+  }
+
+  .more__grid .mini {
+    grid-template-columns: clamp(132px, 12vw, 176px) minmax(0, 1fr);
+    gap: clamp(16px, 1.8vw, 28px);
+    padding-block: var(--s-5);
+  }
+
+  .more__grid .mini__title {
+    font-size: var(--fs-lg);
+  }
+}
+/* ---- What I do with AI: one long horizontal strip ------------------------ */
+/* Highlighted: warm amber wash, amber hairline, sparkle badge and a faint
+   sunflower turning in the corner. Reads as special without shouting. */
+.ai-strip {
+  /* the amber wash behind this panel needs a slightly deeper amber for
+     small text to stay readable (AA); same hue, dark mode unchanged */
+  --accent-text: var(--accent-text-deep);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--cell-pad-sm);
+  background:
+    radial-gradient(70% 140% at 100% 100%, var(--glow), transparent 60%),
+    linear-gradient(120deg, color-mix(in srgb, var(--accent) 12%, var(--bg-card)) 0%, var(--bg-card) 65%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.ai-strip__sun {
+  position: absolute;
+  z-index: -1;
+  right: -80px;
+  bottom: -100px;
+  width: clamp(180px, 18vw, 260px);
+  height: auto;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.ai-strip__head {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.ai-strip__badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  box-shadow: var(--shadow-amber);
+}
+
+.ai-strip__badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ai-strip__title {
+  font-size: var(--fs-2xl);
+}
+
+/* 1. Stance under the title */
+.ai-stance {
+  max-width: 34ch;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.ai-stance strong {
+  font-weight: 700;
+  color: var(--strong-ink, var(--ink));
+}
+
+/* Each part gets a small uppercase label, like the rest of the site */
+.ai-block {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.ai-block__title {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* 2. Built with AI: three open cards (no box, no outline): a looping
+   preview, then the copy, then the links, pinned to the bottom */
+.protos {
+  display: grid;
+  gap: var(--s-8) var(--s-6);
+  list-style: none;
+  padding: 0;
+}
+
+.proto {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.proto__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--s-3);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--accent) 18%, transparent),
+    0 18px 36px -22px rgba(74, 44, 14, 0.45);
+  transition:
+    transform var(--dur-slow, 0.4s) var(--ease-out),
+    box-shadow var(--dur-slow, 0.4s) var(--ease-out);
+}
+
+.proto__media {
+  aspect-ratio: 16 / 9;
+  border-radius: inherit;
+}
+
+/* the clip loads only after the first click and sits over the still */
+.proto__media > .proto__video {
+  position: absolute;
+  inset: 0;
+}
+
+/* Play button: the same amber disc as the banner video, bottom-left */
+.proto__play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(255, 250, 240, 0.9);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  box-shadow: 0 8px 20px -6px rgba(40, 24, 10, 0.45);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.proto__play svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
+
+.proto__thumb.is-playing .proto__play svg {
+  margin-left: 0;
+}
+
+.proto__thumb:active .proto__play {
+  transform: scale(0.94);
+}
+
+.proto__thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto__thumb:hover .proto__play {
+    transform: scale(1.08);
+  }
+
+  /* while playing, the pause button steps back until hovered */
+  .proto__thumb.is-playing .proto__play {
+    opacity: 0.6;
+  }
+
+  .proto__thumb.is-playing:hover .proto__play {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto__thumb:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--accent) 24%, transparent),
+      0 26px 44px -24px rgba(74, 44, 14, 0.5);
+  }
+
+  .proto__thumb:hover .proto__media > video,
+  .proto__thumb:hover .proto__media > img {
+    transform: scale(1.03);
+  }
+}
+
+.proto__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.proto__tag svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent-text); /* the sparkle stays amber */
+}
+
+/* Dark mode: tag text in the AI section turns white (--tag-ink is set only
+   in dark mode, so light mode keeps its amber) */
+.proto__tag {
+  color: var(--tag-ink, var(--accent-text));
+}
+
+.ai-strip .chip:not(.chip--hl) {
+  color: var(--tag-ink, var(--accent-text));
+}
+
+@media (min-width: 768px) {
+  .protos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.proto__body {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+}
+
+/* Secondary link: small amber text, underline, no pill */
+.proto__case {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.proto__case span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 1px;
+}
+
+/* Touch screens: a thumb-sized hit area for the small links, same look */
+@media (pointer: coarse) {
+  .proto__case {
+    padding-block: 11px;
+    margin-block: -11px;
+  }
+
+  .proto .proto__link {
+    min-height: 44px;
+  }
+}
+
+.proto__case svg {
+  width: 13px;
+  height: 13px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto__case:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.proto__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+.proto__note {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-mute);
+}
+
+.proto__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.proto__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--bg-glass);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+  transition:
+    background-color var(--dur-base) var(--ease-std),
+    border-color var(--dur-base) var(--ease-std);
+}
+
+.proto__link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto__link:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .proto__link:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* "How I make AI my partner" link on the AI workflows tile */
+.ai-item__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: var(--tap);
+  margin-top: var(--s-1);
+  padding: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.ai-item__more span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+
+.ai-item__more svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-item__more:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+/* The reading panel */
+.partner {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.partner__intro {
+  max-width: 60ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.partner strong {
+  font-weight: 700;
+  color: var(--strong-ink, var(--ink));
+}
+
+.partner .hl {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.partner__groups {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.partner__group {
+  display: grid;
+  align-content: start; /* a shorter group keeps its spacing; spare room sits below */
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.partner__label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  color: var(--accent-text);
+}
+
+.partner__points {
+  display: grid;
+  gap: var(--s-2);
+  list-style: none;
+  padding: 0;
+}
+
+.partner__points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* small amber dot for each point */
+.partner__points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.partner__close {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-6);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px var(--r-sm) var(--r-sm) 4px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.partner__close + .partner__close {
+  margin-top: calc(var(--s-7) * -1 + var(--s-4));
+}
+
+.partner__close-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  color: var(--ink);
+}
+
+.partner__close p {
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Same slim amber scroller as the recommendation cards, no arrow buttons */
+@supports not selector(::-webkit-scrollbar) {
+  .dialog--read {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 70%, transparent) color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+}
+
+.dialog--read::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dialog--read::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.dialog--read::-webkit-scrollbar-track {
+  margin-block: 24px; /* keeps the bar clear of the rounded corners */
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.dialog--read::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+@media (min-width: 768px) {
+  .dialog--read {
+    width: min(100%, 760px);
+    max-height: 86dvh;
+  }
+
+  .partner__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-7);
+  }
+}
+
+/* Header: sparkle icon beside the title; stance with the link under it */
+.ai-strip__lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.ai-strip__lockup .ai-strip__badge {
+  flex: none;
+}
+
+.ai-strip__intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
+/* Wide: icon + title on the left, stance and link beside them; the three
+   cards in a row below */
+@media (min-width: 1024px) {
+  .ai-strip {
+    row-gap: var(--s-8);
+  }
+
+  .ai-strip__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--s-8);
+  }
+
+  .ai-stance {
+    max-width: 60ch;
+  }
+}
+
+.case--row {
+  container-type: inline-size;
+}
+
+.case--row .case__inner {
+  display: grid;
+  height: 100%;
+}
+
+@container (min-width: 520px) {
+  .case--row .case__inner {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .case--row .case__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+
+/* ---- Testimonials rail ---------------------------------------------------- */
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 380px);
+  gap: var(--gap);
+  overflow-x: auto;
+  /* sideways only: without this the row also scrolls vertically by the
+     cards' rise-in offset, so the whole row nudged up and down on scroll */
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* The row's clip lines up exactly with the cards' top and bottom, at the
+     card radius, so a card cut off at either end keeps rounded corners */
+  border-radius: var(--r-cell);
+}
+
+/* Cards in the row fade in without the rise, so nothing pokes past the row */
+.rail > .reveal {
+  transform: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > .cell {
+  scroll-snap-align: start;
+}
+
+.rail:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .rail {
+    grid-auto-columns: calc((100% - var(--gap)) / 2.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .rail {
+    grid-auto-columns: calc((100% - 3 * var(--gap)) / 3.3);
+  }
+}
+
+@media (min-width: 1440px) {
+  .rail {
+    grid-auto-columns: calc((100% - 3 * var(--gap)) / 3.6);
+  }
+}
+
+/* ---- About -----------------------------------------------------------------
+   Opening line, then five beats as an expanding list (inspired by scroll-
+   driven index layouts): the beat in focus opens to a large Prata title and
+   its full text; the others fold into slim titled rows divided by hairlines.
+   Wide screens pin the view and let scroll step through the beats. */
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vh, 40px);
+  padding: clamp(32px, 4vw, 64px);
+}
+
+.about__lead {
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.4375rem);
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.about__text strong {
+  font-weight: 700;
+  color: var(--strong-ink, var(--ink));
+}
+
+/* The sign-off: larger, in ink, with "let's talk!" in amber italic */
+.about__closing {
+  max-width: 52ch;
+  font-family: var(--font-body); /* Manrope, body size, bold */
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.about__closing .hl {
+  color: var(--accent-text);
+}
+
+/* The list */
+.beats {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.beat {
+  position: relative;
+  border-top: 1px solid var(--line);
+  transition: border-color var(--dur-slow) var(--ease-std);
+}
+
+/* a thin amber line draws across the top of the open beat */
+.beat::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.beat.is-active::before {
+  transform: scaleX(1);
+}
+
+.beat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 0;
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.7s var(--ease-out);
+}
+
+/* the open beat gets more air above and below its title */
+.beat.is-active .beat__head {
+  padding: 18px 0 12px;
+}
+
+/* Two text sizes in About: the large Prata size (lead, every beat title,
+   closing) and the body size (beat text, the 01 / 05 counters). The open
+   beat stands out by colour and spacing, not by growing. */
+.beat__title {
+  min-width: 0;
+  font-family: var(--font-body); /* Manrope, body size, extra bold */
+  font-size: var(--fs-base);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink-mute);
+  text-wrap: balance;
+  transition: color var(--dur-slow) var(--ease-std);
+}
+
+/* counter + arrow, kept together on the right */
+.beat__meta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.beat__num {
+  font-size: var(--fs-base); /* body size */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  opacity: 0.6;
+  transition:
+    color var(--dur-slow) var(--ease-std),
+    opacity var(--dur-slow) var(--ease-std);
+}
+
+.beat__chev {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-faint);
+  transition:
+    transform 0.5s var(--ease-out),
+    color var(--dur-slow) var(--ease-std);
+}
+
+.beat__chev svg {
+  width: 16px;
+  height: 16px;
+}
+
+.beat.is-active .beat__chev {
+  transform: rotate(180deg);
+  color: var(--accent-text);
+}
+
+.beat.is-active .beat__title {
+  color: var(--ink);
+}
+
+.beat.is-active .beat__num {
+  color: var(--accent-text);
+  opacity: 0.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beat:not(.is-active) .beat__head:hover .beat__title,
+  .beat:not(.is-active) .beat__head:hover .beat__chev {
+    color: var(--ink);
+  }
+}
+
+/* Body opens to its own text height (--beat-h, measured per beat in JS);
+   fold and open share one curve, so the change glides. */
+.beat__body {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.7s var(--ease-out);
+}
+
+.beat.is-active .beat__body {
+  height: var(--beat-h, auto);
+}
+
+.beats.is-measuring .beat__body,
+.beats.is-measuring .beat__title,
+.beats.is-measuring .beat__head {
+  transition: none;
+}
+
+.beat__inner {
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* Short screens: the text scrolls inside its beat so every row stays in view */
+.beats.is-tight .beat__inner {
+  height: var(--beat-h);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.beat__inner > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s var(--ease-std),
+    transform 0.6s var(--ease-out);
+}
+
+.beat.is-active .beat__inner > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.beat__text {
+  max-width: 62ch;
+  padding-bottom: var(--s-5);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* Photo */
+.about__photo {
+  position: relative;
+  order: -1;
+}
+
+/* Pull quote inside "How I use AI": a soft amber wash with an amber edge */
+/* "__note__" inside a beat (the AI quote): amber, in the same paragraph */
+.beat__text .hl {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Highlights inside the body text take the same amber as the AI note, so
+   they read apart from the extra-bold ink titles */
+.about__text .beat__text strong {
+  font-weight: 600;
+  color: var(--strong-ink, var(--accent-text));
+}
+
+.about__photo .media {
+  aspect-ratio: 4 / 5;
+  max-height: 70vh;
+  width: 100%;
+  border-radius: var(--r-cell);
+}
+
+/* The section keeps its size; the photo (848 x 936, squarer than the frame)
+   fills the frame by height on every device, and only its horizontal anchor
+   changes so the face is always whole and the sunflowers stay in when the
+   frame is wide enough. Phone frame 4:5, tablet frame tall and narrow,
+   desktop frame in between. */
+.about__photo img {
+  object-position: 45% 50%;
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  /* narrowest frame: centre on the face */
+  .about__photo img {
+    object-position: 54% 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* frame shows about 65 to 75% of the width: keep the bouquet and the face */
+  .about__photo img {
+    object-position: 36% 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .about__photo {
+    order: 0;
+  }
+
+  .about__photo .media {
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: none;
+  }
+
+  .about__grid {
+    align-items: stretch;
+  }
+}
+
+/* Wide screens: pin the view and let scroll walk through the beats.
+   The stage is as tall as one view plus a step for every beat. */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .about-stage {
+    height: calc(100vh + (var(--beats) - 1) * 38vh);
+  }
+
+  .about-stage__inner {
+    position: sticky;
+    top: calc(var(--header-h) + var(--gap) * 2 + 8px);
+    height: calc(100vh - var(--header-h) - var(--gap) * 4 - 16px);
+  }
+
+  .about-stage__inner > * {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat__title,
+  .beat__body,
+  .beat__inner > *,
+  .beat::before {
+    transition: none;
+  }
+}
+/* Gallery: "The person I am" -------------------------------------------------
+   Two rows of photos drifting slowly in opposite directions, edge to edge
+   inside the card. Every photo keeps its own shape (--ar = width / height). */
+.gallery {
+  display: grid;
+  gap: var(--s-7);
+  padding: var(--cell-pad) 0;
+}
+
+.gallery__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-inline: var(--cell-pad);
+}
+
+.gallery__title {
+  max-width: 22ch;
+  font-size: var(--fs-3xl);
+}
+
+.gallery__title em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.gallery__reels {
+  --reel-h: 150px;
+  --reel-gap: var(--s-4);
+  display: grid;
+  gap: var(--reel-gap);
+}
+
+.reel {
+  overflow: hidden;
+  /* enough room above and below that the lift and its shadow never clip */
+  padding-block: 14px 22px;
+  margin-block: -6px -10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.reel__track {
+  display: flex;
+  width: max-content;
+  animation: reel-left 120s linear infinite;
+}
+
+.reel--right .reel__track {
+  animation-name: reel-right;
+  animation-duration: 140s;
+}
+
+/* Hover a row (or press pause) to stop and look */
+.reel:hover .reel__track,
+.gallery__reels.is-paused .reel__track {
+  animation-play-state: paused;
+}
+
+/* .reel prefix outranks the reset's ul[role="list"] { padding: 0 }, which
+   was stripping the trailing gap and gluing the last photo of each loop to
+   the first photo of the repeat */
+.reel .reel__group {
+  display: flex;
+  flex: none;
+  gap: var(--reel-gap);
+  padding: 0 var(--reel-gap) 0 0; /* trailing gap keeps the loop seamless */
+  list-style: none;
+}
+
+.snap {
+  flex: none;
+  height: var(--reel-h);
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.snap > .media {
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft, warm photo grade from the previous build */
+.snap img {
+  filter: sepia(0.12) saturate(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .snap:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery__reels {
+    --reel-h: 200px;
+    --reel-gap: var(--s-5);
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallery__reels {
+    --reel-h: 230px;
+  }
+}
+
+/* Reduced motion: rows stand still and scroll sideways by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .reel__track {
+    animation: none !important;
+  }
+
+  .reel__group[aria-hidden="true"] {
+    display: none;
+  }
+}
+/* ---- Experience -------------------------------------------------------------- */
+.exp {
+  padding: var(--cell-pad-sm) var(--cell-pad);
+}
+
+.exp__clients {
+  max-width: 72ch;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink-mute);
+}
+
+.exp__clients em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--strong-ink, var(--ink)); /* sunflower yellow in dark mode */
+}
+/* ---- Education ---------------------------------------------------------------- */
+.edu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-8);
+  height: 100%;
+  padding: var(--cell-pad);
+}
+
+/* PDL, B.Arch and HSC share one quieter size */
+.edu__mono {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1;
+  color: var(--accent-text);
+}
+
+.edu__title {
+  font-size: var(--fs-xl);
+}
+
+.edu__sub {
+  margin-top: var(--s-1);
+}
+
+/* Mono, name and dates sit together at the top left, as on B.Arch / HSC */
+.edu__id {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--s-8);
+}
+
+/* PDL: identity on the left, its case studies on the right */
+.edu__work {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+/* All three in one card: identities in a row, PDL's case studies below */
+.edu--all {
+  justify-content: flex-start;
+  gap: var(--s-6);
+}
+
+.edu__row {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.edu--all .edu__id {
+  gap: var(--s-3);
+}
+
+.edu--all .edu__work {
+  gap: var(--s-3);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+
+.edu__list > li {
+  break-inside: avoid;
+}
+
+@media (min-width: 768px) {
+  .edu__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  /* the case studies run in two columns so the card stays in one view */
+  .edu__list {
+    display: block;
+    max-width: none;
+    columns: 2;
+    column-gap: 48px;
+  }
+
+  .edu__list > li {
+    margin-bottom: var(--s-3);
+  }
+}
+
+/* ---- Skills: label + value rows with hairlines (previous build) --------------- */
+.skills {
+  display: grid;
+  align-content: start;
+  gap: var(--s-7);
+  padding: var(--cell-pad);
+}
+
+.skills__title {
+  font-size: var(--fs-xl);
+}
+
+.skills__rows {
+  list-style: none;
+  padding: 0;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1);
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.skill-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-row b {
+  font-weight: 600;
+  font-size: var(--fs-base);
+  color: var(--ink);
+}
+
+.skill-row span {
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+@media (min-width: 600px) {
+  .skill-row {
+    grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+}
+/* ---- Contact / CTA ------------------------------------------------------------ */
+.cta {
+  display: grid;
+  background: var(--bg-surface);
+}
+
+.cta__text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--s-5);
+  padding: var(--cell-pad);
+  padding-top: clamp(var(--s-8), 6vw, var(--s-10));
+}
+
+.cta__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+  font-size: var(--fs-cta);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.cta__title span {
+  display: block;
+}
+
+.cta__title .accent {
+  color: var(--accent);
+}
+
+.cta__list {
+  width: 100%;
+  margin-top: clamp(var(--s-4), 3vw, var(--s-7));
+}
+
+@media (min-width: 1280px) {
+  .cta__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cta__list .contact-row {
+    padding: 18px;
+    gap: var(--s-3);
+  }
+}
+.field {
+  position: relative;
+  align-self: end;
+  height: clamp(220px, 34vw, 360px);
+}
+
+.field svg {
+  width: 100%;
+  height: 100%;
+}
+
+.field .stem {
+  stroke: var(--sun-stem);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.field .leaf {
+  fill: var(--sun-leaf);
+}
+
+.field .bloom__head {
+  animation: spin var(--sun-spin) linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.field .bloom__sway {
+  animation: field-sway 6s var(--ease-std) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.field .bloom__sway:nth-child(2) { animation-duration: 7s; animation-delay: -2s; }
+.field .bloom__sway:nth-child(3) { animation-duration: 5.5s; animation-delay: -1s; }
+.field .bloom__sway:nth-child(4) { animation-duration: 6.5s; animation-delay: -3s; }
+.field .bloom__sway:nth-child(5) { animation-duration: 7.5s; animation-delay: -4s; }
+
+@media (min-width: 768px) {
+  .cta {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    min-height: 440px;
+  }
+}
+
+/* ---- Footer ------------------------------------------------------------------ */
+.foot-wrap {
+  display: grid;
+}
+
+/* ---- Footer video scene -------------------------------------------------------
+   The sunflower field on video sits in the lower part of the card, levelled
+   (--tilt) and warmed into the amber palette. Above it, a soft paper sky
+   fades down into the clip so the heading and contacts read cleanly. A row
+   of SVG sunflowers stands in front along the bottom edge. */
+.scene {
+  --video-top: 16%;
+  position: relative;
+  isolation: isolate;
+  height: clamp(680px, 92vh, 940px);
+  overflow: hidden;
+  touch-action: pan-y; /* a finger can still scroll the page */
+  background: linear-gradient(to bottom, var(--scene-sky-1) 0%, var(--scene-sky-2) 40%, var(--scene-sky-3) 70%);
+}
+
+.scene__video {
+  position: absolute;
+  left: 0;
+  top: var(--video-top);
+  z-index: -3;
+  width: 100%;
+  height: calc(100% - var(--video-top) + 3%);
+  object-fit: cover;
+  object-position: 50% 35%;
+  /* level the horizon; the slight zoom hides the rotated corners */
+  transform: rotate(var(--tilt, 0.9deg)) scale(1.06);
+  transform-origin: 50% 60%;
+  /* amber grade: warmer, a little softer, never neon */
+  filter: sepia(0.22) saturate(1.08) hue-rotate(-6deg) contrast(1.02) brightness(0.98);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+}
+
+/* Warm light over the clip so its blue sky turns golden-hour */
+.scene__tint {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 82% 38%, rgba(255, 190, 110, 0.4), transparent 70%),
+    linear-gradient(to bottom, rgba(240, 176, 92, 0.32), rgba(212, 134, 10, 0.1) 70%, rgba(60, 30, 5, 0.18));
+  mix-blend-mode: soft-light;
+}
+
+/* The light gradient from the top that the heading sits on */
+.scene__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--scene-scrim) 0%,
+    color-mix(in srgb, var(--scene-scrim) 70%, transparent) 26%,
+    transparent 50%
+  );
+}
+/* On the sky, as sketched:
+     Got a problem worth solving?
+     Let's connect.  [ Email ] [ LinkedIn ]  */
+.scene__content {
+  position: relative;
+  display: grid;
+  gap: clamp(8px, 1vw, 14px);
+  padding: var(--cell-pad);
+  padding-top: clamp(48px, 6vw, 96px);
+}
+
+.scene__content .cta__title {
+  display: block;
+  font-size: clamp(2.125rem, 0.9rem + 3.6vw, 4.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--scene-ink);
+  text-shadow: 0 1px 24px var(--scene-scrim);
+}
+
+.cta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: clamp(20px, 2.6vw, 36px);
+  row-gap: var(--s-5);
+}
+
+.scene__content .cta__connect {
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.scene__content .cta__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  width: auto; /* overrides the older full-width .cta__list rule */
+  margin-top: 0;
+}
+
+/* compact pill-cards so all three sit on the line beside "Let's connect." */
+.scene__content .contact-row {
+  width: auto;
+  min-width: 0;
+  padding: 10px 18px 10px 10px;
+  gap: var(--s-3);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--bg-raised) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: 0 10px 30px -18px rgba(43, 33, 23, 0.35);
+}
+
+.scene__content .contact-row__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.scene__content .contact-row__sub {
+  font-size: var(--fs-base);
+  white-space: nowrap;
+}
+
+.scene__content .contact-row__go {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .scene {
+    --video-top: 46%;
+    height: 900px;
+  }
+}
+.foot {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--cell-pad-sm);
+  font-size: var(--fs-sm);
+  color: var(--ink-mute);
+}
+
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.foot .brand {
+  color: var(--ink);
+}

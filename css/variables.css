@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Design tokens. Every colour, radius, spacing, duration and breakpoint
+   lives here. Screens and components never hard-code these values.
+   Palette carried over from the previous homepage build (warm paper,
+   near-black warm ink, #D4860A amber, sunflower petal + core).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Colour: warm paper, light theme ----------------------------------- */
+  --bg-app: #f4e6c2;          /* the warm "frame" between cells (light, a hint of yellow) */
+  --bg-surface: #f8efd9;      /* tinted cells: section headers, CTA          */
+  --bg-card: #fbf6ec;         /* warm paper: primary cell                    */
+  --bg-pill: #f3e8d4;         /* filled controls                             */
+  --bg-glass: rgba(255, 255, 255, 0.5); /* outline controls, cards on paper */
+  --bg-raised: #fffcf6;       /* modals, toasts                              */
+  --bg-media: #f3e8d4;        /* image placeholders                          */
+  --bg-media-2: #eedfc4;
+
+  --ink: #2b2117;             /* warm near-black                             */
+  --ink-soft: #3a2e22;        /* long-form body copy                         */
+  --ink-mute: #6f6151;        /* secondary text                              */
+  --ink-faint: #a8977f;       /* decorative only                             */
+
+  --line: #e6d6bb;            /* hairlines                                   */
+  --line-strong: #d6c19c;
+
+  --accent: #d4860a;          /* amber                                       */
+  --accent-strong: #bb7406;
+  --accent-ink: #2b2117;      /* text on amber fills (AA)                    */
+  --accent-on: #fbf6ec;       /* icons on amber fills                        */
+  --accent-text: #9a5f05;     /* small amber text, AA on paper               */
+  --accent-text-deep: #8a5404; /* same amber, a touch deeper for tinted panels */
+  --accent-soft: rgba(212, 134, 10, 0.12);
+  --accent-tag: rgba(212, 134, 10, 0.09);
+  --sunlight: rgba(212, 134, 10, 0.1);
+  --glow: rgba(240, 174, 46, 0.25);
+
+  --success: #3f6b2a;
+  --success-soft: #e3ecc9;
+  --warn: #9a5f05;
+  --danger: #a23b1c;
+
+  /* Sunflower field */
+  --sun-petal: #f0ae2e;
+  --sun-core: #6b3e14;
+  --sun-stem: #6f7a3b;
+  --sun-leaf: #86924a;
+
+  /* Footer sunset scene */
+  --sky-top: #e8e2d8;
+  --sky-mid: #f5d6ad;
+  --sky-low: #f6b566;
+  --sun-core: #fff6dc;
+  --sun-halo: rgba(255, 196, 110, 0.6);
+  --cloud: rgba(255, 238, 222, 0.8);
+  --cloud-shade: rgba(222, 170, 150, 0.55);
+  --field-haze: #b3a066;
+  --field-mid: #59652d;
+  --field-deep: #262e12;
+  --hair-1: #1b110b;
+  --hair-2: #3a2416;
+  --hair-hi: #7a4e2c;
+  --skin-1: #c88d69;
+  --skin-2: #a46c4e;
+  --cloth: #2b2e3c;
+  --rim: rgba(255, 190, 110, 0.85);
+  --scene-ink: #2b2117;
+  --scene-scrim: rgba(251, 246, 236, 0.95);
+  --scene-sky-1: #fbf6ec;
+  --scene-sky-2: #f6e6cc;
+  --scene-sky-3: #efc98d;
+  --scene-scrim-top: rgba(255, 244, 228, 0.35);
+
+  --grain-opacity: 0.09;
+  --overlay: rgba(43, 33, 23, 0.4);
+  --shadow-sm: 0 1px 0 var(--line);
+  --shadow-md: 0 18px 40px rgba(43, 33, 23, 0.12);
+  --shadow-lg: 0 24px 60px -20px rgba(43, 33, 23, 0.4);
+  --shadow-amber: 0 10px 30px rgba(212, 134, 10, 0.35);
+  --shadow-lift: 0 10px 18px -8px rgba(43, 33, 23, 0.35); /* compact hover shadow */
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --r-xs: 6px;
+  --r-sm: 12px;
+  --r-md: 14px;               /* the previous build's --radius               */
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+  --r-cell: clamp(18px, 1.6vw, 26px);
+
+  /* ---- Spacing (4pt base) ---------------------------------------------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+  --s-10: 72px;
+
+  /* The frame: one gap value between every cell and around the edge */
+  --gap: clamp(6px, 0.7vw, 10px);
+  /* Breathing room inside a cell (text cells only; media bleeds) */
+  --cell-pad: clamp(28px, 5vw, 80px);
+  --cell-pad-sm: clamp(24px, 3vw, 44px);
+  /* Breathing room between sections (cells inside a section stay flush) */
+  --section-gap: clamp(20px, 3vw, 40px);
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-display: "Prata", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-micro: 0.6875rem;   /* 11 */
+  --fs-xs: 0.8125rem;      /* 13 */
+  --fs-sm: 0.875rem;       /* 14 */
+  --fs-base: 0.9375rem;    /* 15 */
+  --fs-md: 1rem;           /* 16 */
+  --fs-lg: 1.25rem;        /* 20 */
+  --fs-body: 1.0625rem;    /* 17, previous --step-0 */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+
+  /* Fluid headings (Prata), from the previous build's step scale */
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  --fs-hero: clamp(2.5rem, 1.5rem + 3vw, 3.75rem);
+  --fs-cta: clamp(2.25rem, 1.2rem + 4.2vw, 4.75rem);
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-base: 1.7;
+  --ls-display: -0.01em;
+  --ls-eyebrow: 0.2em;
+  --measure: 62ch;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --dur-slower: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sun-spin: 48s;          /* the sunflower's slow turn           */
+  --sun-spin-fast: 6s;      /* ...and when you hover it            */
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --content-max: 1440px;
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 72px;
+  --nav-h: 64px;
+  --header-h: 68px;
+  --tap: 44px;
+
+  /* ---- Breakpoints (reference only; @media needs literal values) ------- */
+  --bp-xs: 320;
+  --bp-sm: 480;
+  --bp-md: 768;
+  --bp-lg: 1024;
+  --bp-xl: 1280;
+  --bp-2xl: 1536;
+}
+
+/* ---- Dark theme: the same paper and amber, at dusk ------------------------ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #0e0a06;
+  --bg-surface: #201810;
+  --bg-card: #19130c;
+  --bg-pill: #2a2015;
+  --bg-glass: rgba(255, 244, 225, 0.04);
+  --bg-raised: #251c12;
+  --bg-media: #2a2015;
+  --bg-media-2: #33281a;
+
+  --ink: #f6eddd;
+  --ink-soft: #e4d7c2;
+  --ink-mute: #b3a28a;
+  --ink-faint: #7a6a55;
+
+  --line: #3a2d1f;
+  --line-strong: #4f3e2a;
+
+  --accent: #e39a26;
+  --accent-strong: #f0ae2e;
+  --accent-ink: #1a1208;
+  --accent-on: #1a1208;
+  --accent-text: #f0ae2e;
+  --accent-text-deep: #f0ae2e;
+  --strong-ink: #ffd685; /* bold highlights: soft sunflower yellow */
+  --tag-ink: #ffffff; /* tag text on project cards and in the AI section */
+  --tag-hl-bg: #9a5f05; /* called-out tag: deeper amber so white text reads */
+  --tag-hl-ink: #ffffff;
+  --accent-soft: rgba(240, 174, 46, 0.14);
+  --accent-tag: rgba(240, 174, 46, 0.1);
+  --sunlight: rgba(240, 174, 46, 0.08);
+  --glow: rgba(240, 174, 46, 0.16);
+
+  --success: #a9c77a;
+  --success-soft: #26301a;
+  --warn: #f0ae2e;
+  --danger: #f08a6c;
+
+  --sun-petal: #f0ae2e;
+  --sun-core: #6b3e14;
+  --sun-stem: #7d8a45;
+  --sun-leaf: #93a055;
+  --sky-top: #1c1527;
+  --sky-mid: #4a2a39;
+  --sky-low: #b4592b;
+  --sun-core: #ffe2b0;
+  --sun-halo: rgba(255, 150, 70, 0.5);
+  --cloud: rgba(140, 92, 100, 0.55);
+  --cloud-shade: rgba(70, 40, 60, 0.5);
+  --field-haze: #4c4428;
+  --field-mid: #2c3419;
+  --field-deep: #12160a;
+  --rim: rgba(255, 160, 80, 0.8);
+  --scene-ink: #f8ecd6;
+  --scene-scrim: rgba(25, 19, 12, 0.95);
+  --scene-sky-1: #19130c;
+  --scene-sky-2: #2a1d10;
+  --scene-sky-3: #5a3514;
+  --scene-scrim-top: rgba(18, 12, 6, 0.4);
+
+  --grain-opacity: 0.05;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  --shadow-amber: 0 10px 30px rgba(240, 174, 46, 0.25);
+  --shadow-lift: 0 10px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* Same dark tokens when the OS prefers dark and the visitor has not chosen.
+   Duplicated so the first paint is already correct (no theme flash). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  
+    --bg-app: #0e0a06;
+    --bg-surface: #201810;
+    --bg-card: #19130c;
+    --bg-pill: #2a2015;
+    --bg-glass: rgba(255, 244, 225, 0.04);
+    --bg-raised: #251c12;
+    --bg-media: #2a2015;
+    --bg-media-2: #33281a;
+  
+    --ink: #f6eddd;
+    --ink-soft: #e4d7c2;
+    --ink-mute: #b3a28a;
+    --ink-faint: #7a6a55;
+  
+    --line: #3a2d1f;
+    --line-strong: #4f3e2a;
+  
+    --accent: #e39a26;
+    --accent-strong: #f0ae2e;
+    --accent-ink: #1a1208;
+    --accent-on: #1a1208;
+    --accent-text: #f0ae2e;
+    --accent-text-deep: #f0ae2e;
+    --strong-ink: #ffd685; /* bold highlights: soft sunflower yellow */
+    --tag-ink: #ffffff; /* tag text on project cards and in the AI section */
+    --tag-hl-bg: #9a5f05; /* called-out tag: deeper amber so white text reads */
+    --tag-hl-ink: #ffffff;
+    --accent-soft: rgba(240, 174, 46, 0.14);
+    --accent-tag: rgba(240, 174, 46, 0.1);
+    --sunlight: rgba(240, 174, 46, 0.08);
+    --glow: rgba(240, 174, 46, 0.16);
+  
+    --success: #a9c77a;
+    --success-soft: #26301a;
+    --warn: #f0ae2e;
+    --danger: #f08a6c;
+  
+    --sun-petal: #f0ae2e;
+    --sun-core: #6b3e14;
+    --sun-stem: #7d8a45;
+    --sun-leaf: #93a055;
+    --sky-top: #1c1527;
+    --sky-mid: #4a2a39;
+    --sky-low: #b4592b;
+    --sun-core: #ffe2b0;
+    --sun-halo: rgba(255, 150, 70, 0.5);
+    --cloud: rgba(140, 92, 100, 0.55);
+    --cloud-shade: rgba(70, 40, 60, 0.5);
+    --field-haze: #4c4428;
+    --field-mid: #2c3419;
+    --field-deep: #12160a;
+    --rim: rgba(255, 160, 80, 0.8);
+    --scene-ink: #f8ecd6;
+    --scene-scrim: rgba(25, 19, 12, 0.95);
+    --scene-sky-1: #19130c;
+    --scene-sky-2: #2a1d10;
+    --scene-sky-3: #5a3514;
+    --scene-scrim-top: rgba(18, 12, 6, 0.4);
+  
+    --grain-opacity: 0.05;
+    --overlay: rgba(0, 0, 0, 0.55);
+    --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+    --shadow-amber: 0 10px 30px rgba(240, 174, 46, 0.25);
+    --shadow-lift: 0 10px 18px -8px rgba(0, 0, 0, 0.7);
+  }
+}
