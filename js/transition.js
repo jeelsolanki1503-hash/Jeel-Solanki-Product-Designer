@@ -53,8 +53,19 @@ export function arrive() {
     c.classList.add("is-covering", "is-lifting");
     window.setTimeout(() => c.classList.remove("is-covering", "is-lifting"), 900);
   };
-  if (document.readyState === "complete") window.setTimeout(lift, 280);
-  else window.addEventListener("load", () => window.setTimeout(lift, 280), { once: true });
+  // Lift once everything has loaded, or after 2.5s at most: on a slow
+  // connection the words are ready long before the last image is
+  let done = false;
+  const once = () => {
+    if (done) return;
+    done = true;
+    lift();
+  };
+  if (document.readyState === "complete") window.setTimeout(once, 280);
+  else {
+    window.addEventListener("load", () => window.setTimeout(once, 280), { once: true });
+    window.setTimeout(once, 2500);
+  }
 }
 
 /** Coming back with the browser's Back button: never leave a curtain up. */

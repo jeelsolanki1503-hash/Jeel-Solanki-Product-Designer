@@ -2,7 +2,7 @@
 // the page-switch curtain, and the page's interactive parts.
 
 import { el, openDialog } from "./components.js";
-import { renderTopbar, onBreakpoint } from "./layout.js";
+import { renderTopbar, renderTabbar, onBreakpoint, initHeaderPeek } from "./layout.js";
 import { nav, contact } from "./data.js";
 import { musicToggle } from "./music.js";
 import { createThemeToggle } from "./theme.js";
@@ -14,13 +14,18 @@ import { initJourney } from "./journey.js";
 const theme = createThemeToggle();
 const bar = renderTopbar({ nav, themeNode: theme.node, musicNode: musicToggle(contact.music) });
 
-// On a case page every top-bar link goes back to the homepage section,
+// Phones get the same bottom bar as the homepage, so there is always a way out
+const tabs = renderTabbar({ nav });
+document.body.append(tabs);
+
+// On a case page every nav link goes back to the homepage section,
 // with the warm curtain on the way out
-bar.querySelectorAll("a.nav-link").forEach((a) => {
+[...bar.querySelectorAll("a.nav-link"), ...tabs.querySelectorAll("a.tab")].forEach((a) => {
   const id = a.getAttribute("href").slice(1);
-  a.setAttribute("href", `index.html#${id}`);
-  a.dataset.transition = a.textContent;
+  a.setAttribute("href", id === "top" ? "index.html" : `index.html#${id}`);
+  a.dataset.transition = a.getAttribute("aria-label") || a.textContent;
 });
+tabs.querySelector('[data-nav="work"]')?.setAttribute("aria-current", "true");
 const brand = bar.querySelector("a.brand");
 if (brand) {
   brand.setAttribute("href", "index.html");
@@ -29,6 +34,12 @@ if (brand) {
 }
 document.getElementById("topbar-slot").replaceWith(bar);
 onBreakpoint();
+initHeaderPeek();
+
+// Touch screens have no hover: say what to do there instead
+if (window.matchMedia("(hover: none)").matches) {
+  document.querySelectorAll(".cs-hint").forEach((h) => (h.textContent = h.textContent.replace(/^Hover/, "Tap")));
+}
 
 /* ---- Page switch ------------------------------------------------------------ */
 try {

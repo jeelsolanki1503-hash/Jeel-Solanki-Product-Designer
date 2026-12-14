@@ -173,7 +173,7 @@
   padding: var(--s-1) var(--s-3);
   border-radius: var(--r-pill);
   background: var(--accent-tag);
-  color: var(--accent-text);
+  color: var(--accent-text-deep);
   font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.5;
@@ -200,7 +200,7 @@
    a deeper amber so its white text stays readable. The --tag-* tokens exist
    only in dark mode, so light mode keeps its current look. */
 .case .chip:not(.chip--hl) {
-  color: var(--tag-ink, var(--accent-text));
+  color: var(--tag-ink, var(--accent-text-deep));
 }
 
 .case .chip--hl {
@@ -301,7 +301,7 @@
 }
 
 /* Same quiet treatment as the top nav: colour shift, no capsule */
-.tab[aria-current="page"] {
+.tab[aria-current] {
   color: var(--accent-text);
 }
 
@@ -533,7 +533,7 @@
 /* ---- Apollo card: animated before/after phones ---- */
 .ap-thumb {
   container-type: inline-size;
-  background: radial-gradient(120% 90% at 70% 10%, #13625b 0%, #0b4a45 55%, #083a36 100%);
+  background: linear-gradient(160deg, #f8f4ed 0%, #f1f1ea 50%, #dcebe6 100%); /* light like the other thumbnails, with a hint of Apollo teal */
 }
 .ap-thumb__stage {
   position: absolute;
@@ -556,7 +556,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 1.2cqw 1.6cqw rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 1.2cqw 1.6cqw rgba(8, 58, 54, 0.24));
 }
 /* a soft light sweep across the redesigned screen, clipped to the phone's shape */
 .ap-thumb__sheen {
@@ -578,16 +578,16 @@
   gap: 0.6cqw;
   padding: 0.5cqw 1.3cqw;
   border-radius: 999px;
-  font-size: clamp(9px, 1.6cqw, 13px);
+  font-size: clamp(11px, 1.6cqw, 13px);
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
 }
 .ap-thumb__tag::before { content: ""; width: 0.75cqw; height: 0.75cqw; min-width: 5px; min-height: 5px; border-radius: 999px; animation: ap-dot 2s ease-in-out infinite; }
-.ap-thumb__tag--b { left: 18%; background: rgba(255, 255, 255, 0.16); color: #fff; }
+.ap-thumb__tag--b { left: 18%; background: #fff; color: #3a2e22; box-shadow: 0 0 0 1px rgba(43, 33, 23, 0.12); }
 .ap-thumb__tag--b::before { background: #e5604a; }
-.ap-thumb__tag--a { left: 30%; background: #e3f6ef; color: #0b4a45; }
-.ap-thumb__tag--a::before { background: #2fa36b; animation-delay: -1s; }
+.ap-thumb__tag--a { left: 30%; background: #0b4a45; color: #fff; }
+.ap-thumb__tag--a::before { background: #5fd39a; animation-delay: -1s; }
 @keyframes ap-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3%; } }
 @keyframes ap-sheen { 0%, 35% { background-position: 150% 0; } 75%, 100% { background-position: -50% 0; } }
 @keyframes ap-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

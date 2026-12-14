@@ -150,14 +150,15 @@ main.bento {
   }
 
   /* Phones held sideways (short screens): a stuck bar would cover about a
-     quarter of the view, so it scrolls away with the page instead */
+     quarter of the view, so it slides away while scrolling down and returns
+     on scroll up (layout.js toggles .is-away) */
   @media (max-height: 500px) {
     .topbar-wrap {
-      position: relative;
+      transition: transform var(--dur-slow) var(--ease-out);
     }
 
-    .section-head--bare h2 {
-      scroll-margin-top: 24px;
+    .topbar-wrap.is-away {
+      transform: translateY(-100%);
     }
   }
 
@@ -226,4 +227,41 @@ main.bento {
 .is-locked,
 .is-locked body {
   overflow: hidden;
+}
+
+/* The name never breaks onto two lines */
+.topbar .brand {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Tablets held upright: the seven links sit closer, so the sound and
+   dark-mode buttons always stay on screen */
+@media (min-width: 768px) and (max-width: 939.98px) {
+  .topbar {
+    gap: var(--s-2);
+    padding-left: var(--s-4);
+  }
+
+  .topbar__nav {
+    margin-right: 0;
+  }
+
+  .topbar .nav-list {
+    gap: 0;
+  }
+
+  .topbar .nav-link {
+    padding: 0 7px;
+    font-size: var(--fs-sm);
+  }
+
+  .topbar .nav-link::after {
+    left: 7px;
+    right: 7px;
+  }
+
+  .topbar__actions {
+    gap: var(--s-1);
+  }
 }

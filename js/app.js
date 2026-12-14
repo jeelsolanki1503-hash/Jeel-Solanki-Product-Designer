@@ -1,7 +1,7 @@
 // Entry: theme, shell, screen, router, and the small delights.
 
 import { el, toast } from "./components.js";
-import { renderTopbar, renderTabbar, setActiveNav, onBreakpoint } from "./layout.js";
+import { renderTopbar, renderTabbar, setActiveNav, onBreakpoint, initHeaderPeek } from "./layout.js";
 import { initRouter } from "./router.js";
 import { homeScreen } from "./screens.js";
 import { nav, work, contact } from "./data.js";
@@ -18,10 +18,10 @@ const theme = createThemeToggle();
 
 // Case studies that have their own page; the rest announce "coming soon"
 const CASE_PAGES = {
-  itr: { href: "itr.html", label: "ITR case study" },
-  groww: { href: "groww.html", label: "Groww case study" },
-  inaara: { href: "inaara.html", label: "INAARA case study" },
-  apollo: { href: "apollo.html", label: "Apollo case study" },
+  itr: { href: "itr.html", label: "ITR" },
+  groww: { href: "groww.html", label: "Groww" },
+  inaara: { href: "inaara.html", label: "INAARA" },
+  apollo: { href: "apollo.html", label: "Apollo 24|7" },
 };
 
 // Arriving back from a case study: keep the welcome short
@@ -40,6 +40,7 @@ const main = el("main", { class: "bento", id: "main", tabindex: "-1", "data-app-
 shell.replaceChildren(renderTopbar({ nav, themeNode: theme.node, musicNode: musicToggle(contact.music) }), main);
 document.body.append(renderTabbar({ nav }));
 onBreakpoint();
+initHeaderPeek();
 
 /* ---- Router ----------------------------------------------------------------- */
 const allWork = [...work.featured, ...work.more];
@@ -75,7 +76,10 @@ const loader = document.getElementById("loader");
 if (loader) {
   // ms since navigation start; a returning visitor only gets a short hello
   const minShow = reduceMotion.matches ? 0 : returning ? 450 : 1400;
+  let lifted = false;
   const lift = () => {
+    if (lifted) return;
+    lifted = true;
     const wait = Math.max(0, minShow - performance.now());
     window.setTimeout(() => {
       loader.classList.add("is-done");
@@ -86,7 +90,10 @@ if (loader) {
     }, wait);
   };
   if (document.readyState === "complete") lift();
-  else window.addEventListener("load", lift, { once: true });
+  else {
+    window.addEventListener("load", lift, { once: true });
+    window.setTimeout(lift, 3500); // slow connection: never hold people here for long
+  }
 } else {
   intro.play();
   window.setTimeout(startReveal, 900);

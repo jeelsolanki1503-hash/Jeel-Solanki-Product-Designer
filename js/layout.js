@@ -57,6 +57,25 @@ export function renderTabbar({ nav }) {
   );
 }
 
+/** Phones held sideways: the sticky header slides away while reading down and
+    comes back on the first scroll up, so the menu is always one flick away. */
+export function initHeaderPeek() {
+  const bar = document.querySelector(".topbar-wrap");
+  if (!bar) return;
+  let last = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - last) < 6) return;
+      bar.classList.toggle("is-away", y > last && y > 80);
+      last = y;
+    },
+    { passive: true }
+  );
+  bar.addEventListener("focusin", () => bar.classList.remove("is-away"));
+}
+
 /** Marks the active section in both navs. */
 export function setActiveNav(id) {
   document.querySelectorAll("[data-nav]").forEach((a) => {

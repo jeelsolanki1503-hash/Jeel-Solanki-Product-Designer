@@ -32,6 +32,7 @@ import {
   recommendationsTitle,
   about,
   experience,
+  alongside,
   education,
   skills,
   cta,
@@ -809,10 +810,14 @@ function roleContent(job) {
 }
 
 function experienceSection() {
+  // Mentoring comes first as a plain row, then the roles.
   // The latest role opens by default; the rest start closed and open on tap
+  const mentor = timelineItem({ id: "mentor", role: alongside.role, where: rich(alongside.text) });
+  mentor.classList.add("exp__mentor");
   const list = el(
     "ol",
     { class: "tl", role: "list" },
+    mentor,
     experience.map((job, i) =>
       timelineItem({
         id: job.id,

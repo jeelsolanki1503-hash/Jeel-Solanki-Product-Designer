@@ -364,15 +364,16 @@ export const about = {
 export const experience = [
   {
     id: "tingworks",
-    role: "Senior Visualiser, Product & UX Design",
+    role: "Senior Visualiser",
     where: "Tingworks LLP \u00b7 Mumbai",
     when: "Dec 2024 to Oct 2026",
     points: [
-      "Designed **25+ products** across **Saas, fintech, healthcare, e-commerce, sports, real estate and education**, from wireframe to shipped, QC'd build.",
-      "Built and ran the team\u2019s internal **design system** (components, variables, tokens), cutting design-to-dev handoff time and keeping UI consistent across every client.",
-      "Set **art direction**, led client and **stakeholder calls**.",
-      "Partnered across **6+ teams** (strategy, branding, UX, development, marketing) to ship cohesive, production-ready work.",
-      "Designed to **WCAG accessibility standards**, iterating with developers to keep work buildable without losing craft.",
+      "Designed **25+ products** end to end across **7 industries**, from wireframe to shipped, QC'd build.",
+      "Built and ran the team\u2019s internal **design system** (components, variables, tokens), cutting design-to-dev handoff and keeping UI consistent across clients.",
+      "Set **art direction**, led client & stakeholder calls, and partnered across **6+ teams** (strategy, branding, UX, development, marketing) to ship accessible (**WCAG**), production-ready work.",
+      "**Simpli Organics** (organic oils): built the launch site from scratch; with only 4 products, led **information architecture and visual storytelling** for a minimal, premium website.",
+      "**Avendus** (financial services): revamped **data-heavy** sections, turning dense financial data and insights into clear, **scannable visuals**.",
+      "**Inaara** (premium skincare): designed the product page to **build trust** in a high-priced buy, using **ingredient storytelling** to justify the price and move users to purchase.",
     ],
     clientsLabel: "Selected clients:",
     clients: "Avendus, Shyro, Nutra Dynamics, INAARA, Supradyn, Simpli Organics, Sunpure, Day Distributors (UK), Aurora, Mark8IQ, ECCU.",
@@ -383,10 +384,8 @@ export const experience = [
     where: "Neel Networks \u00b7 Mumbai",
     when: "Dec 2022 to Nov 2024",
     points: [
-      "Led UI/UX across multiple web projects; a Summer-Offer landing-page redesign **lifted user engagement 60%**.",
-      "Built **100+ reusable components** and prototypes; ran user research and usability testing to WCAG standards.",
-      "Ran **user research** and **usability testing**, shipping WCAG-compliant designs.",
-      "Collaborated with developers, account managers, and stakeholders for smooth handoffs end to end.",
+      "Led UI/UX across web projects; a Summer-Offer landing-page redesign **lifted user engagement 60%**.",
+      "Built **100+ reusable components** and prototypes; ran **user research** and **usability testing** to WCAG standards.",
     ],
   },
   // Earlier architecture roles: shown as simple rows, no details to expand
@@ -409,6 +408,12 @@ export const experience = [
     when: "Apr 2016 to May 2016",
   },
 ];
+
+// First row of the timeline, above the roles
+export const alongside = {
+  role: "Mentor",
+  text: "Currently mentoring a **team of 11** in **Product Design Launchpad (PDL) Cohort 7** at Mastry.",
+};
 
 /* ---- Education ------------------------------------------------------------ */
 // Add a year to meta if you want one shown; empty fields stay hidden.

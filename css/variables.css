@@ -32,6 +32,7 @@
   --accent-on: #fbf6ec;       /* icons on amber fills                        */
   --accent-text: #9a5f05;     /* small amber text, AA on paper               */
   --accent-text-deep: #8a5404; /* same amber, a touch deeper for tinted panels */
+  --accent-text-sky: #804c03;  /* deepest amber: large text over the footer sky video */
   --accent-soft: rgba(212, 134, 10, 0.12);
   --accent-tag: rgba(212, 134, 10, 0.09);
   --sunlight: rgba(212, 134, 10, 0.1);
@@ -193,6 +194,7 @@
   --accent-on: #1a1208;
   --accent-text: #f0ae2e;
   --accent-text-deep: #f0ae2e;
+  --accent-text-sky: #f0ae2e;
   --strong-ink: #ffd685; /* bold highlights: soft sunflower yellow */
   --tag-ink: #ffffff; /* tag text on project cards and in the AI section */
   --tag-hl-bg: #9a5f05; /* called-out tag: deeper amber so white text reads */
@@ -266,6 +268,7 @@
     --accent-on: #1a1208;
     --accent-text: #f0ae2e;
     --accent-text-deep: #f0ae2e;
+    --accent-text-sky: #f0ae2e;
     --strong-ink: #ffd685; /* bold highlights: soft sunflower yellow */
     --tag-ink: #ffffff; /* tag text on project cards and in the AI section */
     --tag-hl-bg: #9a5f05; /* called-out tag: deeper amber so white text reads */

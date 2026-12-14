@@ -30,12 +30,13 @@
     <link rel="stylesheet" href="css/transition.css" />
 
     <script type="module" src="js/case.js"></script>
+    <script type="module" src="js/annotate.js"></script>
   </head>
   <body class="is-case is-inaara">
     <!-- Page-switch curtain: covers the page on arrival, then lifts away -->
     <div class="curtain is-covering" id="curtain" aria-hidden="true">
       <div class="curtain__panel">
-        <p class="curtain__label"><span class="curtain__dot"></span><span class="curtain__text">INAARA case study</span></p>
+        <p class="curtain__label"><span class="curtain__dot"></span><span class="curtain__text">INAARA</span></p>
       </div>
     </div>
 
@@ -99,7 +100,7 @@
             <div class="cs-head">
               <p class="cs-eyebrow">Understanding the brand</p>
               <h2 class="cs-h2" id="in-brand">Before designing: learning what Inaara really sells</h2>
-              <p class="cs-lead">I learned about the brand from the founder’s brief, working sessions with the brand team, and a look at the Indian premium skincare market. I turned each finding into a simple rule the pages had to follow. After launch, the founder said the same things in interviews, linked below.</p>
+              <p class="cs-lead">I learned about the brand from the <strong>founder’s brief</strong>, <strong>working sessions with the brand team</strong>, and a look at the <strong>Indian premium skincare market</strong>. I turned each finding into <strong>a simple rule the pages had to follow</strong>. After launch, the founder said the same things in interviews, linked below.</p>
             </div>
             <figure class="in-quote">
               <blockquote>“Clarity is our luxury.”</blockquote>
@@ -110,28 +111,24 @@
                 <p class="in-num">01</p>
                 <h3 class="in-findings__t">Fewer steps is the luxury</h3>
                 <p>The products work together, so you don’t need a 10-step routine.</p>
-                <div class="in-rule"><p class="in-rule__h">Design rule</p><p>Show the routine as two products and three steps. Never a complicated chart.</p></div>
                 <p class="in-src">Founder said this publicly: Outlook Luxe interview, Mar 2026</p>
               </li>
               <li>
                 <p class="in-num">02</p>
                 <h3 class="in-findings__t">Where it’s from tells the story. What it does is why you buy.</h3>
                 <p>Ingredients are chosen for results, not just for their origin.</p>
-                <div class="in-rule"><p class="in-rule__h">Design rule</p><p>Always show where an ingredient is from and what it does, together.</p></div>
                 <p class="in-src">Brand said this publicly: launch announcement, Images BoF, Feb 2026</p>
               </li>
               <li>
                 <p class="in-num">03</p>
                 <h3 class="in-findings__t">The shopper reads labels and doubts big claims</h3>
                 <p>They want fewer steps, and proof instead of promises.</p>
-                <div class="in-rule"><p class="in-rule__h">Design rule</p><p>The full ingredient list is always one tap away. Every claim is backed by proof.</p></div>
                 <p class="in-src">Outlook Luxe, Mar 2026 · Market trend: Entrepreneur India, Dec 2025</p>
               </li>
               <li>
                 <p class="in-num">04</p>
                 <h3 class="in-findings__t">Premium brands now compete with global names</h3>
                 <p>Luxury beauty in India may grow about 5× by 2035.</p>
-                <div class="in-rule"><p class="in-rule__h">Design rule</p><p>The site must feel as polished as an imported brand, not like a basic local store template.</p></div>
                 <p class="in-src">Source: Kearney &amp; LUXASIA report, Aug 2025 (cited in Entrepreneur India, Dec 2025)</p>
               </li>
             </ol>
@@ -145,7 +142,7 @@
               <div class="cs-head">
                 <p class="cs-eyebrow">The product page</p>
                 <h2 class="cs-h2" id="in-pdp">From team workshops to a product page that answers every shopper question</h2>
-                <p class="cs-lead">With only four products, the product page has to make the sale. With the brand team, I listed every question a shopper has before spending ₹5,000+. The page answers the most urgent ones first, at the top, and the detailed ones further down.</p>
+                <p class="cs-lead">With only four products, <strong>the product page has to make the sale</strong>. With the brand team, I listed <strong>every question a shopper has before spending ₹5,000+</strong>. The page answers <strong>the most urgent ones first</strong>, at the top, and the detailed ones further down.</p>
               </div>
               <div class="in-shopper">
                 <p class="in-shopper__h">The shopper</p>
@@ -189,157 +186,140 @@
               </li>
             </ol>
 
+            <div class="in-rules">
+              <h3 class="in-h3">Design rules the pages had to follow</h3>
+              <ol class="in-rules__list" role="list">
+                <li><p class="in-num">01</p><p class="in-rules__from">Fewer steps is the luxury</p><p class="in-rules__rule">Show the routine as two products and three steps. Never a complicated chart.</p></li>
+                <li><p class="in-num">02</p><p class="in-rules__from">Where it’s from tells the story. What it does is why you buy.</p><p class="in-rules__rule">Always show where an ingredient is from and what it does, together.</p></li>
+                <li><p class="in-num">03</p><p class="in-rules__from">The shopper reads labels and doubts big claims</p><p class="in-rules__rule">The full ingredient list is always one tap away. Every claim is backed by proof.</p></li>
+                <li><p class="in-num">04</p><p class="in-rules__from">Premium brands now compete with global names</p><p class="in-rules__rule">The site must feel as polished as an imported brand, not like a basic local store template.</p></li>
+              </ol>
+            </div>
+
             <h3 class="in-h3 in-h3--lg">Five design decisions that make the page work</h3>
 
             <!-- Decision 1 -->
-            <div class="in-dec">
-              <figure class="in-dec__img"><img src="assets/inaara/buybox.jpg" width="1360" height="848" loading="lazy" alt="Desktop product page first screen with numbered markers: product on a dark stage, photo strip, name and price, sizes, Add to Cart with delivery and payment, badges, and drop-downs" /></figure>
-              <div class="in-dec__text">
-                <p class="in-dec__tag">01 · Decide quickly · “Is this for me? Can I trust it?”</p>
-                <h4 class="in-dec__t">The first screen: everything needed to buy, in one box</h4>
-                <p>A big product shot beside a clean buy box: price with taxes, two sizes, Add to Cart, and delivery and payment info right where people pause.</p>
-                <p class="in-note">Drop-downs only hold the deep detail.</p>
-              </div>
-            </div>
-            <div class="in-detail">
-              <p class="in-detail__eyebrow">Why this sits on the first screen</p>
-              <h4 class="in-detail__t">Everything needed to say yes, before any scroll</h4>
-              <p class="in-detail__lead">Shoppers decide in seconds. This screen answers what it is, what it costs and whether to trust it, before any scroll.</p>
-              <ol class="in-annos" role="list">
-                <li><span class="in-pin">1</span><div><p class="in-annos__t">Big product on a dark, warm stage</p><p>The first thing you see is the product, lit like it sits on a boutique shelf.</p><p class="in-brand"><strong>For the brand:</strong> Sets a premium mood before the price appears.</p></div></li>
-                <li><span class="in-pin">2</span><div><p class="in-annos__t">Photo strip on the left</p><p>Bottle, texture, in-hand and size photos, one click each.</p><p class="in-brand"><strong>For the brand:</strong> Makes the product feel real and touchable online.</p></div></li>
-                <li><span class="in-pin">3</span><div><p class="in-annos__t">Name, promise, price “incl. taxes &amp; duties”</p><p>Answers “what is it and what will I pay” in one line, with no surprise at checkout.</p><p class="in-brand"><strong>For the brand:</strong> Honest pricing feels premium; hidden costs feel cheap.</p></div></li>
-                <li><span class="in-pin">4</span><div><p class="in-annos__t">Two sizes</p><p>The smaller size is a cheaper first try.</p><p class="in-brand"><strong>For the brand:</strong> Turns “too expensive to risk” into “easy to try”.</p></div></li>
-                <li><span class="in-pin">5</span><div><p class="in-annos__t">Add to Cart, delivery check, secure payment</p><p>The answers people look for when they hesitate sit right under the button.</p><p class="in-brand"><strong>For the brand:</strong> Fewer people drop off at the most expensive moment.</p></div></li>
-                <li><span class="in-pin">6</span><div><p class="in-annos__t">Clean · Cruelty-free · Clinically tested</p><p>Three short badges instead of long paragraphs.</p><p class="in-brand"><strong>For the brand:</strong> Builds trust while there are no reviews yet.</p></div></li>
-                <li><span class="in-pin">7</span><div><p class="in-annos__t">Description, Benefits, Ingredients drop-downs</p><p>Deeper detail, folded away until asked for.</p><p class="in-brand"><strong>For the brand:</strong> Keeps the first screen calm; the full story lives below.</p></div></li>
-              </ol>
-            </div>
+            <article class="in-decn">
+              <header class="in-decn__head">
+                <p class="in-decn__n">01</p>
+                <div class="in-decn__txt">
+                  <p class="in-dec__tag">Decide quickly · “Is this for me? Can I trust it?”</p>
+                  <h4 class="in-dec__t">The first screen: everything needed to buy, in one box</h4>
+                  <p class="in-decn__sum"><strong>Price with taxes, sizes, Add to Cart, delivery and payment</strong>, all before any scroll.</p>
+                </div>
+              </header>
+              <figure class="in-anno" data-anno>
+                <div class="in-anno__img"><img src="assets/inaara/buybox.jpg" width="1360" height="848" loading="lazy" alt="Desktop product page first screen with numbered markers: photo strip, product on a dark stage, name and price, sizes, Add to Cart with delivery and payment, badges, and drop-downs" /></div>
+                <ul class="in-anno__notes in-anno__notes--right" role="list">
+                  <li data-x="9.85" data-y="36.08" data-lane="1.9" data-over><span class="in-pin">1</span><div><p class="in-anno__t">Photo strip on the left</p><p>Makes the product feel real and touchable online.</p></div></li>
+                  <li data-x="23.97" data-y="28.89" data-lane="3.8" data-over><span class="in-pin">2</span><div><p class="in-anno__t">Big product on a dark, warm stage</p><p>Sets a premium mood before the price appears.</p></div></li>
+                  <li data-x="52.43" data-y="29.6" data-lane="29.5"><span class="in-pin">3</span><div><p class="in-anno__t">Name, promise, price “incl. taxes &amp; duties”</p><p>Honest pricing feels premium; hidden costs feel cheap.</p></div></li>
+                  <li data-x="52.43" data-y="36.2" data-lane="34.9"><span class="in-pin">4</span><div><p class="in-anno__t">Two sizes</p><p>Turns “too expensive to risk” into “easy to try”.</p></div></li>
+                  <li data-x="52.43" data-y="44.69" data-lane="46.2"><span class="in-pin">5</span><div><p class="in-anno__t">Add to Cart, delivery check, secure payment</p><p>Fewer people drop off at the most expensive moment.</p></div></li>
+                  <li data-x="52.43" data-y="60.97" data-lane="63.2"><span class="in-pin">6</span><div><p class="in-anno__t">Clean · Cruelty-free · Clinically tested</p><p>Builds trust while there are no reviews yet.</p></div></li>
+                  <li data-x="52.43" data-y="78.18" data-lane="75.7"><span class="in-pin">7</span><div><p class="in-anno__t">Description, Benefits, Ingredients drop-downs</p><p>Keeps the first screen calm; the full story lives below.</p></div></li>
+                </ul>
+                <svg class="in-anno__lines" aria-hidden="true"></svg>
+              </figure>
+            </article>
 
             <!-- Decision 2 -->
-            <div class="in-dec in-dec--flip">
-              <figure class="in-dec__img"><img src="assets/inaara/benefits.jpg" width="1360" height="712" loading="lazy" alt="“Little goes a long way” section: six benefits with small icons mapped around the serum bottle held in a hand" /></figure>
-              <div class="in-dec__text">
-                <p class="in-dec__tag">02 · Understand the value · “What does it actually do?”</p>
-                <h4 class="in-dec__t">Showing the benefits, not listing them</h4>
-                <p>Six benefits sit around the bottle with small icons, so “does many jobs” is clear at a glance.</p>
-                <p class="in-note">Fewer products, each doing more: shown, not told.</p>
-              </div>
-            </div>
-            <div class="in-detail">
-              <p class="in-detail__eyebrow">How the icons evolved</p>
-              <h4 class="in-detail__t">Icons that explain, not decorate</h4>
-              <p class="in-detail__lead">Before mapping the benefits around the bottle, we tried two list layouts. Both named all six benefits; neither proved them.</p>
-              <p class="in-detail__eyebrow in-detail__eyebrow--sub">“Little goes a long way” · layouts we explored</p>
-              <div class="in-rounds">
-                <div class="in-round">
-                  <figure class="in-round__img"><img src="assets/inaara/round-1.jpg" width="1200" height="566" loading="lazy" alt="Round 1: six benefits as an icon list beside a photo of the bottle, with a Discover INAARA button" /></figure>
-                  <div class="in-round__text">
-                    <p class="in-round__n">Round 1</p>
-                    <h5 class="in-round__t">Benefits as a list beside the photo</h5>
-                    <p><span class="in-x">✕ UX</span> The shopper has to link the photo and the list on their own, and six equal rows give no hierarchy. The “Discover INAARA” button also pulls people off the product page.</p>
-                    <p><span class="in-x">✕ Brand</span> Reads like a spec sheet any brand could use. The line “Little goes a long way” is said, not shown.</p>
-                  </div>
+            <article class="in-decn">
+              <header class="in-decn__head">
+                <p class="in-decn__n">02</p>
+                <div class="in-decn__txt">
+                  <p class="in-dec__tag">Understand the value · “What does it actually do?”</p>
+                  <h4 class="in-dec__t">Showing the benefits, not listing them</h4>
+                  <p class="in-decn__sum"><strong>Six benefits around the bottle</strong>, so “does many jobs” is clear at a glance.</p>
                 </div>
-                <div class="in-round">
-                  <figure class="in-round__img"><img src="assets/inaara/round-2.jpg" width="1200" height="566" loading="lazy" alt="Round 2: six benefits as a plain icon text list with an About INAARA button and no product photo" /></figure>
-                  <div class="in-round__text">
-                    <p class="in-round__n">Round 2</p>
-                    <h5 class="in-round__t">Benefits as a text list</h5>
-                    <p><span class="in-x">✕ UX</span> With no product in view, six icon rows blur into one block that is easy to skip, and “About INAARA” leads away from Add to Cart.</p>
-                    <p><span class="in-x">✕ Brand</span> Without the bottle, “multi-benefit” becomes an abstract claim, and the premium feel that comes from the product photography is lost.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="in-band">
-                <p class="in-band__h">What went live</p>
-                <p>The six benefits mapped around the bottle in the hand. UX: one glance ties every benefit to the product, with nothing to cross-reference. Brand: the image itself proves the promise, one product doing many jobs.</p>
-              </div>
-            </div>
+              </header>
+              <ul class="in-trio" role="list">
+                <li><figure><img src="assets/inaara/round-1.jpg" width="1200" height="566" loading="lazy" alt="Round 1: six benefits as an icon list beside a photo of the bottle, with a Discover INAARA button" /></figure><p class="in-trio__k"><span class="in-x">✕</span> Round 1 · List beside the photo</p><p>Shopper has to link photo and list on their own. Reads like a spec sheet.</p></li>
+                <li><figure><img src="assets/inaara/round-2.jpg" width="1200" height="566" loading="lazy" alt="Round 2: six benefits as a plain icon text list with an About INAARA button and no product photo" /></figure><p class="in-trio__k"><span class="in-x">✕</span> Round 2 · Text list</p><p>No product in view, so “multi-benefit” stays an abstract claim.</p></li>
+                <li class="is-live"><figure><img src="assets/inaara/benefits.jpg" width="1360" height="712" loading="lazy" alt="“Little goes a long way” section: six benefits with small icons mapped around the serum bottle held in a hand" /></figure><p class="in-trio__k"><span class="in-ok">✓</span> Went live · Mapped around the bottle</p><p><strong>One glance ties every benefit to the product.</strong> The image proves the promise.</p></li>
+              </ul>
+            </article>
 
             <!-- Decision 3 -->
-            <div class="in-dec">
-              <figure class="in-dec__img"><img src="assets/inaara/regimen.jpg" width="1360" height="664" loading="lazy" alt="“Complete your regimen” section showing the Multi-Benefit Day Cream as the one partner product with a Buy all products button" /></figure>
-              <div class="in-dec__text">
-                <p class="in-dec__tag">03 · Understand the value · “What do I use it with?”</p>
-                <h4 class="in-dec__t">“Complete your regimen”: the partner product, shown when interest is highest</h4>
-                <p>Right after the benefits, the page shows the one partner product that completes the routine, with a “Buy all products” button.</p>
-                <p class="in-note">Wider suggestions sit lower down.</p>
+            <article class="in-decn">
+              <header class="in-decn__head">
+                <p class="in-decn__n">03</p>
+                <div class="in-decn__txt">
+                  <p class="in-dec__tag">Understand the value · “What do I use it with?”</p>
+                  <h4 class="in-dec__t">“Complete your regimen”: the partner product, shown when interest is highest</h4>
+                  <p class="in-decn__sum">Right after the benefits: <strong>one partner product</strong> and a <strong>“Buy all products”</strong> button.</p>
+                </div>
+              </header>
+              <div class="in-decn__split">
+                <figure class="in-dec__img"><img src="assets/inaara/regimen.jpg" width="1360" height="664" loading="lazy" alt="“Complete your regimen” section showing the Multi-Benefit Day Cream as the one partner product with a Buy all products button" /></figure>
+                <ul class="in-figs in-figs--stack" role="list">
+                  <li><p class="in-figs__num">2.4×</p><p>Basket size when a Day Serum shopper adds the partner (₹4,900 → ₹11,600)</p></li>
+                  <li><p class="in-figs__num">2.3×</p><p>Same for Night Serum (₹5,400 → ₹12,600)</p></li>
+                </ul>
               </div>
-            </div>
-            <div class="in-detail">
-              <p class="in-detail__eyebrow">How “Complete your regimen” cross-sells</p>
-              <h4 class="in-detail__t">One serum in the cart becomes a full routine</h4>
-              <p class="in-detail__lead">The card shows just one product, the partner, right when the shopper understands the first one.</p>
               <ol class="in-flow" role="list">
-                <li><p class="in-flow__n">1 · Lands on</p><p class="in-flow__t">Day Serum page</p><p>Reads what it does. ₹4,900.</p></li>
-                <li><p class="in-flow__n">2 · Sees</p><p class="in-flow__t">“Complete your regimen”</p><p>Day Cream, the one partner product, with its price.</p></li>
-                <li><p class="in-flow__n">3 · Taps</p><p class="in-flow__t">“Buy all products”</p><p>Both go to the cart in one tap. No hunting.</p></li>
-                <li class="is-end"><p class="in-flow__n">4 · Cart</p><p class="in-flow__t">Full day routine</p><p>Serum + cream, used the way the brand intends.</p></li>
+                <li><p class="in-flow__n">1 · Lands on</p><p class="in-flow__t">Day Serum page</p><p>₹4,900</p></li>
+                <li><p class="in-flow__n">2 · Sees</p><p class="in-flow__t">“Complete your regimen”</p><p>Day Cream, the partner</p></li>
+                <li><p class="in-flow__n">3 · Taps</p><p class="in-flow__t">“Buy all products”</p><p>Both in the cart, one tap</p></li>
+                <li class="is-end"><p class="in-flow__n">4 · Cart</p><p class="in-flow__t">Full day routine</p><p>Serum + cream</p></li>
               </ol>
-              <ul class="in-figs" role="list">
-                <li><p class="in-figs__num">2.4×</p><p>Basket size when a Day Serum shopper adds the partner (₹4,900 → ₹11,600, list prices)</p></li>
-                <li><p class="in-figs__num">2.3×</p><p>Same for Night Serum (₹5,400 → ₹12,600, list prices)</p></li>
-                <li><p class="in-figs__num">3 more</p><p>Places the page cross-sells: step 3 of “How to use”, “You may also like”, and sets like the Hero Set</p></li>
-              </ul>
               <p class="in-src">List-price arithmetic, not sales data. Source: prices on inaaraskin.com/products and /collections/shop, Dec 2026.</p>
-            </div>
+            </article>
 
             <!-- Decision 4 -->
-            <div class="in-dec in-dec--flip">
-              <figure class="in-dec__img"><img src="assets/inaara/steps.jpg" width="1360" height="1342" loading="lazy" alt="How to use section: three photo steps, dispense, apply, finish with the Day Cream, under the line Minimalist skincare moment. Effortlessly effective." /></figure>
-              <div class="in-dec__text">
-                <p class="in-dec__tag">04 · Understand the value · “How do I use it?”</p>
-                <h4 class="in-dec__t">Just three steps, because the brand promises fewer steps</h4>
-                <p>Every product has exactly three steps. Step 3 always points to the partner product.</p>
-                <p class="in-note">Ten steps would break the brand’s own promise.</p>
-              </div>
-            </div>
-            <div class="in-detail">
-              <p class="in-detail__eyebrow">Why three steps matter</p>
-              <h4 class="in-detail__t">A routine you can remember on a sleepy morning</h4>
-              <p class="in-detail__lead">Long routines are the problem INAARA solves, so the steps had to prove it.</p>
-              <div class="in-vs">
-                <div class="in-vs__long">
-                  <p class="in-vs__h">A typical multi-step routine</p>
-                  <ol class="in-chips" role="list">
-                    <li>1 Cleanser</li><li>2 Toner</li><li>3 Essence</li><li>4 Serum</li><li>5 Ampoule</li><li>6 Eye cream</li><li>7 Moisturiser</li><li>8 Face oil</li><li>9 Sunscreen</li><li>10 Mask</li>
-                  </ol>
-                  <p>10 products to buy, 10 things to get in the right order.</p>
+            <article class="in-decn">
+              <header class="in-decn__head">
+                <p class="in-decn__n">04</p>
+                <div class="in-decn__txt">
+                  <p class="in-dec__tag">Understand the value · “How do I use it?”</p>
+                  <h4 class="in-dec__t">Just three steps, because the brand promises fewer steps</h4>
+                  <p class="in-decn__sum">Every product has <strong>exactly three steps</strong>. <strong>Step 3 always points to the partner product.</strong></p>
                 </div>
-                <div class="in-vs__short">
-                  <p class="in-vs__h">INAARA, per product</p>
-                  <ol class="in-three" role="list">
-                    <li><span>1</span><div><p class="in-three__t">Dispense</p><p>One or two pumps onto your fingertips.</p></div></li>
-                    <li><span>2</span><div><p class="in-three__t">Apply</p><p>Smooth on with gentle upward strokes.</p></div></li>
-                    <li><span>3</span><div><p class="in-three__t">Finish with the partner</p><p>Follow with the Day (or Night) Cream. This step quietly sells the pair.</p></div></li>
-                  </ol>
+              </header>
+              <div class="in-decn__split in-decn__split--even">
+                <figure class="in-dec__img"><img src="assets/inaara/steps.jpg" width="1360" height="1342" loading="lazy" alt="How to use section: three photo steps, dispense, apply, finish with the Day Cream, under the line Minimalist skincare moment. Effortlessly effective." /></figure>
+                <div class="in-vs in-vs--stack">
+                  <div class="in-vs__long">
+                    <p class="in-vs__h">A typical routine · 10 steps</p>
+                    <ol class="in-chips" role="list">
+                      <li>Cleanser</li><li>Toner</li><li>Essence</li><li>Serum</li><li>Ampoule</li><li>Eye cream</li><li>Moisturiser</li><li>Face oil</li><li>Sunscreen</li><li>Mask</li>
+                    </ol>
+                  </div>
+                  <div class="in-vs__short">
+                    <p class="in-vs__h">INAARA, per product · 3 steps</p>
+                    <ol class="in-three" role="list">
+                      <li><span>1</span><div><p class="in-three__t">Dispense</p></div></li>
+                      <li><span>2</span><div><p class="in-three__t">Apply</p></div></li>
+                      <li><span>3</span><div><p class="in-three__t">Finish with the partner</p><p>This step quietly sells the pair.</p></div></li>
+                    </ol>
+                  </div>
                 </div>
               </div>
-            </div>
+            </article>
 
             <!-- Decision 5 -->
-            <div class="in-dec">
-              <figure class="in-dec__img"><img src="assets/inaara/ingredients.jpg" width="1360" height="658" loading="lazy" alt="“Best of the world’s beauty secrets in a bottle” ingredient row: hydrangea, lingonberry, citrus unshiu peel and sea buckthorn, each with a photo, origin and what it does" /></figure>
-              <div class="in-dec__text">
-                <p class="in-dec__tag">05 · Understand → Check · “Is it worth the price?”</p>
-                <h4 class="in-dec__t">Ingredients get their own section, not a drop-down</h4>
-                <p>Each key ingredient gets a photo, its origin and one line on what it does. The full list is one tap away.</p>
-                <p class="in-note">Where it’s from and what it does always appear together.</p>
-              </div>
-            </div>
-            <div class="in-detail">
-              <p class="in-detail__eyebrow">Why these photos</p>
-              <h4 class="in-detail__t">When the name is confusing, the photo explains</h4>
-              <p class="in-detail__lead">Most shoppers don’t know what “Hydrangea Macrophylla Leaf Extract” or “Vaccinium Vitis Idaea” is. So the photo has to do the explaining. Clean, close-up, premium photography lets a shopper recognise the ingredient instantly, feel its texture, and trust that a ₹5,000 product is made from something real and special.</p>
-              <h5 class="in-words__h">What the words mean, in pictures</h5>
+            <article class="in-decn">
+              <header class="in-decn__head">
+                <p class="in-decn__n">05</p>
+                <div class="in-decn__txt">
+                  <p class="in-dec__tag">Understand → Check · “Is it worth the price?”</p>
+                  <h4 class="in-dec__t">Ingredients get their own section, not a drop-down</h4>
+                  <p class="in-decn__sum">Each key ingredient gets <strong>a photo, its origin and what it does</strong>. The full list is one tap away.</p>
+                </div>
+              </header>
+              <div class="in-decn__split in-decn__split--ing">
+                <figure class="in-dec__img"><img src="assets/inaara/ingredients.jpg" width="1360" height="658" loading="lazy" alt="“Best of the world’s beauty secrets in a bottle” ingredient row: hydrangea, lingonberry, citrus unshiu peel and sea buckthorn, each with a photo, origin and what it does" /></figure>
+                <div class="in-decn__side">
+                <p class="in-detail__eyebrow">When the name is confusing, the photo explains</p>
               <ul class="in-words" role="list">
-                <li><img src="assets/inaara/ing-hydrangea.jpg" width="160" height="160" loading="lazy" alt="White hydrangea petals" /><p class="in-words__t">Hydration</p><p>Helps skin hold on to water, so it feels plump, not tight.</p><p class="in-words__pic">Hydrangea: soft, water-filled petals. You can almost feel the moisture.</p></li>
-                <li><img src="assets/inaara/ing-lingonberry.jpg" width="160" height="160" loading="lazy" alt="Red lingonberries with a green sprig" /><p class="in-words__t">Antioxidant</p><p>Protects skin from everyday damage like pollution and sun.</p><p class="in-words__pic">Lingonberry: deep red berries. That strong colour comes from the same protective compounds.</p></li>
-                <li><img src="assets/inaara/ing-citrus.jpg" width="160" height="160" loading="lazy" alt="Sliced orange citrus" /><p class="in-words__t">Brightening</p><p>Evens out dull or patchy skin so it looks fresh.</p><p class="in-words__pic">Citrus peel: bright orange and juicy, the look of a fresh glow.</p></li>
-                <li><img src="assets/inaara/ing-buckthorn.jpg" width="160" height="160" loading="lazy" alt="Orange sea buckthorn berries" /><p class="in-words__t">Nourishing</p><p>Feeds dry skin with natural oils.</p><p class="in-words__pic">Sea buckthorn: glossy berries packed with oil.</p></li>
+                <li><img src="assets/inaara/ing-hydrangea.jpg" width="160" height="160" loading="lazy" alt="White hydrangea petals" /><p class="in-words__t">Hydration</p><p>Helps skin hold on to water.</p><p class="in-words__pic">Hydrangea: soft, water-filled petals.</p></li>
+                <li><img src="assets/inaara/ing-lingonberry.jpg" width="160" height="160" loading="lazy" alt="Red lingonberries with a green sprig" /><p class="in-words__t">Antioxidant</p><p>Protects skin from pollution and sun.</p><p class="in-words__pic">Lingonberry: deep red, protective berries.</p></li>
+                <li><img src="assets/inaara/ing-citrus.jpg" width="160" height="160" loading="lazy" alt="Sliced orange citrus" /><p class="in-words__t">Brightening</p><p>Evens out dull or patchy skin.</p><p class="in-words__pic">Citrus peel: the look of a fresh glow.</p></li>
+                <li><img src="assets/inaara/ing-buckthorn.jpg" width="160" height="160" loading="lazy" alt="Orange sea buckthorn berries" /><p class="in-words__t">Nourishing</p><p>Feeds dry skin with natural oils.</p><p class="in-words__pic">Sea buckthorn: glossy, oil-rich berries.</p></li>
               </ul>
-            </div>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -354,10 +334,10 @@
             <div class="in-split">
               <figure class="in-shot"><img src="assets/inaara/listing.jpg" width="1440" height="1224" loading="lazy" alt="INAARA shop page with All, Minis and Bundles tabs and a grid of product, in-use and texture photos with name, size and price" /></figure>
               <ul class="in-notes" role="list">
-                <li><h3 class="in-notes__t">No filter panel</h3><p>With four products and a few sets, filters would only add noise. Tabs (All · Bundles) cover every real need.</p></li>
-                <li><h3 class="in-notes__t">Sets sit in the same grid</h3><p>Sets like the Hero Set and The Glow Duo are full routines sold together. They belong next to the single products, not on a hidden page.</p></li>
-                <li><h3 class="in-notes__t">Cards stay simple</h3><p>Name, size and price. Add to Cart for people who already know the product. First-timers click through to the product page, where the full story is.</p></li>
-                <li><h3 class="in-notes__t">A styled shelf, not a marketplace</h3><p>Product photos alternate with in-use and texture shots, so the grid feels like a luxury shelf. The page ends on the brand’s science message, so even a quick visit leaves with the main idea.</p></li>
+                <li><h3 class="in-notes__t">No filter panel</h3><p>Four products don’t need filters. <strong>Tabs (All · Bundles)</strong> cover every real need.</p></li>
+                <li><h3 class="in-notes__t">Sets sit in the same grid</h3><p>Sets are <strong>full routines</strong>, so they sit <strong>next to single products</strong>, not on a hidden page.</p></li>
+                <li><h3 class="in-notes__t">Cards stay simple</h3><p><strong>Name, size, price</strong> and Add to Cart. First-timers <strong>click through to the full story</strong>.</p></li>
+                <li><h3 class="in-notes__t">A styled shelf, not a marketplace</h3><p><strong>In-use and texture shots</strong> between products make the grid feel like a <strong>luxury shelf</strong>.</p></li>
               </ul>
             </div>
           </div>
@@ -369,7 +349,7 @@
             <div class="cs-head">
               <p class="cs-eyebrow">Ingredients as a system</p>
               <h2 class="cs-h2" id="in-system">Every road leads to the product page</h2>
-              <p class="cs-lead">A shopper can arrive curious, comparing or ready to buy. I mapped every route into the product page on the live site, so no page is a dead end: the learning pages quietly sell, and the selling pages teach. Ingredients are the thread that ties them together.</p>
+              <p class="cs-lead">A shopper can arrive <strong>curious, comparing or ready to buy</strong>. I mapped every route into the product page on the live site, so <strong>no page is a dead end</strong>: the learning pages quietly sell, and the selling pages teach. <strong>Ingredients are the thread</strong> that ties them together.</p>
             </div>
             <figure class="in-shot in-shot--bare"><img src="assets/inaara/ingredients-page.jpg" width="1200" height="500" loading="lazy" alt="Ingredients page hero: A closer look at the pure, potent ingredients that power our skincare, beside a close-up of bark" /></figure>
 
@@ -570,6 +550,7 @@
             <a class="brand" href="index.html" data-transition="Jeel Solanki"><img class="sunflower" src="assets/sunflower.png" alt="" width="28" height="28" /><span>Jeel Solanki</span></a>
             <div class="foot__links">
               <a class="cs-foot__back" href="index.html#work" data-transition="Selected works"><span aria-hidden="true">←</span> All work</a>
+              <a class="cs-foot__back cs-foot__next" href="apollo.html" data-transition="Apollo 24|7">Next: Apollo <span aria-hidden="true">&rarr;</span></a>
               <span class="foot__year">© 2026</span>
               <a class="cs-foot__top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
             </div>

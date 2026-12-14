@@ -2,7 +2,7 @@
 // Follows the Figma spec "Journey + storyboard · interaction spec":
 // - Tabs switch persona.
 // - Each dot is a hotspot: hover (desktop) or tap (mobile) opens its card
-//   above the dot; one card at a time; Esc or tap outside closes.
+//   above the dot; one card is always open; Esc closes it.
 // - Arrow keys move between moments. Card motion: fade + 8px rise, 200ms.
 // Geometry is the design's own coordinate space (1110 × 440).
 
@@ -20,6 +20,7 @@ const PERSONAS = {
     ring: "assets/itr/jr-ritika-ring.svg",
     active: "assets/itr/jr-ritika-active.svg",
     peak: 5,
+    open: 2, // shown open on load, so people see what hovering does
     moments: [
       { x: 114.29, y: 235, stage: "Trigger", feel: "Neutral", quote: "“Send my documents? Which ones?”", img: "ill-r1.jpg" },
       { x: 262.86, y: 196.75, stage: "Understanding the ask", feel: "Mostly confident", quote: "“Form 16, bank statements. Easy.”", img: "ill-r2.jpg" },
@@ -149,8 +150,8 @@ export function initJourney(root) {
       card
     );
     open = -1;
-    // Default state (as designed): the hardest moment is open
-    show(p.peak, { focus: false, instant: true });
+    // Default state: one moment is open (Ritika: gathering documents)
+    show(p.open ?? p.peak, { focus: false, instant: true });
   }
 
   function mark(i) {
@@ -177,6 +178,18 @@ export function initJourney(root) {
     card.style.top = `${top}px`;
   }
 
+  // Narrow screens scroll the chart sideways: bring the open card into view
+  // without moving the page itself
+  function reveal(instant) {
+    const box = stage.parentElement;
+    if (!box || box.scrollWidth <= box.clientWidth + 1) return;
+    const x = parseFloat(card.style.left);
+    if (x >= box.scrollLeft + 8 && x + 200 <= box.scrollLeft + box.clientWidth - 8) return; // already in view
+    const left = x + 100 - box.clientWidth / 2;
+    const still = instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ left: Math.max(0, left), behavior: still ? "auto" : "smooth" });
+  }
+
   function show(i, { focus = false, instant = false } = {}) {
     window.clearTimeout(hideTimer);
     const p = PERSONAS[persona];
@@ -189,7 +202,8 @@ export function initJourney(root) {
     place(i);
     card.classList.toggle("is-instant", instant);
     card.classList.add("is-open");
-    if (focus) dots[i].focus();
+    reveal(instant);
+    if (focus) dots[i].focus({ preventScroll: true });
   }
 
   function hide() {
@@ -208,16 +222,17 @@ export function initJourney(root) {
     if (d) show(Number(d.dataset.i));
   });
 
-  // Tap / click: toggle
+  // Tap / click opens a moment. One card always stays open, so it is clear the
+  // dots can be explored (a tap elsewhere, or a scroll on a phone, used to
+  // close it before anyone saw it). Esc still closes it.
   stage.addEventListener("click", (e) => {
     const d = e.target.closest(".jr-dot");
     if (!d) return;
     const i = Number(d.dataset.i);
-    if (open === i && !(hover.matches && e.pointerType === "mouse")) hide();
-    else show(i);
+    if (open !== i) show(i);
   });
 
-  // Keyboard: arrows move between moments, Esc closes, Enter/Space toggles
+  // Keyboard: arrows move between moments, Esc closes, Enter/Space opens
   stage.addEventListener("keydown", (e) => {
     const d = e.target.closest(".jr-dot");
     if (!d) return;
@@ -238,12 +253,6 @@ export function initJourney(root) {
       e.preventDefault();
       show(next, { focus: true });
     }
-  });
-
-  // Tap outside closes
-  document.addEventListener("pointerdown", (e) => {
-    if (open === -1) return;
-    if (!stage.contains(e.target)) hide();
   });
 
   // Tabs (roving focus, arrow keys between them)
@@ -274,7 +283,9 @@ export function initJourney(root) {
   });
 
   window.addEventListener("resize", () => {
-    if (open !== -1) place(open);
+    if (open === -1) return;
+    place(open);
+    reveal(true);
   });
 
   render();

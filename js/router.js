@@ -25,6 +25,22 @@ export function initRouter({ onSection, onCase }) {
   } catch (e) {
     returning = false;
   }
+  // The browser's Back button returns to the exact spot that was left.
+  let backY = null;
+  try {
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+      backY = parseInt(sessionStorage.getItem("home-y"), 10) || null;
+    }
+  } catch (e) {
+    backY = null;
+  }
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem("home-y", String(Math.round(window.scrollY)));
+    } catch (e) {
+      /* storage may be blocked */
+    }
+  });
   const toTop = () => {
     clearHash();
     const back = returning && /^[\w-]+$/.test(initial) && document.getElementById(initial);
@@ -33,11 +49,17 @@ export function initRouter({ onSection, onCase }) {
       target.scrollIntoView({ behavior: "instant" });
       return;
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    window.scrollTo({ top: backY || 0, left: 0, behavior: "instant" });
   };
   toTop();
-  window.addEventListener("load", toTop, { once: true });
-  window.addEventListener("pageshow", (e) => e.persisted && toTop());
+  // On slow connections the page opens before "load" fires: once the visitor
+  // has started reading, the late jump is skipped.
+  let touched = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) =>
+    window.addEventListener(t, () => (touched = true), { once: true, passive: true })
+  );
+  window.addEventListener("load", () => touched || toTop(), { once: true });
+
 
   // Scrollspy: the active section is the last one (in page order) whose top
   // has passed 40% of the viewport. Works for nested blocks too (AI sits
