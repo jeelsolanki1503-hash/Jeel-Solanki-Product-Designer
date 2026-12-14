@@ -18,9 +18,9 @@ export const contact = {
   // Track: "Piano Ambient Background Music" by Tunetank, Pixabay Content License
   // https://pixabay.com/music/classical-piano-piano-ambient-background-music-348915/
   music: "assets/music/piano-ambient.mp3",
-  // Resume on Google Docs (opens in a new tab). A local path like
-  // "assets/....pdf" also works; it is checked before linking.
-  resume: "https://docs.google.com/document/d/1Un8FweFv-n-QF7Nobg0p0VISz12mTZprCt5YBpbAAcE/edit?usp=sharing",
+  // Resume PDF (opens in a new tab). To update it, replace this file and
+  // keep the same name. It is checked before linking.
+  resume: "assets/Jeel-Solanki-Resume.pdf",
 };
 
 // One route tree, two renderings: top bar links (md+) and bottom tabs (<md).
